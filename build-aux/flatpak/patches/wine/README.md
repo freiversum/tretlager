@@ -23,6 +23,7 @@ after ten failures Zwift turns the feature off.
 | 0015 | Tretlager: each muxer input stream gets a `queue`; mp4mux waits for data on every pad, so the first video sample blocked the thread that also delivers the audio samples (deadlock in `Finalize`) |
 | 0016 | Tretlager: each muxed stream starts at its first sample; GStreamer video encoders offset timestamps by 1000 hours, which mp4mux hides with video alone but not next to an audio stream starting at 0 (the video track started 20860 s into the file) |
 | 0017 | Tretlager: H.264 encoders run without B-frames, like the native encoder by default. Media Foundation samples carry no decoding timestamp, so with B-frames (x264enc on mostly static content) the muxer got reordered timestamps and stretched the timeline; Zwift clips played at about 11 of 24 frames per second |
+| 0018 | Tretlager: `msvproc` and `colorcnv` log their copy fallback for frames that are not 16-byte aligned with TRACE instead of ERR. Zwift's clips are 1230 pixels wide, so every frame took that path and wrote up to three ERR lines; in a short ride 3,588 of 3,601 lines in `zwift-wine.log` came from there (2026-11-29). The `dmo` channel cannot simply be switched off: it covers Wine's whole media stack. Real failures (`sws_scale`) stay ERR |
 
 Test: a small MinGW program writes 30–90 frames through `MFCreateSinkWriterFromURL` and calls
 `Finalize()`, with NV12 and RGB32 input at 1280×720, 1440×843, 1235×701 and Zwift's case

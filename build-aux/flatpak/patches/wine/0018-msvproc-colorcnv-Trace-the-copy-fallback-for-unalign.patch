@@ -1,0 +1,83 @@
+From 1d8c681a9e39f73ae4974173bf299deb813f4674 Mon Sep 17 00:00:00 2001
+From: Tretlager <noreply@freiversum.de>
+Date: Sun, 29 Nov 2026 11:32:42 +0100
+Subject: [PATCH] msvproc, colorcnv: Trace the copy fallback for unaligned
+ frames.
+
+When a frame cannot be wrapped because its planes or strides are not
+16-byte aligned, both transforms scale into a frame of their own and
+copy it into the media buffer. That is the expected path for widths
+that are not a multiple of 16 (Zwift records its clips at 1230x720),
+but it was logged with ERR on every frame: thousands of lines per
+minute drowned the real errors in the log. Real failures (sws_scale)
+stay ERR.
+---
+ dlls/colorcnv/color_converter.c | 6 +++---
+ dlls/msvproc/video_processor.c  | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/dlls/colorcnv/color_converter.c b/dlls/colorcnv/color_converter.c
+index 38981e4..988269d 100644
+--- a/dlls/colorcnv/color_converter.c
++++ b/dlls/colorcnv/color_converter.c
+@@ -226,7 +226,7 @@ static BOOL video_frame_wrap_buffer(AVFrame *frame, const MFVIDEOFORMAT *format,
+     /* swscale requires 16byte alignment for data pointers when SSE2 optimizations are used. */
+     if (!check_arrays_alignment(frame->data, frame->linesize, size, 16))
+     {
+-        ERR("frame %s isn't aligned to 16 bytes\n", debugstr_avframe(frame));
++        TRACE("frame %s isn't aligned to 16 bytes, copying\n", debugstr_avframe(frame));
+         return -1;
+     }
+ 
+@@ -242,7 +242,7 @@ static int video_frame_copy_from_buffer(AVFrame *frame, const MFVIDEOFORMAT *for
+     int size, input_strides[4];
+     UINT8 *input_planes[4];
+ 
+-    ERR("frame %s, format %p, buffer %p\n", debugstr_avframe(frame), format, buffer);
++    TRACE("frame %s, format %p, buffer %p\n", debugstr_avframe(frame), format, buffer);
+ 
+     size = fill_arrays_with_format(input_planes, input_strides, buffer, format, pitch);
+     av_image_copy(frame->data, frame->linesize, (const UINT8 **)input_planes, input_strides,
+@@ -256,7 +256,7 @@ static int video_frame_copy_to_buffer(AVFrame *frame, const MFVIDEOFORMAT *forma
+     int size, output_strides[4];
+     UINT8 *output_planes[4];
+ 
+-    ERR("frame %s, format %p, buffer %p\n", debugstr_avframe(frame), format, buffer);
++    TRACE("frame %s, format %p, buffer %p\n", debugstr_avframe(frame), format, buffer);
+ 
+     size = fill_arrays_with_format(output_planes, output_strides, buffer, format, pitch);
+     av_image_copy(output_planes, output_strides, (const UINT8 **)frame->data, frame->linesize,
+diff --git a/dlls/msvproc/video_processor.c b/dlls/msvproc/video_processor.c
+index 294b8ae..530ce9b 100644
+--- a/dlls/msvproc/video_processor.c
++++ b/dlls/msvproc/video_processor.c
+@@ -235,7 +235,7 @@ static BOOL video_frame_wrap_buffer(AVFrame *frame, const MFVIDEOFORMAT *format,
+     /* swscale requires 16byte alignment for data pointers when SSE2 optimizations are used. */
+     if (!check_arrays_alignment(frame->data, frame->linesize, size, 16))
+     {
+-        ERR("frame %s isn't aligned to 16 bytes\n", debugstr_avframe(frame));
++        TRACE("frame %s isn't aligned to 16 bytes, copying\n", debugstr_avframe(frame));
+         return -1;
+     }
+ 
+@@ -251,7 +251,7 @@ static int video_frame_copy_from_buffer(AVFrame *frame, const MFVIDEOFORMAT *for
+     int size, input_strides[4];
+     UINT8 *input_planes[4];
+ 
+-    ERR("frame %s, format %p, buffer %p\n", debugstr_avframe(frame), format, buffer);
++    TRACE("frame %s, format %p, buffer %p\n", debugstr_avframe(frame), format, buffer);
+ 
+     size = fill_arrays_with_format(input_planes, input_strides, buffer, format, pitch);
+     av_image_copy(frame->data, frame->linesize, (const UINT8 **)input_planes, input_strides,
+@@ -265,7 +265,7 @@ static int video_frame_copy_to_buffer(AVFrame *frame, const MFVIDEOFORMAT *forma
+     int size, output_strides[4];
+     UINT8 *output_planes[4];
+ 
+-    ERR("frame %s, format %p, buffer %p\n", debugstr_avframe(frame), format, buffer);
++    TRACE("frame %s, format %p, buffer %p\n", debugstr_avframe(frame), format, buffer);
+ 
+     size = fill_arrays_with_format(output_planes, output_strides, buffer, format, pitch);
+     av_image_copy(output_planes, output_strides, (const UINT8 **)frame->data, frame->linesize,
+-- 
+2.53.0
+

@@ -48,8 +48,11 @@ CSC = r"C:\windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 # the clip recording, and nvcodec opens a CUDA context on the card just to probe it. That context
 # crashed the driver (Xid 31 + 154, UVM fatal error, GPU gone until a reboot; on a GTX 1650 Ti at
 # 1080p ultra the desktop froze), report of 2026-11-28, reproduced on tinytin 2026-11-29.
-# CUDA_VISIBLE_DEVICES=-1 hides every card from CUDA: nvcodec finds no device, creates no context
-# and registers no elements; OpenGL is not affected. The ranks are a second guard for a registry
+# A second path needs no rescan: reading a clip back picks vah264dec, and GStreamer's va plugin
+# probes every VA driver, including NVIDIA's nvidia-vaapi-driver from the GL extension, which
+# loads libcuda + libnvcuvid (the tinytin crash came at the end of a clip).
+# CUDA_VISIBLE_DEVICES=-1 hides every card from CUDA: nvcodec and the VA driver find no device and
+# create no context (0 nvidia-uvm handles), nvcodec registers no elements; OpenGL is not affected. The ranks are a second guard for a registry
 # from before, which may still list nvh264enc/nvh264dec (primary + 1, ahead of x264enc). Clips are
 # then encoded in software, about a fifth of one core for 1230×720 (tinytin). Values of the user
 # win: CUDA_VISIBLE_DEVICES=0 plus GST_PLUGIN_FEATURE_RANK="nvh264enc:257,nvh264dec:257" bring

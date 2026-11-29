@@ -42,6 +42,26 @@ WINEBOOT_TIMEOUT = 5 * 60  # creating ≈ 30 s, adapting to a new Wine is quicke
 WINE_DISPLAY_KEYS = ["UseXRandR", "UseXVidMode"]
 GLTEST_SRC = Path(__file__).resolve().parent.parent / "data" / "gltest" / "GLTest.cs"
 CSC = r"C:\windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+# Keep CUDA out of Wine. Wine's Media Foundation encodes and decodes H.264 through GStreamer, and
+# GStreamer rescans its plugins inside the calling process when its registry is stale (seen after
+# a reboot and after a Flatpak update): Zwift's process then loads NVIDIA's nvcodec plugin at the start of
+# the clip recording, and nvcodec opens a CUDA context on the card just to probe it. That context
+# crashed the driver (Xid 31 + 154, UVM fatal error, GPU gone until a reboot; on a GTX 1650 Ti at
+# 1080p ultra the desktop froze), report of 2026-11-28, reproduced on tinytin 2026-11-29.
+# CUDA_VISIBLE_DEVICES=-1 hides every card from CUDA: nvcodec finds no device, creates no context
+# and registers no elements; OpenGL is not affected. The ranks are a second guard for a registry
+# from before, which may still list nvh264enc/nvh264dec (primary + 1, ahead of x264enc). Clips are
+# then encoded in software, about a fifth of one core for 1230×720 (tinytin). Values of the user
+# win: CUDA_VISIBLE_DEVICES=0 plus GST_PLUGIN_FEATURE_RANK="nvh264enc:257,nvh264dec:257" bring
+# NVENC back (rank names or numbers only, GStreamer ignores "PRIMARY+1").
+GST_RANKS = "nvh264enc:NONE,nvh264dec:NONE"
+
+
+def gst_feature_rank(base: str | None = None) -> str:
+    base = os.environ.get("GST_PLUGIN_FEATURE_RANK", "") if base is None else base
+    return f"{GST_RANKS},{base}" if base else GST_RANKS
+
+
 # Context.run(): how long output is still collected after the command exited, and how often
 # cancellation and the time limit are checked.
 OUTPUT_GRACE = 2.0
@@ -63,7 +83,9 @@ class Context:
     @property
     def wine_env(self) -> dict:
         # PATH: bundled Wine or the kept previous version (core/wine.py)
-        return dict(os.environ, WINEPREFIX=str(paths.PREFIX), WINEDEBUG="-all", PATH=wine.env_path())
+        return dict(os.environ, WINEPREFIX=str(paths.PREFIX), WINEDEBUG="-all", PATH=wine.env_path(),
+                    GST_PLUGIN_FEATURE_RANK=gst_feature_rank(),
+                    CUDA_VISIBLE_DEVICES=os.environ.get("CUDA_VISIBLE_DEVICES", "-1"))
 
     def run(self, cmd: list[str], env: dict | None = None, cwd: Path | None = None, timeout: int = 3600) -> int:
         """Run a command, output goes to the log line by line.

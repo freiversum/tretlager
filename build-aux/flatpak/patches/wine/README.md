@@ -37,6 +37,11 @@ decoded tone is 440 Hz. With the real Zwift (2026-11-25, tinytin) `SaveMovieSucc
 clips in `Videos/Zwift`. The registration happens when Wine updates the prefix (`wineboot`), which it
 does on its own after a Wine update.
 
+Since 2026-11-29 Tretlager hides the NVIDIA cards from CUDA for Wine (`CUDA_VISIBLE_DEVICES=-1`)
+and ranks `nvh264enc`/`nvh264dec` down (`tretlager/core/setup.py`), so Zwift's clips go through
+`x264enc` and `avdec_h264`: GStreamer rescanned its plugins inside Zwift's process, and the CUDA
+context of `nvcodec` crashed the NVIDIA driver. The NVENC runs above are from before that.
+
 When the patches change, raise the patch level in the manifest (`post-install` of the wine module
 writes `/app/wine/share/tretlager-wine-build`, for example `patches 17`). Tretlager adds it to the
 Wine version and runs `wineboot -u` on existing environments; Wine cannot notice the update itself

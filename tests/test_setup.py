@@ -114,3 +114,25 @@ def test_run_honours_timeout():
     started = time.monotonic()
     ctx.run(["sh", "-c", "sleep 30"], env={}, timeout=1)
     assert time.monotonic() - started < 10
+
+
+def test_wine_env_keeps_cuda_out_of_zwift(monkeypatch):
+    # GStreamer's nvcodec opened a CUDA context in Zwift's process when the clip recording started,
+    # which crashed the NVIDIA driver (report 2026-11-28, reproduced on tinytin 2026-11-29).
+    monkeypatch.delenv("GST_PLUGIN_FEATURE_RANK", raising=False)
+    monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    env = setup.Context().wine_env
+    assert env["CUDA_VISIBLE_DEVICES"] == "-1"
+    ranks = env["GST_PLUGIN_FEATURE_RANK"].split(",")
+    assert "nvh264enc:NONE" in ranks and "nvh264dec:NONE" in ranks
+
+
+def test_wine_env_cuda_user_value_wins(monkeypatch):
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0")
+    assert setup.Context().wine_env["CUDA_VISIBLE_DEVICES"] == "0"
+
+
+def test_gst_feature_rank_user_value_wins():
+    # GStreamer applies the entries in order, so the user's own value has to come last.
+    assert setup.gst_feature_rank("nvh264enc:257") == "nvh264enc:NONE,nvh264dec:NONE,nvh264enc:257"
+    assert setup.gst_feature_rank("") == setup.GST_RANKS

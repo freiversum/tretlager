@@ -25,6 +25,14 @@
   <url type="vcs-browser">https://github.com/freiversum/tretlager</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.15.0" date="2026-11-29">
+      <description>
+        <p>Fixes a crash of the NVIDIA graphics driver when Zwift started or finished recording a
+        clip, which could freeze the whole desktop: Zwift now records its clips without CUDA and
+        encodes them in software. A Garmin watch running Wristpilot can now steer in Zwift through a
+        virtual steering device.</p>
+      </description>
+    </release>
     <release version="0.14.0" date="2026-11-25">
       <description>
         <p>Zwift's video clips (F9) work: the bundled Wine records them smoothly at 24 frames per

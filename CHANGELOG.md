@@ -4,10 +4,23 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-29
+
 ### Added
 - *Watch remote*: steering in Zwift. The Wristpilot core now offers Zwift a virtual Elite Sterzo
   over DIRCON (port 36880, "STERZO SMART 5C91"); pair it once in Zwift under *Steering*. On the
   watch's race page UP and START change lanes (Wristpilot core 0.4.0).
+
+### Fixed
+- Zwift could crash the NVIDIA driver when it started or finished recording a clip: the GPU was
+  gone until a reboot (Xid 31 and 154), on a GTX 1650 Ti at 1080p the whole desktop froze and
+  only a power-off helped. When GStreamer's plugin registry was stale, Zwift's process rescanned
+  the plugins itself and loaded NVIDIA's `nvcodec`, which opens a CUDA context on the card just to
+  probe it. Tretlager now hides the NVIDIA cards from CUDA inside Wine (`CUDA_VISIBLE_DEVICES=-1`)
+  and ranks `nvh264enc`/`nvh264dec` down, so Zwift encodes its clips in software (`x264enc`,
+  about a fifth of one CPU core) and never touches CUDA; OpenGL is not affected. Values of your
+  own win: `CUDA_VISIBLE_DEVICES=0` with `GST_PLUGIN_FEATURE_RANK=nvh264enc:257,nvh264dec:257`
+  brings NVENC back.
 
 ## [0.14.0] - 2026-11-25
 

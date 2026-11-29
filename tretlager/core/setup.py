@@ -57,12 +57,35 @@ CSC = r"C:\windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 # then encoded in software, about a fifth of one core for 1230×720 (tinytin). Values of the user
 # win: CUDA_VISIBLE_DEVICES=0 plus GST_PLUGIN_FEATURE_RANK="nvh264enc:257,nvh264dec:257" bring
 # NVENC back (rank names or numbers only, GStreamer ignores "PRIMARY+1").
+# refresh_gst_registry() keeps the rescan out of Zwift in the first place whenever gst-inspect-1.0 exists.
 GST_RANKS = "nvh264enc:NONE,nvh264dec:NONE"
 
 
 def gst_feature_rank(base: str | None = None) -> str:
     base = os.environ.get("GST_PLUGIN_FEATURE_RANK", "") if base is None else base
     return f"{GST_RANKS},{base}" if base else GST_RANKS
+
+
+def refresh_gst_registry(env: dict, timeout: int = 60) -> bool:
+    """Bring GStreamer's plugin registry up to date before Zwift starts, outside of Wine.
+
+    With a stale registry (after a reboot or a Flatpak/GStreamer update) winegstreamer rescans
+    every plugin inside Zwift's process when the clip recording starts: it loads all of them,
+    including nvcodec, va and vulkan, which probe the graphics cards. gst-inspect-1.0 does the
+    rescan here in GStreamer's own gst-plugin-scanner; Zwift then finds a current registry and
+    loads only the plugins it uses (10 instead of all, tinytin 2026-11-29). Same environment as
+    Wine, so the scan sees the same CUDA_VISIBLE_DEVICES and plugin paths. Cost: about 0.5 s after
+    an update, about 10 ms otherwise. Without gst-inspect-1.0 (Debian without gstreamer1.0-tools)
+    nothing changes: Wine rescans as before.
+    """
+    tool = shutil.which("gst-inspect-1.0", path=env.get("PATH"))
+    if not tool:
+        return False
+    try:
+        return subprocess.run([tool, "coreelements"], env=env, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL, timeout=timeout).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 # Context.run(): how long output is still collected after the command exited, and how often

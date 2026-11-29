@@ -1,3 +1,4 @@
+import subprocess
 import threading
 import time
 
@@ -136,3 +137,33 @@ def test_gst_feature_rank_user_value_wins():
     # GStreamer applies the entries in order, so the user's own value has to come last.
     assert setup.gst_feature_rank("nvh264enc:257") == "nvh264enc:NONE,nvh264dec:NONE,nvh264enc:257"
     assert setup.gst_feature_rank("") == setup.GST_RANKS
+
+
+def test_refresh_gst_registry_runs_with_wine_env(monkeypatch, tmp_path):
+    tool = tmp_path / "gst-inspect-1.0"
+    tool.write_text("#!/bin/sh\nexit 0\n")
+    tool.chmod(0o755)
+    calls = []
+
+    def fake_run(cmd, env, **kw):
+        calls.append((cmd, env))
+        return subprocess.CompletedProcess(cmd, 0)
+    monkeypatch.setattr(setup.subprocess, "run", fake_run)
+    env = {"PATH": str(tmp_path), "CUDA_VISIBLE_DEVICES": "-1"}
+    assert setup.refresh_gst_registry(env)
+    assert calls == [([str(tool), "coreelements"], env)]
+
+
+def test_refresh_gst_registry_without_tool(tmp_path):
+    assert not setup.refresh_gst_registry({"PATH": str(tmp_path)})
+
+
+def test_refresh_gst_registry_timeout_is_harmless(monkeypatch, tmp_path):
+    tool = tmp_path / "gst-inspect-1.0"
+    tool.write_text("#!/bin/sh\n")
+    tool.chmod(0o755)
+
+    def slow(cmd, **kw):
+        raise subprocess.TimeoutExpired(cmd, 60)
+    monkeypatch.setattr(setup.subprocess, "run", slow)
+    assert not setup.refresh_gst_registry({"PATH": str(tmp_path)})

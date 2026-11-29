@@ -4,6 +4,8 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-11-29
+
 ### Fixed
 - The Wine log (`zwift-wine.log`) no longer fills up while Zwift records clips: Wine's video
   processor logged a normal copy step as an error on every frame (Zwift's clips are 1230 pixels
@@ -11,6 +13,10 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   only when tracing; the Zwift environment is adapted once after the update.
 
 ### Changed
+- Before starting Zwift, Tretlager brings GStreamer's plugin list up to date outside of Wine
+  (`gst-inspect-1.0`, about 10 ms, 0.5 s after an update). With an outdated list, Zwift's own
+  process loaded every GStreamer plugin when the first clip started, including the ones that
+  probe the graphics cards (`nvcodec`, `va`, `vulkan`); now it loads only the ten it uses.
 - Notes on the NVIDIA fix of 0.15.0: besides GStreamer's `nvcodec`, NVIDIA's VA-API driver
   (nvidia-vaapi-driver) also opened CUDA inside Zwift when it read a clip back. Hiding the cards
   from CUDA covers both; no change in behaviour.

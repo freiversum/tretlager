@@ -355,6 +355,7 @@ class Launcher:
         rfp = self.run_from_process()
         self.ensure_display_settings()
         self.ctx.wineserver_kill()
+        setup.refresh_gst_registry(self.env)
         # A file, not a pipe: Zwift inherits the descriptor and keeps it open until it exits.
         WINE_LOG.parent.mkdir(parents=True, exist_ok=True)
         if WINE_LOG.exists():  # keep the previous ride's log (a crash is often noticed only afterwards)

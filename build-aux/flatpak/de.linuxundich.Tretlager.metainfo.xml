@@ -25,6 +25,13 @@
   <url type="vcs-browser">https://github.com/freiversum/tretlager</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.15.1" date="2026-11-29">
+      <description>
+        <p>Zwift no longer loads every GStreamer plugin into its own process when it records the first
+        clip after a reboot or update: Tretlager brings the plugin list up to date before Zwift starts.
+        The Wine log no longer fills up with thousands of harmless error lines while Zwift records clips.</p>
+      </description>
+    </release>
     <release version="0.15.0" date="2026-11-29">
       <description>
         <p>Fixes a crash of the NVIDIA graphics driver when Zwift started or finished recording a

@@ -1,0 +1,63 @@
+# Research: Zwift's own virtual shifting through the bridge (2026-12-07)
+
+Question: instead of rewriting the grade behind Zwift's back (docs/virtual-shifting.md), could
+Tretlager let Zwift do the shifting, so Zwift shows its own gear in the HUD and no overlay is
+needed?
+
+## How Zwift's own shifting works
+
+Two parts, both speaking Zwift's proprietary protocol (an opcode byte followed by a protobuf
+message), reverse engineered by the community, not published by Zwift:
+
+1. **Trainer**: a "Zwift Ready" trainer offers Zwift's service (`00000001-19ca-4651-86e5-fa29dcdd09d1`).
+   Zwift sends it the gear ratio of the selected gear (Zwift's 24 ratios, 0.75–5.49, the same
+   table Tretlager uses), the grade and rider/bike weight; the trainer computes the resistance.
+2. **Shifter**: Zwift only offers virtual shifting while a Zwift Click, Play or Ride is paired.
+   The Ride (unencrypted) needs a "RideOn" handshake, then sends button bitmaps (message `0x23`,
+   shift up/down bits). Since January 2025 the Ride uses the 16-bit service `FC82`; Click and
+   Play are encrypted. Advertising: manufacturer `0x094A`, device id 8 (Ride left), 9 (Click).
+
+## Prior art
+
+- **SHIFTR** (JuergenLeber/SHIFTR, fork andrewbmoss/SHIFTR with an FTMS backend, GPL-3.0): an
+  ESP32 bridge that does exactly the trainer part. It connects to a BLE trainer, shows up in Zwift
+  over Direct Connect speaking the Zwift protocol, and turns Zwift's gear, grade and ERG commands
+  into FTMS or FE-C. The shifter is still a real Zwift Click/Play, paired **over Bluetooth**.
+- **SwiftGears** (iOS, MIT), **TrainerHUD** (macOS): shift a KICKR CORE Zwift One with a Zwift
+  Ride without Zwift; message layout from SHIFTR and Makinolo.
+- **zwift-joypad-android** (MIT): an Android phone advertises as a "Zwift Ride" and pairs with
+  Zwift as a Controls device; tested with Zwift on macOS.
+- Makinolo's write-ups (Zwift Play, Zwift Ride, trainer protocol) are the common source.
+
+## What it would mean for Tretlager
+
+- **Trainer part: doable.** The bridge already serves DIRCON. It would add Zwift's service there,
+  take the gear ratio and grade from Zwift and drive the KICKR over FTMS, like SHIFTR. The
+  physics in `shifting.py` stays useful. The KICKR on tinytin does not advertise Zwift's service
+  itself (only FTMS, Cycling Power and Wahoo's own services), so pass-through is not an option.
+- **Shifter part: the blocker.** Zwift expects the Click/Play/Ride over Bluetooth. Under Wine,
+  Zwift has no working Bluetooth (GATT notifications and writes are stubs, docs/HARDWARE.md);
+  that is why the bridge exists. Whether Zwift accepts a controller over Direct Connect is not
+  documented anywhere found; none of the projects above does it. Without that, Zwift never turns
+  shifting on, and the trainer part alone is useless.
+- **Maintenance**: proprietary and moving. The Ride changed its service UUID with a firmware
+  update in January 2025, Click/Play need encryption, a Ride on firmware 1.3+ has to be unlocked
+  in Zwift once a day. Every Zwift update can break it; the current FTMS grade rewrite only
+  depends on the public FTMS standard.
+- **Licence**: SHIFTR is GPL-3.0 (only); reading it to learn the protocol is fine, copying code
+  would tie that part to GPL-3.0. Tretlager is GPL-3.0-or-later.
+
+## Result
+
+Not worth building now. The one cheap experiment that could change this: advertise a "Zwift Ride"
+controller over DIRCON/mDNS from the bridge and see whether Zwift (under Wine) lists it under
+*Controls*. Only if it does, the trainer part follows. Until then the own grade rewrite and the
+gear overlay stay.
+
+Sources (local copies were made with `werkbank web`, not kept in the repo):
+- https://github.com/andrewbmoss/SHIFTR (README, VirtualShifting.md)
+- https://github.com/WouterWisse/swift-gears
+- https://github.com/rainyx/zwift-joypad-android
+- https://www.makinolo.com/blog/2024/07/26/zwift-ride-protocol/
+- https://www.makinolo.com/blog/2023/10/08/connecting-to-zwift-play-controllers/
+- https://www.makinolo.com/blog/2024/10/20/zwift-trainer-protocol/ (named by SwiftGears, not read)

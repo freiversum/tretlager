@@ -1,6 +1,9 @@
 # Virtual shifting with Shimano Di2 buttons (plan)
 
-Status: plan and mockup (`docs/mockups/virtual-shifting.html`), nothing built yet.
+Status: built (unreleased), not yet tested with a real Di2 and trainer. Decided on 2026-12-07:
+interface A (own page *Shifting*), feel 1 (ratio physics), gear display I (always in the Zwift
+window). Code: `tretlager/bridge/{shifting,di2}.py`, `core/gearoverlay.py`, `kde/qml/ShiftingPage.qml`,
+`kde/qml/GearOverlay.qml`.
 Model: BikeControl's virtual shifting (bikecontrol.app/virtual-shifting), which sits between
 trainer and app and changes the resistance itself on FTMS trainers.
 
@@ -81,7 +84,16 @@ the bridge.
 - Di2 range and sleep: the derailleur sleeps after inactivity; reconnect like other sensors.
 - Testing without hardware: simulated Di2 (`--sim`) and a fake FTMS trainer in `tests/`.
 
-## Open decisions
+## Decisions
 
-See the list in the mockup: interface A/B/C, feel 1/2, gear display I/II/III, which Di2 buttons
-(extra hood buttons vs. paddles reassigned in E-TUBE), wizard default, other button sources.
+- Interface A, feel 1, gear display I (corner selectable, Plasma only: a KWin script keeps the
+  window above Zwift and places it).
+- Buttons: the extra hood buttons on D-Fly channels (help text); the paddles keep shifting the real
+  derailleur. Channel mapping is configurable (easier, harder, nothing), hold = three gears.
+- Not in the wizard; off by default.
+
+## Open
+
+- Test with KICKR + Di2 on tinytin: D-Fly reports of the real derailleur, trainer lag on frequent
+  `0x11` writes, how the physics feels (maybe damp high gears).
+- Other button sources (keyboard, watch, Zwift Click) not yet.

@@ -334,8 +334,9 @@ Implementation in milestones (core Python `tretlager/core`, UI PySide6 + Kirigam
 ## Virtual shifting (plan: docs/virtual-shifting.md, 2026-12-07)
 
 - [x] Research: BikeControl approach, Di2 D-Fly service `18EF` / characteristic `2AC2`
-- [ ] Decide: interface A/B/C, feel (ratio or offset), gear display, which Di2 buttons (mockup `docs/mockups/virtual-shifting.html`)
-- [ ] Bridge: Di2 as device role `shifter` (indications, press decoding), simulated Di2 for tests
-- [ ] Bridge: rewrite FTMS `0x11` grade per gear, own writes without answers to Zwift, ERG passes through
-- [ ] D-Bus `Shift`, `SetShifting`, state in `Changed`; KDE page/card; gear display over Zwift
-- [ ] Test on tinytin with KICKR + Di2
+- [x] Decide: interface A, feel ratio, gear display always over Zwift (2026-12-07; mockup `docs/mockups/virtual-shifting.html`)
+- [x] Bridge: Di2 as device role `shifter` (indications, press decoding), unit tests with recorded report patterns
+- [x] Bridge: rewrite FTMS `0x11` grade per gear, own writes without answers to Zwift, ERG passes through
+- [x] D-Bus `Shift`, `SetShifting`, state in `Changed`; KDE page/card; gear display over Zwift
+- [ ] Test on tinytin with KICKR + Di2 (D-Fly reports, trainer lag, feel in high gears)
+- [ ] Other button sources (keyboard, watch, Zwift Click)

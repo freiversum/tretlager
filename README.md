@@ -251,6 +251,10 @@ is where Tretlager comes in: the old computer can stay, only the system undernea
    Zwift's keyboard shortcuts into the game window, or – with the optional Companion link – talks to
    the game like the Zwift Companion app and shows junctions and power-ups on the watch. Off by
    default; the watch app is not published yet.
+5. Experimental: *virtual shifting* with the buttons of a wireless Shimano Di2. The chain stays on
+   one gear; the bridge reads the Di2's D-Fly channels and rewrites the gradient Zwift sends to
+   the trainer (FTMS) for the virtual gear, from the road force at the current speed. A small box
+   over the Zwift window shows the gear. Off by default.
 
 No telemetry, no changed Zwift files, no bypassing of sign-in or licence checks. Network traffic
 goes only to Zwift, to GitHub for winetricks and to the download sources of winetricks (Microsoft

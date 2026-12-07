@@ -27,7 +27,7 @@ Kirigami.ApplicationWindow {
     readonly property bool inWizard: current === "setup"
     readonly property bool navigation: !inWizard || backend.setupComplete
     readonly property var destinations: ({
-        "overview": "MainPage.qml", "sensors": "SensorsPage.qml", "watch": "WatchRemotePage.qml", "help": "HelpPage.qml",
+        "overview": "MainPage.qml", "sensors": "SensorsPage.qml", "shifting": "ShiftingPage.qml", "watch": "WatchRemotePage.qml", "help": "HelpPage.qml",
         "about": "AboutPage.qml" })
 
     function show(name, props) {
@@ -60,6 +60,13 @@ Kirigami.ApplicationWindow {
                 checkable: true
                 checked: root.current === "sensors"
                 onTriggered: root.show("sensors", { wizard: false })
+            },
+            Kirigami.Action {
+                text: i18n("Shifting")
+                icon.name: "configure-shortcuts"
+                checkable: true
+                checked: root.current === "shifting"
+                onTriggered: root.show("shifting")
             },
             Kirigami.Action {
                 text: i18n("Watch remote")
@@ -161,5 +168,7 @@ Kirigami.ApplicationWindow {
 
     // Warnings: to be confirmed on first start, later available for reference from "About Tretlager"
     WarningDialog { id: warningDialog }
+    // Gear over the Zwift window (virtual shifting)
+    GearOverlay {}
     function showWarnings() { warningDialog.open() }
 }

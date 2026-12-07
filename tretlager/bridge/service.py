@@ -11,6 +11,7 @@ import asyncio
 import json
 import logging
 import signal
+import time
 
 from bleak import BleakScanner
 from bleak.exc import BleakDBusError
@@ -22,12 +23,46 @@ from .. import BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH, __version__
 from . import adapters, gatt
 from .config import BridgeConfig
 from . import device
-from .device import BridgedDevice, connect_lock
+from .device import BridgedDevice, ShiftHooks, connect_lock
 from .mdns import Announcer
+from .shifting import Shifter, ShiftingConfig
 
 log = logging.getLogger(__name__)
 
 TICK = 1.0  # seconds between live updates
+
+
+class _Hooks(ShiftHooks):
+    """Connects the devices to virtual shifting."""
+
+    def __init__(self, bridge: "Bridge") -> None:
+        self.bridge = bridge
+
+    def rewrite(self, dev: BridgedDevice, char_uuid: str, data: bytes) -> bytes:
+        if char_uuid != gatt.FTMS_CONTROL_POINT or dev.cfg.role != "trainer":
+            return data
+        shifter = self.bridge.shifter
+        before = (shifter.erg, shifter.sim is None)
+        out = shifter.rewrite(data)
+        if out is not data:
+            shifter.sent_at = time.monotonic()
+        if (shifter.erg, shifter.sim is None) != before:
+            self.bridge.gear_changed()
+        return out
+
+    def speed(self, dev: BridgedDevice, kmh: float) -> None:
+        if dev.cfg.role != "trainer":
+            return
+        self.bridge.shifter.speed_kmh = kmh
+        if self.bridge.shifter.needs_resend(time.monotonic()):
+            self.bridge.send_grade()
+
+    def presses(self, dev: BridgedDevice, presses: list) -> None:
+        for channel, kind in presses:
+            log.info("shifter: channel %d %s press", channel, kind)
+            delta = self.bridge.shifter.action(channel, kind == "long")
+            if delta and self.bridge.shifter.cfg.enabled:
+                self.bridge.shift(delta)
 
 
 class Bridge(ServiceInterface):
@@ -44,6 +79,10 @@ class Bridge(ServiceInterface):
         self.adapter_missing = False
         self._adapter_check = 0
         self.others: list[dict] = []  # other devices connected through the adapter (headphones)
+        self.shifter = Shifter(ShiftingConfig.from_dict(self.config.shifting))
+        self.hooks = _Hooks(self)
+        self._send_wanted = asyncio.Event()
+        self._sender: asyncio.Task | None = None
 
     async def resolve_adapter(self) -> bool:
         """Resolve the selected adapter; True if the adapter in use has changed."""
@@ -77,7 +116,8 @@ class Bridge(ServiceInterface):
         cfg = self.config.find(address)
         if cfg and address not in self.devices:
             dev = BridgedDevice(cfg, self.announcer, self._mark_dirty, local_only=self.config.local_only,
-                                adapter=self.hci, bridged=lambda: [c.address for c in self.config.devices])
+                                adapter=self.hci, bridged=lambda: [c.address for c in self.config.devices],
+                                hooks=self.hooks)
             self.devices[address] = dev
             dev.start()
 
@@ -116,6 +156,40 @@ class Bridge(ServiceInterface):
     def _mark_dirty(self) -> None:
         self._dirty = True
 
+    # --- Virtual shifting ---
+
+    def shift(self, delta: int) -> None:
+        if self.shifter.shift(delta):
+            log.info("gear %d of %d", self.shifter.gear, self.shifter.gears)
+            if self.shifter.active:
+                self.send_grade()
+        self.gear_changed()
+
+    def gear_changed(self) -> None:
+        """Tell the interface right away (gear display over Zwift), not only on the next tick."""
+        self._mark_dirty()
+        self.GearChanged(json.dumps(self.shifter.status()))
+
+    def send_grade(self) -> None:
+        """Send the grade for the current gear to the trainer (coalesced: the latest gear wins)."""
+        self._send_wanted.set()
+        if self._sender is None or self._sender.done():
+            self._sender = asyncio.create_task(self._send_loop(), name="shifting")
+
+    async def _send_loop(self) -> None:
+        while self._send_wanted.is_set():
+            self._send_wanted.clear()
+            if self.shifter.sim is None or self.shifter.erg:
+                return
+            trainer = next((d for d in self.devices.values()
+                            if d.cfg.role == "trainer" and d.has_char(gatt.FTMS_CONTROL_POINT)), None)
+            if trainer is None:
+                return
+            data = self.shifter.encode()
+            self.shifter.sent_at = time.monotonic()
+            if await trainer.write_own(gatt.FTMS_CONTROL_POINT, data):
+                log.debug("grade %.2f %% for gear %d sent", self.shifter.sent_grade, self.shifter.gear)
+
     def _status_json(self) -> str:
         devices = []
         for cfg in self.config.devices:
@@ -130,7 +204,7 @@ class Bridge(ServiceInterface):
                            "local_only": self.config.local_only,
                            "adapter": self.config.adapter, "adapter_hci": self.hci or next(iter(self.adapters), ""),
                            "adapter_missing": self.adapter_missing, "other_devices": self.others,
-                           "devices": devices})
+                           "shifting": self.shifter.status(), "devices": devices})
 
     # --- D-Bus ---
 
@@ -151,7 +225,7 @@ class Bridge(ServiceInterface):
         out = []
         for address, (device, adv) in found.items():
             uuids = [u.lower() for u in adv.service_uuids]
-            bridged = [u for u in uuids if u in gatt.BRIDGED_SERVICES]
+            bridged = [u for u in uuids if u in gatt.SCANNED_SERVICES]
             if not bridged:
                 continue
             out.append({"address": address.upper(), "name": adv.local_name or device.name or address,
@@ -227,6 +301,30 @@ class Bridge(ServiceInterface):
         return True
 
     @method()
+    def Shift(self, delta: "i") -> "s":
+        """Shift virtual gears (negative = easier); only while virtual shifting is on."""
+        if self.shifter.cfg.enabled and delta:
+            self.shift(max(-30, min(30, delta)))
+        return json.dumps(self.shifter.status())
+
+    @method()
+    def SetShifting(self, changes: "s") -> "s":
+        """Change settings of virtual shifting (JSON object with the keys of ShiftingConfig)."""
+        try:
+            patch = json.loads(changes)
+        except ValueError:
+            patch = {}
+        if isinstance(patch, dict):
+            cfg = ShiftingConfig.from_dict({**self.shifter.cfg.to_dict(), **patch})
+            self.config.shifting = cfg.to_dict()
+            self.config.save()
+            self.shifter.configure(cfg)
+            if self.shifter.sim is not None and not self.shifter.erg:
+                self.send_grade()  # on, off or another real gear: the trainer gets the new grade now
+            self.gear_changed()
+        return json.dumps(self.shifter.status())
+
+    @method()
     def Quit(self) -> "b":
         """Quit the bridge (replaces `systemctl stop`; devices are disconnected cleanly)."""
         log.info("quit requested over D-Bus")
@@ -235,6 +333,10 @@ class Bridge(ServiceInterface):
 
     @dbus_signal()
     def Changed(self, status: "s") -> "s":
+        return status
+
+    @dbus_signal()
+    def GearChanged(self, status: "s") -> "s":
         return status
 
 

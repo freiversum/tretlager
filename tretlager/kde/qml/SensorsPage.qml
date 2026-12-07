@@ -13,6 +13,8 @@ ColumnsPage {
     readonly property var se: backend.sensors
     // Sensors through the Zwift Companion app on the phone: the bridge and everything about it is hidden
     readonly property bool companion: se.companion
+    // A Di2 found by the search belongs to the page "Shifting"
+    readonly property var found: se.found.filter(function (d) { return d.role !== "shifter" })
     readonly property var unstable: se.devices.filter(function (d) { return d.unstable && !d.compat })
     // Headphones and the like on the same adapter, while a sensor is still waiting
     readonly property var others: se.running && se.devices.some(function (d) { return d.enabled && d.state !== "connected" })
@@ -117,13 +119,13 @@ ColumnsPage {
             }
             FormCard.FormDelegateSeparator { visible: page.se.scanned && !page.se.scanning }
             FormCard.FormPlaceholderMessageDelegate {
-                visible: page.se.scanned && !page.se.scanning && page.se.found.length === 0
+                visible: page.se.scanned && !page.se.scanning && page.found.length === 0
                 icon.name: "edit-none"
                 text: i18n("Nothing found")
                 explanation: i18n("Wake up the trainer, put on the strap and search again.")
             }
             Repeater {
-                model: page.se.scanning ? [] : page.se.found
+                model: page.se.scanning ? [] : page.found
                 delegate: ColumnLayout {
                     required property var modelData
                     required property int index

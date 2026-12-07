@@ -2,20 +2,22 @@
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import Property, QObject, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import SLOT, Property, QObject, QTimer, QUrl, Signal, Slot
+from PySide6.QtDBus import QDBusConnection
 from PySide6.QtGui import QDesktopServices, QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 
-from .. import APP_ID, __version__, build_id
+from .. import APP_ID, BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH, __version__, build_id
 from . import desktopstyle, zwiftwindow
 from .i18n import LocalizedContext
-from ..core import applog, awake, bridgectl, btcompat, debug, display, gnomealive, helpdoc, instance, launch, login, media, power, prepare, report, setup, state, systemcheck, watchremote, wine
+from ..core import applog, awake, bridgectl, btcompat, debug, display, gearoverlay, gnomealive, helpdoc, instance, launch, login, media, power, prepare, report, setup, state, systemcheck, watchremote, wine
 from ..i18n import LANGUAGE, _, ngettext
 
 # Embedded sign-in (as in the official launcher): needs QtWebEngine. Without the module,
@@ -52,6 +54,7 @@ class Backend(QObject):
         self._init_setup()
         self._init_login()
         self._init_sensors()
+        self._init_shifting()
         self._init_watch()
         self._init_launch()
         self._init_report()
@@ -414,7 +417,7 @@ class Backend(QObject):
                          "devices": [], "scanning": False,
                          "found": [], "scanned": False, "error": "",
                          "adapters": [], "adapter": "", "adapterHci": "", "adapterMissing": False,
-                         "otherDevices": [], "companion": bridgectl.companion()}
+                         "otherDevices": [], "companion": bridgectl.companion(), "shifters": []}
         self._chip = btcompat.adapter_chip()
         self._sensorsEvent.connect(self._on_sensors_event)
         self._poll = QTimer(self)
@@ -428,6 +431,11 @@ class Backend(QObject):
         return self._sensors
 
     def _on_sensors_event(self, ev: dict) -> None:
+        if "shifting" in ev:
+            self._on_shifting(ev.pop("shifting"))
+        if "devices" in ev:  # the Di2 belongs to the page "Shifting", not to the sensors
+            ev["shifters"] = [d for d in ev["devices"] if d.get("role") == "shifter"]
+            ev["devices"] = [d for d in ev["devices"] if d.get("role") != "shifter"]
         self._sensors = dict(self._sensors, **ev)
         self.sensorsChanged.emit()
 
@@ -480,6 +488,7 @@ class Backend(QObject):
                     "adapter": (st or {}).get("adapter", ""), "adapterHci": (st or {}).get("adapter_hci", ""),
                     "adapterMissing": (st or {}).get("adapter_missing", False),
                     "otherDevices": (st or {}).get("other_devices", []),
+                    "shifting": (st or {}).get("shifting", {}),
                     "devices": btcompat.annotate((st or {}).get("devices", []), chip),
                     "network": not (st or {}).get("local_only", True)}))
             finally:
@@ -544,6 +553,81 @@ class Backend(QObject):
     @Slot(str)
     def removeDevice(self, address: str) -> None:
         self._bg(lambda: (bridgectl.remove_device(address), self.refreshSensors()))
+
+    # --- Virtual shifting ---
+
+    shiftingChanged = Signal()
+    _shiftingEvent = Signal(dict)
+
+    def _init_shifting(self) -> None:
+        self._shifting: dict = {}  # "shifting" from the bridge status
+        self._overlay_shown = False
+        self._shiftingEvent.connect(self._on_shifting)
+        # The bridge reports every shift at once; the gear display over Zwift must not wait for the
+        # next poll (every 15 s during a ride). Any sender: the bridge's unique name changes on restart.
+        if not QDBusConnection.sessionBus().connect("", BRIDGE_OBJECT_PATH, BRIDGE_BUS_NAME, "GearChanged",
+                                                    self, SLOT("onGearChanged(QString)")):
+            applog.warning("D-Bus: cannot follow the gear of the bridge")
+
+    @Slot(str)
+    def onGearChanged(self, status: str) -> None:
+        try:
+            self._on_shifting(json.loads(status))
+        except ValueError:
+            pass
+
+    def _on_shifting(self, st: dict) -> None:
+        if st != self._shifting:
+            self._shifting = st
+            self.shiftingChanged.emit()
+        self._update_overlay()
+
+    @Property("QVariantMap", notify=shiftingChanged)
+    def shifting(self) -> dict:
+        return dict(self._shifting, display=gearoverlay.settings(), overlayAvailable=gearoverlay.available(),
+                    overlay=self._overlay_shown)
+
+    def _overlay_wanted(self) -> bool:
+        return (bool(self._shifting.get("enabled")) and gearoverlay.settings()["overlay"]
+                and bool(self._launch.get("zwiftRunning")) and gearoverlay.available())
+
+    def _update_overlay(self) -> None:
+        """Show the gear over Zwift during a ride with shifting on; the KWin script places it."""
+        wanted = self._overlay_wanted()
+        if wanted == self._overlay_shown:
+            return
+        self._overlay_shown = wanted
+        self.shiftingChanged.emit()
+        corner = gearoverlay.settings()["corner"]
+        if wanted:
+            self.refreshSensors()  # current gear, the poll is slow during the ride
+            threading.Thread(target=lambda: gearoverlay.show(corner, applog.warning), daemon=True).start()
+        else:
+            threading.Thread(target=gearoverlay.hide, daemon=True).start()
+
+    @Slot(int)
+    def shift(self, delta: int) -> None:
+        self._bg(lambda: self._shiftingEvent.emit(bridgectl.shift(delta)))
+
+    @Slot(str, "QVariant")
+    def setShiftingOption(self, name: str, value) -> None:
+        """Bridge settings: enabled, preset, chainring, cog, mass, or "button1"…"button4"."""
+        if name.startswith("button"):
+            changes = {"buttons": {name[6:]: value}}
+        elif name in ("chainring", "cog", "mass"):
+            changes = {name: int(value)}
+        else:
+            changes = {name: value}
+        applog.info("Virtual shifting: %s = %s", name, value)
+        self._bg(lambda: self._shiftingEvent.emit(bridgectl.set_shifting(changes)))
+
+    @Slot(str, "QVariant")
+    def setGearDisplay(self, name: str, value) -> None:
+        gearoverlay.set_option(name, value)
+        if self._overlay_shown and name == "corner":
+            threading.Thread(target=lambda: gearoverlay.show(value, applog.warning), daemon=True).start()
+        self.shiftingChanged.emit()
+        self._update_overlay()
 
     # --- Main window: start Zwift ---
 
@@ -656,6 +740,7 @@ class Backend(QObject):
         self._launch = dict(self._launch, **ev)
         self.launchChanged.emit()
         self._update_awake()
+        self._update_overlay()
 
     # --- Keep the screen on during the ride ---
 

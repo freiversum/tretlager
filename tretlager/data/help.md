@@ -78,6 +78,23 @@ rate strap.
   the Bluetooth settings, immediately asks for the slow interval, and when paired, Linux keeps it
   even after a restart. Remove straps paired by mistake in the Bluetooth settings.
 
+## Virtual shifting
+<!-- icon: configure-shortcuts -->
+
+- **How it works**: The chain stays on one gear. The extra buttons of a wireless Shimano Di2
+  (12-speed) shift virtual gears, and the sensor bridge changes the gradient Zwift sends to the
+  trainer so it brakes as hard as the road would in that gear. Zwift does not know about it:
+  speed and power in the game remain what the trainer measures.
+- **Setting up the Di2**: In Shimano's E-TUBE app, assign the buttons on top of the levers to
+  D-Fly channels (left channel 1, right channel 2), then disconnect E-TUBE. On the *Shifting* page
+  search for the Di2 and add it; press a button first so the derailleur wakes up.
+- **Real gear**: Enter the chainring and sprocket the chain stays on. The virtual gear with the
+  same ratio gets Zwift's gradient unchanged; harder gears brake more, also on the flat.
+- **Workouts**: In ERG mode Zwift sets the power itself. Shifting rests until Zwift drives the
+  trainer with the road again.
+- **Gear display**: Zwift does not show the virtual gear. On the Plasma desktop Tretlager shows it
+  in a corner of the Zwift window during the ride.
+
 ## Sign-in
 <!-- icon: user-identity -->
 

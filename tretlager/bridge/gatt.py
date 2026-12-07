@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import struct
 
+from . import di2
 from .dircon import full_uuid
 
 FTMS = full_uuid(0x1826)
@@ -16,6 +17,7 @@ CSC = full_uuid(0x1816)
 HEART_RATE = full_uuid(0x180D)
 
 INDOOR_BIKE_DATA = full_uuid(0x2AD2)
+FTMS_CONTROL_POINT = full_uuid(0x2AD9)
 CP_MEASUREMENT = full_uuid(0x2A63)
 CSC_MEASUREMENT = full_uuid(0x2A5B)
 HR_MEASUREMENT = full_uuid(0x2A37)
@@ -23,18 +25,24 @@ HR_MEASUREMENT = full_uuid(0x2A37)
 # Services Zwift uses over DIRCON. Vendor-specific services (e.g. Wahoo EE01…) stay out so that
 # Zwift takes the standard FTMS path.
 BRIDGED_SERVICES = [FTMS, CYCLING_POWER, CSC, HEART_RATE]
+# Found by the scan as well, but not offered to Zwift: shift buttons for virtual shifting.
+SHIFTER_SERVICES = [di2.SERVICE]
+SCANNED_SERVICES = BRIDGED_SERVICES + SHIFTER_SERVICES
 
 SERVICE_NAMES = {
     FTMS: "Fitness Machine (FTMS)",
     CYCLING_POWER: "Cycling Power",
     CSC: "Cycling Speed and Cadence",
     HEART_RATE: "Heart Rate",
+    di2.SERVICE: "Shimano Di2 (D-Fly)",
 }
 
 
 def role_for(services: list[str]) -> str:
-    """Device class from the offered services: trainer, power, cadence, heartrate, other."""
+    """Device class from the offered services: trainer, power, cadence, heartrate, shifter, other."""
     s = set(services)
+    if di2.SERVICE in s:
+        return "shifter"
     if FTMS in s:
         return "trainer"
     if CYCLING_POWER in s:

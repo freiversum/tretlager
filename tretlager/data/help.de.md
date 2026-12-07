@@ -82,6 +82,24 @@ Pulsgurt.
   sogar über einen Neustart hinaus. Versehentlich gekoppelte Gurte in den Bluetooth-Einstellungen
   entfernen.
 
+## Virtuelles Schalten
+<!-- icon: configure-shortcuts -->
+
+- **So funktioniert es**: Die Kette bleibt auf einem Gang. Die Zusatztaster einer kabellosen
+  Shimano Di2 (12-fach) schalten virtuelle Gänge, und die Sensor-Brücke ändert die Steigung, die
+  Zwift an die Rolle schickt, sodass sie so stark bremst wie die Straße in diesem Gang. Zwift
+  weiß davon nichts: Tempo und Leistung im Spiel bleiben, was die Rolle misst.
+- **Di2 einrichten**: Lege in Shimanos App E-TUBE die Taster oben an den Griffen auf D-Fly-Kanäle
+  (links Kanal 1, rechts Kanal 2) und trenne E-TUBE danach. Suche die Di2 auf der Seite
+  *Schalten* und füge sie hinzu; vorher einen Taster drücken, damit das Schaltwerk aufwacht.
+- **Echter Gang**: Trage Kettenblatt und Ritzel ein, auf denen die Kette bleibt. Der virtuelle
+  Gang mit derselben Übersetzung bekommt Zwifts Steigung unverändert; schwerere Gänge bremsen
+  stärker, auch in der Ebene.
+- **Workouts**: Im ERG-Modus gibt Zwift die Leistung selbst vor. Das Schalten ruht, bis Zwift die
+  Rolle wieder nach der Strecke steuert.
+- **Ganganzeige**: Zwift zeigt den virtuellen Gang nicht. Unter Plasma blendet Tretlager ihn
+  während der Fahrt in einer Ecke des Zwift-Fensters ein.
+
 ## Anmeldung
 <!-- icon: user-identity -->
 

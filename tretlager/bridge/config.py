@@ -22,7 +22,7 @@ def config_path() -> Path:
 class DeviceConfig:
     address: str  # BLE address, e.g. CE:E7:78:71:FE:2E
     name: str  # name of the BLE device
-    role: str  # trainer, power, cadence, heartrate, other
+    role: str  # trainer, power, cadence, heartrate, shifter, other
     port: int  # DIRCON port of this device
     enabled: bool = True
 
@@ -35,6 +35,8 @@ class BridgeConfig:
     local_only: bool = True
     # Address of the Bluetooth adapter (e.g. a USB dongle); empty = BlueZ default adapter.
     adapter: str = ""
+    # Virtual shifting (bridge/shifting.py, ShiftingConfig.to_dict)
+    shifting: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: Path | None = None) -> "BridgeConfig":
@@ -44,7 +46,8 @@ class BridgeConfig:
             fields = set(DeviceConfig.__dataclass_fields__)
             return cls(devices=[DeviceConfig(**{k: v for k, v in d.items() if k in fields})
                                 for d in raw.get("devices", [])],
-                       local_only=raw.get("local_only", True), adapter=raw.get("adapter", ""))
+                       local_only=raw.get("local_only", True), adapter=raw.get("adapter", ""),
+                       shifting=raw.get("shifting") if isinstance(raw.get("shifting"), dict) else {})
         except FileNotFoundError:
             return cls()
         except (OSError, ValueError, TypeError, AttributeError) as e:
@@ -63,6 +66,7 @@ class BridgeConfig:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps({"local_only": self.local_only, "adapter": self.adapter,
+                                   "shifting": self.shifting,
                                    "devices": [asdict(d) for d in self.devices]}, indent=2) + "\n")
         tmp.replace(path)
 

@@ -12,7 +12,7 @@ from bleak.exc import BleakDBusError, BleakDeviceNotFoundError, BleakError
 from dbus_fast import BusType, Message, MessageType, Variant
 from dbus_fast.aio import MessageBus
 
-from . import dircon, gatt
+from . import di2, dircon, gatt
 from .config import DeviceConfig
 from .mdns import Announcer
 from ..i18n import N_
@@ -238,12 +238,34 @@ def dircon_name(cfg: DeviceConfig) -> str:
     return f"Wahoo KICKR {suffix}"
 
 
+class ShiftHooks:
+    """What a device reports to virtual shifting (bridge/service.py); does nothing by default."""
+
+    def rewrite(self, device: "BridgedDevice", char_uuid: str, data: bytes) -> bytes:
+        return data
+
+    def speed(self, device: "BridgedDevice", kmh: float) -> None:
+        pass
+
+    def presses(self, device: "BridgedDevice", presses: list[tuple[int, str]]) -> None:
+        pass
+
+
 class BridgedDevice:
-    """Connects a BLE device and mirrors its standard services over DIRCON."""
+    """Connects a BLE device and mirrors its standard services over DIRCON.
+
+    A shifter (Di2, role "shifter") is connected the same way but not offered to Zwift: its button
+    presses go to virtual shifting (`hooks`).
+    """
 
     def __init__(self, cfg: DeviceConfig, announcer: Announcer, on_change: Callable[[], None],
-                 local_only: bool = True, adapter: str = "", bridged: Callable[[], list[str]] = lambda: []):
+                 local_only: bool = True, adapter: str = "", bridged: Callable[[], list[str]] = lambda: [],
+                 hooks: ShiftHooks | None = None):
         self.cfg = cfg
+        self.hooks = hooks or ShiftHooks()
+        self.shifter = cfg.role == "shifter"
+        self._dfly = di2.DflyDecoder()
+        self._cp_lock = asyncio.Lock()  # one control point write at a time (Zwift's and the bridge's own)
         self.bridged = bridged  # addresses of all bridged devices (they may drop during a reset)
         self.local_only = local_only
         self.adapter = adapter  # hciN, empty = default adapter
@@ -262,7 +284,8 @@ class BridgedDevice:
         self._task: asyncio.Task | None = None
         self._disconnected = asyncio.Event()
         self._was_connected = False
-        self._pending: dict[str, asyncio.Future] = {}
+        # control point -> (answer, pass the answer on to Zwift as a notification)
+        self._pending: dict[str, tuple[asyncio.Future, bool]] = {}
         self._trouble: list[float] = []  # times of drops and failed attempts
         self._grace: asyncio.Task | None = None  # grace period after a drop
         self._announced: list[str] = []  # services announced to Zwift
@@ -278,6 +301,23 @@ class BridgedDevice:
         return bytes(await client.read_gatt_char(char_uuid))
 
     async def write(self, char_uuid: str, data: bytes) -> bytes | None:
+        """Write from Zwift; virtual shifting may change what reaches the trainer."""
+        sent = self.hooks.rewrite(self, char_uuid, data)
+        if sent != data:
+            log.debug("%s: %s rewritten to %s", self.cfg.address, data.hex(" "), sent.hex(" "))
+        # The trainer's answer (0x80, op code, result) fits the original command as well.
+        return await self._write(char_uuid, sent, forward=True)
+
+    async def write_own(self, char_uuid: str, data: bytes) -> bool:
+        """Write from the bridge itself (virtual shifting). The trainer's answer does not reach
+        Zwift: it would be the answer to a command Zwift never sent."""
+        try:
+            return await self._write(char_uuid, data, forward=False) is not None
+        except (BleakError, OSError, RuntimeError) as e:
+            log.warning("%s: own write %s failed: %s", self.cfg.address, data.hex(" "), e)
+            return False
+
+    async def _write(self, char_uuid: str, data: bytes, forward: bool) -> bytes | None:
         client = self._require_client()
         props = self._char_props(char_uuid)
         if "indicate" not in props:
@@ -285,17 +325,21 @@ class BridgedDevice:
             return None
         # Control point: the answer arrives as an indication; Zwift wants it in the write response.
         await self.set_notify(char_uuid, True)
-        answer = asyncio.get_running_loop().create_future()
-        self._pending[char_uuid] = answer
-        try:
-            await client.write_gatt_char(char_uuid, data, response=True)
-            return await asyncio.wait_for(answer, CONTROL_POINT_TIMEOUT)
-        except asyncio.TimeoutError:
-            log.warning("%s: no answer from control point %s to %s", self.cfg.address, char_uuid[4:8],
-                        data.hex(" "))
-            return None
-        finally:
-            self._pending.pop(char_uuid, None)
+        async with self._cp_lock:
+            answer = asyncio.get_running_loop().create_future()
+            self._pending[char_uuid] = (answer, forward)
+            try:
+                await client.write_gatt_char(char_uuid, data, response=True)
+                return await asyncio.wait_for(answer, CONTROL_POINT_TIMEOUT)
+            except asyncio.TimeoutError:
+                log.warning("%s: no answer from control point %s to %s", self.cfg.address, char_uuid[4:8],
+                            data.hex(" "))
+                return None
+            finally:
+                self._pending.pop(char_uuid, None)
+
+    def has_char(self, char_uuid: str) -> bool:
+        return self.state == "connected" and bool(self._char_props(char_uuid))
 
     async def set_notify(self, char_uuid: str, enabled: bool) -> None:
         # BLE notifications stay on once they are running; the DIRCON sessions filter on their
@@ -422,6 +466,9 @@ class BridgedDevice:
         services = self._collect_services(client)
         if not services:
             raise RuntimeError(N_("Device offers no supported service (FTMS, Cycling Power, CSC, heart rate)"))
+        if self.shifter:
+            await self._serve_shifter(client)
+            return
         self._cancel_grace()
         if self._server.running and [s.uuid for s in services] != self._announced:
             await self._withdraw()  # different services than before the drop: announce again
@@ -444,6 +491,26 @@ class BridgedDevice:
         self._set_state("connected")
         await self._disconnected.wait()
         raise RuntimeError(N_("Connection to the device lost"))
+
+    async def _serve_shifter(self, client: BleakClient) -> None:
+        """Shifter: subscribe to the button presses; nothing is offered to Zwift."""
+        if not self._char_props(di2.DFLY_CHANNELS):
+            raise RuntimeError(N_("No D-Fly channels – assign the buttons to D-Fly channels in Shimano E-TUBE"))
+        self._services = []
+        self._dfly.reset()
+        await client.start_notify(di2.DFLY_CHANNELS, lambda _c, data: self._dfly_report(bytes(data)))
+        self._was_connected = True
+        self._set_state("connected")
+        await self._disconnected.wait()
+        raise RuntimeError(N_("Connection to the device lost"))
+
+    def _dfly_report(self, value: bytes) -> None:
+        log.debug("%s D-Fly: %s", self.cfg.address, value.hex(" "))
+        presses = self._dfly.feed(value)
+        if presses:
+            self.values = {"last_press": presses[-1][0]}
+            self.values_at = time.monotonic()
+            self.hooks.presses(self, presses)
 
     def _start_grace(self) -> None:
         if self._server.running and (self._grace is None or self._grace.done()):
@@ -484,8 +551,9 @@ class BridgedDevice:
 
     def _collect_services(self, client: BleakClient) -> list[dircon.Service]:
         out = []
+        wanted = gatt.SHIFTER_SERVICES if self.shifter else gatt.BRIDGED_SERVICES
         for s in client.services:
-            if s.uuid not in gatt.BRIDGED_SERVICES:
+            if s.uuid not in wanted:
                 continue
             chars = []
             for c in s.characteristics:
@@ -510,19 +578,23 @@ class BridgedDevice:
 
     def _notified(self, char_uuid: str, data: bytearray) -> None:
         value = bytes(data)
-        pending = self._pending.get(char_uuid)
-        if pending and not pending.done():
-            pending.set_result(value)
+        answer, forward = self._pending.get(char_uuid, (None, True))
+        if answer and not answer.done():
+            answer.set_result(value)
             log.debug("%s: control point %s answers %s", self.cfg.address, char_uuid[4:8], value.hex(" "))
-        self._server.notify(char_uuid, value)
+        if forward or not answer:
+            self._server.notify(char_uuid, value)
         decoder = gatt.DECODERS.get(char_uuid)
         if decoder:
             log.debug("%s %s: %s", self.cfg.address, char_uuid[4:8], value.hex(" "))
             try:
-                self.values.update(decoder(value))
+                decoded = decoder(value)
+                self.values.update(decoded)
                 self.values_at = time.monotonic()
             except Exception:
-                pass
+                return
+            if char_uuid == gatt.INDOOR_BIKE_DATA and "speed_kmh" in decoded:
+                self.hooks.speed(self, decoded["speed_kmh"])
 
     def _set_state(self, state: str, error: str = "") -> None:
         self.state = state

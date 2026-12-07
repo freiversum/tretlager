@@ -33,10 +33,16 @@ class BridgeError(Exception):
     pass
 
 
+class Int32(int):
+    """Signed integer argument (plain ints go out as uint32)."""
+
+
 def _gvariant(value) -> str:
     """Python value as GVariant text for gdbus."""
     if isinstance(value, bool):
         return "true" if value else "false"
+    if isinstance(value, Int32):
+        return f"int32 {int(value)}"
     if isinstance(value, int):
         return f"uint32 {value}"
     return "'" + str(value).replace("\\", "\\\\").replace("'", "\\'") + "'"
@@ -114,6 +120,16 @@ def set_local_only(local_only: bool, run=subprocess.run) -> None:
 def set_adapter(address: str, run=subprocess.run) -> None:
     """Select the Bluetooth adapter by address; empty = BlueZ default adapter."""
     _call("SetAdapter", address, timeout=60, run=run)
+
+
+def shift(delta: int, run=subprocess.run) -> dict:
+    """Shift virtual gears (negative = easier); returns the shifting state."""
+    return json.loads(_call("Shift", Int32(delta), run=run))
+
+
+def set_shifting(changes: dict, run=subprocess.run) -> dict:
+    """Change settings of virtual shifting; returns the shifting state."""
+    return json.loads(_call("SetShifting", json.dumps(changes), run=run))
 
 
 def unit_installed(run=subprocess.run) -> bool:

@@ -4,6 +4,20 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+### Added
+- *Shifting*: virtual shifting with the buttons of a wireless Shimano Di2 (12-speed). The chain
+  stays on one gear; the extra buttons, assigned to D-Fly channels in Shimano E-TUBE, shift 24
+  virtual gears (presets standard, compact, wide; hold for three gears). The sensor bridge
+  connects to the Di2 like a sensor (role "shifter", D-Fly service `18EF`, no pairing) and
+  rewrites the gradient Zwift sends to the trainer (FTMS op code 0x11) so that the trainer
+  brakes like the road in the virtual gear at the current speed; it sends the new gradient on
+  every shift. Its own writes and their answers stay away from Zwift. ERG mode passes through
+  unchanged. Off by default.
+- Gear display over the Zwift window during the ride (Plasma only): a small box in a chosen
+  corner, placed and kept on top by a KWin script; it follows the bridge's new `GearChanged`
+  D-Bus signal without polling.
+- Bridge D-Bus methods `Shift` and `SetShifting`, shifting state in the status JSON.
+
 ## [0.15.1] - 2026-11-29
 
 ### Fixed

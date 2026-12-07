@@ -38,7 +38,7 @@ ColumnsPage {
     Component.onCompleted: backend.setSensorPolling(true)
 
     PageHero {
-        iconName: "configure-shortcuts"
+        iconName: Qt.resolvedUrl("../../data/icons/tretlager-shifting-symbolic.svg")
         title: i18n("Virtual shifting")
         text: i18n("Leave the chain on one gear. The buttons of your Shimano Di2 shift virtual gears, and Tretlager has the trainer brake as hard as the road in that gear would. Zwift itself does not notice.")
     }
@@ -84,7 +84,10 @@ ColumnsPage {
                 contentItem: RowLayout {
                     spacing: Kirigami.Units.largeSpacing
                     Controls.Button {
-                        icon.name: "list-remove"
+                        text: "−"
+                        font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.6
+                        Layout.preferredWidth: height * 1.3
+                        Accessible.name: i18n("Easier gear")
                         Controls.ToolTip.text: i18n("Easier gear")
                         Controls.ToolTip.visible: hovered
                         onClicked: backend.shift(-1)
@@ -106,7 +109,10 @@ ColumnsPage {
                         }
                     }
                     Controls.Button {
-                        icon.name: "list-add"
+                        text: "+"
+                        font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.6
+                        Layout.preferredWidth: height * 1.3
+                        Accessible.name: i18n("Harder gear")
                         Controls.ToolTip.text: i18n("Harder gear")
                         Controls.ToolTip.visible: hovered
                         onClicked: backend.shift(1)

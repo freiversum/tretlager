@@ -24,6 +24,9 @@ RowLayout {
                   ? Qt.resolvedUrl("../../data/icons/de.linuxundich.Tretlager.svg") : ""
         Layout.preferredWidth: Kirigami.Units.iconSizes.enormous
         Layout.preferredHeight: Kirigami.Units.iconSizes.enormous
+        // Tretlager's own line icons (data/icons/*-symbolic.svg) in the text colour of the theme
+        isMask: String(hero.iconName).endsWith("-symbolic.svg")
+        color: Kirigami.Theme.textColor
     }
     ColumnLayout {
         id: extraColumn

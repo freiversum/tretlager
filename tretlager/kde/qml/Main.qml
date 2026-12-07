@@ -63,7 +63,8 @@ Kirigami.ApplicationWindow {
             },
             Kirigami.Action {
                 text: i18n("Shifting")
-                icon.name: "configure-shortcuts"
+                icon.source: Qt.resolvedUrl("../../data/icons/tretlager-shifting-symbolic.svg")
+                icon.color: Kirigami.Theme.textColor
                 checkable: true
                 checked: root.current === "shifting"
                 onTriggered: root.show("shifting")

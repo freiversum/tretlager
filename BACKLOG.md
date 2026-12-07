@@ -345,7 +345,7 @@ Implementation in milestones (core Python `tretlager/core`, UI PySide6 + Kirigam
 - [ ] Gear display also shows on Zwift's home screen: hide it outside a ride?
 - [ ] Other button sources (keyboard, watch, Zwift Click)
 - [x] Research Zwift's own virtual shifting through the bridge (docs/zwift-native-shifting.md, 2026-12-07): blocked, Zwift wants the controller over Bluetooth
-- [ ] Experiment: does Zwift under Wine list a "Zwift Ride" controller offered over DIRCON? Only then the trainer part
+- [x] Experiment (`tools/experiments/zwift-ride-dircon.py`): does Zwift under Wine list a "Zwift Ride" controller offered over DIRCON? No (old service and `FC82`, 2026-12-07); own shifting stays
 
 ## Start
 

@@ -47,12 +47,29 @@ message), reverse engineered by the community, not published by Zwift:
 - **Licence**: SHIFTR is GPL-3.0 (only); reading it to learn the protocol is fine, copying code
   would tie that part to GPL-3.0. Tretlager is GPL-3.0-or-later.
 
+## Experiment on tinytin (2026-12-07): negative
+
+A script served Zwift's controller service over DIRCON (the DIRCON code from
+`tretlager/wristpilot`, the same way the watch remote offers its Sterzo steering), announced with
+`avahi-publish` as "Zwift SF2" (the name a real Ride advertises) with `ble-service-uuids` set to
+the service. It answered the Ride handshake ("RideOn", info request `00 08 00`) and would have sent
+shift-up presses (message `0x23`) once Zwift listened.
+
+- Variant 1, old service `00000001-19ca-4651-86e5-fa29dcdd09d1`: Zwift never connected.
+- Variant 2, new service `FC82`: Zwift never connected.
+- In Zwift's pairing screen, *Controls*, filter *All*: only the Sterzo of the watch remote.
+
+Zwift found the Sterzo over the same mDNS and DIRCON path, so the announcement itself works:
+Zwift does not take Zwift controllers from Direct Connect, at least not with only the service in
+the TXT record. A real Ride is recognised by its BLE manufacturer data (`0x094A`), which DIRCON
+cannot carry. Without a controller Zwift never turns its own shifting on.
+
 ## Result
 
-Not worth building now. The one cheap experiment that could change this: advertise a "Zwift Ride"
-controller over DIRCON/mDNS from the bridge and see whether Zwift (under Wine) lists it under
-*Controls*. Only if it does, the trainer part follows. Until then the own grade rewrite and the
-gear overlay stay.
+Not possible with Zwift under Wine as of now: Zwift wants its controller over Bluetooth, and the
+experiment above shows it does not take one over Direct Connect. The own grade rewrite and the
+gear overlay stay. Worth another look only if Wine gets working Bluetooth GATT or Zwift starts
+listing controllers from Direct Connect.
 
 Sources (local copies were made with `werkbank web`, not kept in the repo):
 - https://github.com/andrewbmoss/SHIFTR (README, VirtualShifting.md)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:26+0100\n"
+"POT-Creation-Date: 2026-12-07 11:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -890,7 +890,7 @@ msgstr ""
 msgid "System prepared"
 msgstr ""
 
-#: tretlager/kde/qml/AboutPage.qml:13 tretlager/kde/qml/Main.qml:94
+#: tretlager/kde/qml/AboutPage.qml:13 tretlager/kde/qml/Main.qml:95
 msgid "About Tretlager"
 msgstr ""
 
@@ -1300,12 +1300,12 @@ msgid "In Zwift: %1"
 msgstr ""
 
 #: tretlager/kde/qml/DeviceDelegate.qml:201
-#: tretlager/kde/qml/ShiftingPage.qml:189
+#: tretlager/kde/qml/ShiftingPage.qml:195
 msgid "Resume"
 msgstr ""
 
 #: tretlager/kde/qml/DeviceDelegate.qml:201
-#: tretlager/kde/qml/ShiftingPage.qml:189
+#: tretlager/kde/qml/ShiftingPage.qml:195
 msgid "Pause"
 msgstr ""
 
@@ -1403,11 +1403,11 @@ msgstr ""
 msgid "Gear"
 msgstr ""
 
-#: tretlager/kde/qml/GearOverlay.qml:56 tretlager/kde/qml/ShiftingPage.qml:149
+#: tretlager/kde/qml/GearOverlay.qml:56 tretlager/kde/qml/ShiftingPage.qml:155
 msgid "ERG"
 msgstr ""
 
-#: tretlager/kde/qml/HelpPage.qml:13 tretlager/kde/qml/Main.qml:79
+#: tretlager/kde/qml/HelpPage.qml:13 tretlager/kde/qml/Main.qml:80
 msgid "Help"
 msgstr ""
 
@@ -1895,29 +1895,29 @@ msgstr ""
 msgid "Shifting"
 msgstr ""
 
-#: tretlager/kde/qml/Main.qml:72 tretlager/kde/qml/WatchRemotePage.qml:10
+#: tretlager/kde/qml/Main.qml:73 tretlager/kde/qml/WatchRemotePage.qml:10
 #: tretlager/kde/qml/WatchRemotePage.qml:21
 #: tretlager/kde/qml/WatchRemotePage.qml:56
 msgid "Watch remote"
 msgstr ""
 
-#: tretlager/kde/qml/Main.qml:120
+#: tretlager/kde/qml/Main.qml:121
 msgid "Zwift is still running"
 msgstr ""
 
-#: tretlager/kde/qml/Main.qml:122
+#: tretlager/kde/qml/Main.qml:123
 msgid ""
 "If Tretlager quits now, Zwift ends too. Best save and end the ride in Zwift "
 "first; Tretlager only minimises itself during the ride."
 msgstr ""
 
-#: tretlager/kde/qml/Main.qml:123
+#: tretlager/kde/qml/Main.qml:124
 msgid ""
 "Tretlager will then not tidy up after the ride. Best end the ride in Zwift "
 "first; Tretlager only minimises itself during the ride."
 msgstr ""
 
-#: tretlager/kde/qml/Main.qml:127
+#: tretlager/kde/qml/Main.qml:128
 msgid "Quit anyway"
 msgstr ""
 
@@ -2117,7 +2117,7 @@ msgid ""
 "trainer wakes up; a heart rate strap only transmits with skin contact."
 msgstr ""
 
-#: tretlager/kde/qml/SensorsPage.qml:114 tretlager/kde/qml/ShiftingPage.qml:209
+#: tretlager/kde/qml/SensorsPage.qml:114 tretlager/kde/qml/ShiftingPage.qml:215
 msgid "Searching…"
 msgstr ""
 
@@ -2125,7 +2125,7 @@ msgstr ""
 msgid "Search for sensors"
 msgstr ""
 
-#: tretlager/kde/qml/SensorsPage.qml:115 tretlager/kde/qml/ShiftingPage.qml:210
+#: tretlager/kde/qml/SensorsPage.qml:115 tretlager/kde/qml/ShiftingPage.qml:216
 msgid "Turn on the sensor bridge for this."
 msgstr ""
 
@@ -2141,11 +2141,11 @@ msgstr ""
 msgid "%1 · signal %2"
 msgstr ""
 
-#: tretlager/kde/qml/SensorsPage.qml:142 tretlager/kde/qml/ShiftingPage.qml:231
+#: tretlager/kde/qml/SensorsPage.qml:142 tretlager/kde/qml/ShiftingPage.qml:237
 msgid "Paired"
 msgstr ""
 
-#: tretlager/kde/qml/SensorsPage.qml:142 tretlager/kde/qml/ShiftingPage.qml:231
+#: tretlager/kde/qml/SensorsPage.qml:142 tretlager/kde/qml/ShiftingPage.qml:237
 msgid "Add"
 msgstr ""
 
@@ -2372,216 +2372,221 @@ msgstr ""
 msgid "Off – the trainer gets Zwift's gradient unchanged"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:88
+#: tretlager/kde/qml/ShiftingPage.qml:90 tretlager/kde/qml/ShiftingPage.qml:91
 msgid "Easier gear"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:103
+#: tretlager/kde/qml/ShiftingPage.qml:106
 msgid "of %1 · %2"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:110
+#: tretlager/kde/qml/ShiftingPage.qml:115
+#: tretlager/kde/qml/ShiftingPage.qml:116
 msgid "Harder gear"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:148
+#: tretlager/kde/qml/ShiftingPage.qml:154
 msgid "Gradient from Zwift"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:149
+#: tretlager/kde/qml/ShiftingPage.qml:155
 msgid "to the trainer"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:150
+#: tretlager/kde/qml/ShiftingPage.qml:156
 msgid "%1 km/h"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:150
+#: tretlager/kde/qml/ShiftingPage.qml:156
 msgid "speed of the trainer"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:165
+#: tretlager/kde/qml/ShiftingPage.qml:171
 msgid "Shift buttons"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:167
+#: tretlager/kde/qml/ShiftingPage.qml:173
 msgid ""
 "Tretlager reads the buttons of a wireless Shimano Di2 (12-speed, e.g. 105, "
 "Ultegra, Dura-Ace) through the rear derailleur. The buttons must be assigned "
 "to D-Fly channels in Shimano's E-TUBE app."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:185
+#: tretlager/kde/qml/ShiftingPage.qml:191
 msgid "last: channel %1"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:197
+#: tretlager/kde/qml/ShiftingPage.qml:203
 msgid "Remove"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:209
+#: tretlager/kde/qml/ShiftingPage.qml:215
 msgid "Search for Di2"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:210
+#: tretlager/kde/qml/ShiftingPage.qml:216
 msgid "Press a shift button first so the derailleur wakes up."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:219
+#: tretlager/kde/qml/ShiftingPage.qml:225
 msgid "No Di2 found"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:220
+#: tretlager/kde/qml/ShiftingPage.qml:226
 msgid ""
 "Press a shift button and search again. A Di2 connected to a bike computer or "
 "the E-TUBE app is not visible to other devices."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:228
+#: tretlager/kde/qml/ShiftingPage.qml:234
 msgid "Shimano Di2 · signal %1 dBm"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:240
+#: tretlager/kde/qml/ShiftingPage.qml:246
 msgid "Button assignment"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:253
+#: tretlager/kde/qml/ShiftingPage.qml:259
 msgid "D-Fly channel %1"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:254
+#: tretlager/kde/qml/ShiftingPage.qml:260
 msgid "Hold: three gears at once"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:255
+#: tretlager/kde/qml/ShiftingPage.qml:261
 msgid "One gear easier"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:255
+#: tretlager/kde/qml/ShiftingPage.qml:261
 msgid "One gear harder"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:255
+#: tretlager/kde/qml/ShiftingPage.qml:261
 msgid "Nothing"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:266
+#: tretlager/kde/qml/ShiftingPage.qml:272
 msgid "Feel"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:268
+#: tretlager/kde/qml/ShiftingPage.qml:274
 msgid ""
 "For every gear Tretlager works out how much force the road would take at "
 "your speed and sends the matching gradient to the trainer. So shifting also "
 "works on the flat and downhill. Zwift's trainer difficulty still applies."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:273
+#: tretlager/kde/qml/ShiftingPage.qml:279
 msgid "Gears"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:274
+#: tretlager/kde/qml/ShiftingPage.qml:280
 msgid "24 gears, spaced like a road cassette"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:276
+#: tretlager/kde/qml/ShiftingPage.qml:282
 msgid "Standard (0.75–5.49)"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:276
+#: tretlager/kde/qml/ShiftingPage.qml:282
 msgid "Compact (1.00–4.00)"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:276
+#: tretlager/kde/qml/ShiftingPage.qml:282
 msgid "Wide (0.50–6.50)"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:284
+#: tretlager/kde/qml/ShiftingPage.qml:290
 msgid "Chainring on the trainer"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:293
+#: tretlager/kde/qml/ShiftingPage.qml:299
 msgid "Sprocket on the trainer"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:294
+#: tretlager/kde/qml/ShiftingPage.qml:300
 msgid "The chain stays here during the ride. Virtual gear %1 equals this gear."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:303
+#: tretlager/kde/qml/ShiftingPage.qml:309
 msgid "Weight of rider and bike (kg)"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:304
+#: tretlager/kde/qml/ShiftingPage.qml:310
 msgid "As entered in Zwift, plus the bike"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:321
+#: tretlager/kde/qml/ShiftingPage.qml:327
 msgid "Display"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:324
+#: tretlager/kde/qml/ShiftingPage.qml:330
 msgid "Show the gear over Zwift"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:325
-msgid "A small box in a corner of the Zwift window during the ride"
+#: tretlager/kde/qml/ShiftingPage.qml:331
+msgid "A small box over the Zwift window during the ride"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:326
+#: tretlager/kde/qml/ShiftingPage.qml:332
 msgid "Only on the Plasma desktop"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:333
-msgid "Corner"
+#: tretlager/kde/qml/ShiftingPage.qml:339
+msgid "Position"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:335
+#: tretlager/kde/qml/ShiftingPage.qml:341
+msgid "Left, below the power"
+msgstr ""
+
+#: tretlager/kde/qml/ShiftingPage.qml:341
 msgid "Top right"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:335
+#: tretlager/kde/qml/ShiftingPage.qml:341
 msgid "Top left"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:335
+#: tretlager/kde/qml/ShiftingPage.qml:341
 msgid "Bottom right"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:335
+#: tretlager/kde/qml/ShiftingPage.qml:341
 msgid "Bottom left"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:342
+#: tretlager/kde/qml/ShiftingPage.qml:348
 msgid "Set up the Di2"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:346
+#: tretlager/kde/qml/ShiftingPage.qml:352
 msgid "1. Assign D-Fly channels"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:347
+#: tretlager/kde/qml/ShiftingPage.qml:353
 msgid ""
 "In Shimano's E-TUBE app, assign the extra buttons on top of the levers to D-"
 "Fly channels: left channel 1, right channel 2. The shift paddles keep "
 "shifting the real derailleur."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:348
+#: tretlager/kde/qml/ShiftingPage.qml:354
 msgid "2. Close E-TUBE and the bike computer"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:349
+#: tretlager/kde/qml/ShiftingPage.qml:355
 msgid ""
 "The derailleur accepts only a few connections. Disconnect E-TUBE and, if "
 "needed, the bike computer before searching."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:350
+#: tretlager/kde/qml/ShiftingPage.qml:356
 msgid "3. Chain on the middle"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:351
+#: tretlager/kde/qml/ShiftingPage.qml:357
 msgid ""
 "Shift the real chain to the gear entered under “Feel” and leave it there "
 "during the ride."

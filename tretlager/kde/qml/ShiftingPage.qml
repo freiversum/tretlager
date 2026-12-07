@@ -328,7 +328,7 @@ ColumnsPage {
         FormCard.FormCard {
             FormCard.FormSwitchDelegate {
                 text: i18n("Show the gear over Zwift")
-                description: sp.sh.overlayAvailable ? i18n("A small box in a corner of the Zwift window during the ride")
+                description: sp.sh.overlayAvailable ? i18n("A small box over the Zwift window during the ride")
                                                       : i18n("Only on the Plasma desktop")
                 checked: sp.display.overlay === true
                 enabled: sp.sh.overlayAvailable === true
@@ -336,10 +336,10 @@ ColumnsPage {
             }
             FormCard.FormDelegateSeparator {}
             FormCard.FormComboBoxDelegate {
-                text: i18n("Corner")
-                readonly property var corners: ["top-right", "top-left", "bottom-right", "bottom-left"]
-                model: [i18n("Top right"), i18n("Top left"), i18n("Bottom right"), i18n("Bottom left")]
-                currentIndex: Math.max(0, corners.indexOf(sp.display.corner || "top-right"))
+                text: i18n("Position")
+                readonly property var corners: ["left", "top-right", "top-left", "bottom-right", "bottom-left"]
+                model: [i18n("Left, below the power"), i18n("Top right"), i18n("Top left"), i18n("Bottom right"), i18n("Bottom left")]
+                currentIndex: Math.max(0, corners.indexOf(sp.display.corner || "left"))
                 enabled: sp.sh.overlayAvailable === true && sp.display.overlay === true
                 onActivated: function (i) { backend.setGearDisplay("corner", corners[i]) }
             }

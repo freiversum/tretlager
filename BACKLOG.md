@@ -338,5 +338,15 @@ Implementation in milestones (core Python `tretlager/core`, UI PySide6 + Kirigam
 - [x] Bridge: Di2 as device role `shifter` (indications, press decoding), unit tests with recorded report patterns
 - [x] Bridge: rewrite FTMS `0x11` grade per gear, own writes without answers to Zwift, ERG passes through
 - [x] D-Bus `Shift`, `SetShifting`, state in `Changed`; KDE page/card; gear display over Zwift
-- [ ] Test on tinytin with KICKR + Di2 (D-Fly reports, trainer lag, feel in high gears)
+- [x] Test on tinytin with KICKR + Di2 (2026-12-07): real Di2 "focus" without pairing, short/long
+      presses on channels 1/2 (±1/±3), KICKR takes the rewritten grades, Zwift sees none of the bridge's own answers
+- [x] Gear display: default position on the left below Zwift's power panel (top right covered the minimap)
+- [ ] Feel in high gears on a real ride (speed > 0; so far only checked at standstill)
+- [ ] Gear display also shows on Zwift's home screen: hide it outside a ride?
 - [ ] Other button sources (keyboard, watch, Zwift Click)
+
+## Start
+
+- [ ] "Checking the sign-in" waits without a hint while KDE Wallet asks for its password, and the
+      wallet dialog can sit behind the Tretlager window (tinytin, 2026-12-07): after a few seconds
+      say "Unlock the keyring" and raise the dialog if possible

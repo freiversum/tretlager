@@ -93,7 +93,8 @@ rate strap.
 - **Workouts**: In ERG mode Zwift sets the power itself. Shifting rests until Zwift drives the
   trainer with the road again.
 - **Gear display**: Zwift does not show the virtual gear. On the Plasma desktop Tretlager shows it
-  in a corner of the Zwift window during the ride.
+  over the Zwift window during the ride, on the left below Zwift's power panel. Other positions:
+  *Shifting* page, *Display*.
 
 ## Sign-in
 <!-- icon: user-identity -->

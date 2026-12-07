@@ -11,7 +11,7 @@ def state_dir(monkeypatch, tmp_path):
 
 
 def test_defaults_and_validation():
-    assert gearoverlay.settings() == {"overlay": True, "corner": "top-right"}
+    assert gearoverlay.settings() == {"overlay": True, "corner": "left"}
     gearoverlay.set_option("corner", "bottom-left")
     gearoverlay.set_option("corner", "middle")
     gearoverlay.set_option("overlay", "yes")
@@ -20,6 +20,7 @@ def test_defaults_and_validation():
 
 
 @pytest.mark.parametrize("corner,x,y", [
+    ("left", "z.x + 24", "z.y + Math.round(z.height * 0.25)"),
     ("top-right", "z.x + z.width - w.width - 24", "z.y + 96"),
     ("bottom-left", "z.x + 24", "z.y + z.height - w.height - 24"),
 ])

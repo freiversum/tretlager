@@ -13,8 +13,8 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   brakes like the road in the virtual gear at the current speed; it sends the new gradient on
   every shift. Its own writes and their answers stay away from Zwift. ERG mode passes through
   unchanged. Off by default.
-- Gear display over the Zwift window during the ride (Plasma only): a small box in a chosen
-  corner, placed and kept on top by a KWin script; it follows the bridge's new `GearChanged`
+- Gear display over the Zwift window during the ride (Plasma only): a small box on the left below
+  Zwift's power panel (where Zwift's HUD leaves room) or in a chosen corner, placed and kept on top by a KWin script; it follows the bridge's new `GearChanged`
   D-Bus signal without polling.
 - Bridge D-Bus methods `Shift` and `SetShifting`, shifting state in the status JSON.
 

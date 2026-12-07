@@ -5,7 +5,7 @@ Zwift does not show the virtual gear: it knows nothing about it. Tretlager shows
 its own window or keep it on top, so a KWin script does that: it keeps the window above the
 others, out of the task bar and the window switcher, and follows the Zwift window when it moves.
 
-Settings in state.json ("gear_display"): overlay on/off and the corner.
+Settings in state.json ("gear_display"): overlay on/off and the position ("corner").
 """
 
 from __future__ import annotations
@@ -17,11 +17,15 @@ from . import launch, state
 
 WINDOW_TITLE = "Tretlager Gear"
 SCRIPT_NAME = "tretlager-gear"
-CORNERS = ("top-right", "top-left", "bottom-right", "bottom-left")
-DEFAULTS = {"overlay": True, "corner": "top-right"}
+# "left": left edge, just below Zwift's power panel – the one spot Zwift's HUD leaves free.
+# The corners stay for other layouts; top right covers Zwift's minimap.
+CORNERS = ("left", "top-right", "top-left", "bottom-right", "bottom-left")
+DEFAULTS = {"overlay": True, "corner": "left"}
 # Distance from the edges of the Zwift window, in pixels. At the top Zwift draws its own bar.
 MARGIN = 24
 TOP = 96
+# Zwift scales its HUD with the window height; the power panel ends at about a fifth of it.
+BELOW_POWER = 0.25
 
 
 def settings() -> dict:
@@ -43,6 +47,12 @@ def script(corner: str) -> str:
     """KWin script: keep the gear window above the Zwift window, in `corner`."""
     right = "right" in corner
     top = "top" in corner
+    if corner == "left":
+        y = f"z.y + Math.round(z.height * {BELOW_POWER})"
+    elif top:
+        y = f"z.y + {TOP}"
+    else:
+        y = f"z.y + z.height - w.height - {MARGIN}"
     return f"""
 const isZwift = {launch.ZWIFT_WINDOW};
 const isGear = (w) => w.caption === {json.dumps(WINDOW_TITLE)};
@@ -57,7 +67,7 @@ function place() {{
         if (!zwift) continue;
         const z = zwift.clientGeometry;
         const x = {"z.x + z.width - w.width - " + str(MARGIN) if right else "z.x + " + str(MARGIN)};
-        const y = {"z.y + " + str(TOP) if top else "z.y + z.height - w.height - " + str(MARGIN)};
+        const y = {y};
         if (w.x !== x || w.y !== y) {{
             w.frameGeometry = {{x: x, y: y, width: w.width, height: w.height}};
         }}

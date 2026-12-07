@@ -98,7 +98,8 @@ Pulsgurt.
 - **Workouts**: Im ERG-Modus gibt Zwift die Leistung selbst vor. Das Schalten ruht, bis Zwift die
   Rolle wieder nach der Strecke steuert.
 - **Ganganzeige**: Zwift zeigt den virtuellen Gang nicht. Unter Plasma blendet Tretlager ihn
-  während der Fahrt in einer Ecke des Zwift-Fensters ein.
+  während der Fahrt über dem Zwift-Fenster ein, links unter Zwifts Leistungsanzeige. Andere
+  Positionen: Seite *Schalten*, *Anzeige*.
 
 ## Anmeldung
 <!-- icon: user-identity -->

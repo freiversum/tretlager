@@ -597,6 +597,8 @@ class Backend(QObject):
                                              "otherDevices": [], "adapterMissing": False})
                     return
                 st = bridgectl.status()
+                if st is not None:  # the Sterzo follows the bridge's network mode
+                    self._watch.set_bridge_local(st.get("local_only", True))
                 ev = {"companion": False}
                 # Refresh the adapter list less often (one busctl call per adapter).
                 if time.monotonic() - self._adapters_at > 10:

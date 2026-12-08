@@ -39,7 +39,8 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   refused"). The bridge now listens on all addresses and, in the default mode for Zwift on this
   computer, accepts only connections from this computer's own addresses. In that mode the Sterzo
   is now announced on 127.0.0.1 as well (Wristpilot core with `steering_loopback`), so Zwift no
-  longer sees mixed addresses.
+  longer sees mixed addresses. Switching the bridge between "this computer" and "also in the
+  network" announces the Sterzo again the same way, without restarting Tretlager.
 
 ## [0.15.1] - 2026-11-29
 

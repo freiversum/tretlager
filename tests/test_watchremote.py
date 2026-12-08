@@ -124,3 +124,20 @@ def test_snapshot_has_companion_fields(monkeypatch):
     snap = watchremote.WatchRemote(lambda: None).snapshot()
     assert snap["companion"] is False and snap["companionAllowed"] is True
     assert snap["companionLinked"] is False and snap["companionNoLogin"] is False
+
+
+def test_sterzo_follows_bridge_network_mode():
+    from tretlager.core import watchremote
+
+    class FakeRunner:
+        calls = []
+
+        def set_steering_loopback(self, on):
+            self.calls.append(on)
+
+    w = watchremote.WatchRemote(on_change=lambda: None)
+    w.set_bridge_local(False)           # no runner yet: nothing happens
+    w.runner = FakeRunner()
+    w.set_bridge_local(False)
+    w.set_bridge_local(True)
+    assert FakeRunner.calls == [False, True]

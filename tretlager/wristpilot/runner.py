@@ -228,6 +228,22 @@ class BridgeRunner:
         self._submit(self._apply_steering())
         self._changed()
 
+    def set_steering_loopback(self, on: bool) -> Future | None:
+        """Switch the Sterzo announcement between 127.0.0.1 and the LAN addresses from any thread,
+        e.g. when Tretlager's bridge changes between "this computer" and "also in the network".
+        A running Sterzo is announced again; Zwift reconnects to it."""
+        if on == self.steering_loopback:
+            return None
+        self.steering_loopback = on
+        return self._submit(self._reannounce_steering())
+
+    async def _reannounce_steering(self) -> None:
+        if self.steering:
+            await self.steering.stop()
+            self.steering = None
+        await self._apply_steering()
+        self._changed()
+
     def send_chat(self, text: str) -> Future | None:
         """Send a chat message to the riders nearby over the Companion link (Future of bool)."""
         if not self.companion:

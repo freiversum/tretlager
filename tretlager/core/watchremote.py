@@ -134,6 +134,12 @@ class WatchRemote:
             c.save(CONFIG_FILE)
         self.on_change()
 
+    def set_bridge_local(self, local_only: bool) -> None:
+        """The sensor bridge changed between "this computer" and "also in the network": announce
+        the Sterzo the same way, otherwise Zwift sees mixed addresses (see _make_runner)."""
+        if self.runner:
+            self.runner.set_steering_loopback(local_only)
+
     def chat_ready(self) -> bool:
         """The Companion link is up: chat messages can go to the game."""
         return bool(self.runner and self.runner.chat_ready)

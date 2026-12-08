@@ -241,7 +241,7 @@ class VoiceChat:
             db = audio.level_db(frame)
             self._floor.feed(db)
             now = time.monotonic()
-            if now - last >= LEVEL_EVERY:
+            if self._meter and now - last >= LEVEL_EVERY:   # only the page shows it, not the ride
                 last = now
                 self.level = db
                 self.on_change()
@@ -304,7 +304,7 @@ class VoiceChat:
                 self.on_change()
         if not (self._active and cfg["wake"]) and not self._meter:
             self._close_mic()
-        self._floor.floor = min(self._floor.floor, seg.floor) if self._floor.floor > -89 else seg.floor
+        self._floor.floor = seg.floor   # the latest measurement of the room
         if seg.timed_out or not seg.audio:
             self._show("failed", error="nothing heard")
             return

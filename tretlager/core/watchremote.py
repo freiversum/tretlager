@@ -86,7 +86,12 @@ class WatchRemote:
         except SinkError as e:
             applog.warning("Watch remote: no keyboard output (%s)", e)
             sink, self.sink_error = KeySink(), str(e)
-        runner = BridgeRunner(Config.load(CONFIG_FILE), config_path=CONFIG_FILE, sink=sink, token_provider=zwift_token)
+        from ..bridge.config import BridgeConfig
+        # Sterzo on 127.0.0.1 like the sensors: Zwift takes one address for all DIRCON devices,
+        # mixed announcements made it pick the LAN address and miss the sensors (2026-12-08)
+        local = BridgeConfig.load().local_only
+        runner = BridgeRunner(Config.load(CONFIG_FILE), config_path=CONFIG_FILE, sink=sink,
+                              token_provider=zwift_token, steering_loopback=local)
         from ..wristpilot import actions
         runner.handlers[actions.DICTATE] = lambda _value: bool(self.on_dictate and self.on_dictate())
         runner.on_event.append(self._event)

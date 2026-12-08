@@ -24,10 +24,16 @@ class Announcer:
 
 class AvahiAnnouncer(Announcer):
     AVAHI = "org.freedesktop.Avahi"
+    PUBLISH_NO_REVERSE = 16  # no PTR record for 127.0.0.1
+    LOOPBACK = "127.0.0.1"
 
-    def __init__(self) -> None:
+    def __init__(self, loopback: bool = False) -> None:
+        """loopback: Zwift runs on this computer. The service then points to its own host name
+        with 127.0.0.1, like Tretlager's sensor bridge. Zwift takes one address for all DIRCON
+        devices it finds; mixed announcements (LAN and loopback) made it pick the LAN address."""
         self._bus = None
         self._group = None
+        self.loopback = loopback
 
     async def _call(self, path, interface, member, signature="", body=None):
         from dbus_fast import BusType, Message, MessageType
@@ -44,12 +50,18 @@ class AvahiAnnouncer(Announcer):
         await self.withdraw()
         (group,) = await self._call("/", f"{self.AVAHI}.Server", "EntryGroupNew")
         records = [f"{k}={v}".encode() for k, v in txt.items()]
+        host = ""
+        if self.loopback:
+            host = f"wristpilot-{port}.local"
+            await self._call(group, f"{self.AVAHI}.EntryGroup", "AddAddress", "iiuss",
+                             [-1, 0, self.PUBLISH_NO_REVERSE, host, self.LOOPBACK])
         # interface any, IPv4 only (see Tretlager's mdns.py: link-local AAAA confuses clients)
         await self._call(group, f"{self.AVAHI}.EntryGroup", "AddService", "iiussssqaay",
-                         [-1, 0, 0, name, service_type, "", "", port, records])
+                         [-1, 0, 0, name, service_type, "", host, port, records])
         await self._call(group, f"{self.AVAHI}.EntryGroup", "Commit")
         self._group = group
-        log.info("mDNS: %s %s on port %d", name, service_type, port)
+        log.info("mDNS: %s %s on port %d%s", name, service_type, port,
+                 f" ({host} → {self.LOOPBACK})" if host else "")
 
     async def withdraw(self):
         if self._group:
@@ -86,5 +98,6 @@ class ZeroconfAnnouncer(Announcer):
         self._zc = self._info = None
 
 
-def default_announcer() -> Announcer:
-    return ZeroconfAnnouncer() if sys.platform == "win32" else AvahiAnnouncer()
+def default_announcer(loopback: bool = False) -> Announcer:
+    """loopback: point the service to 127.0.0.1 (Linux only; on Windows the LAN addresses)."""
+    return ZeroconfAnnouncer() if sys.platform == "win32" else AvahiAnnouncer(loopback=loopback)

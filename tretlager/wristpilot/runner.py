@@ -34,7 +34,8 @@ class BridgeRunner:
     def __init__(self, config: Config | None = None, config_path: Path | None = None,
                  sink: KeySink | None = None, announcer: Announcer | None = None,
                  peripheral_factory: Callable[..., Peripheral] | None = None,
-                 token_provider: Callable[[], str | None] | None = None) -> None:
+                 token_provider: Callable[[], str | None] | None = None,
+                 steering_loopback: bool = False) -> None:
         self.config_path = config_path
         self.config = config or Config.load(config_path)
         self._sink = sink
@@ -46,6 +47,8 @@ class BridgeRunner:
         self.companion: CompanionLink | None = None
         self.steering: SteeringServer | None = None
         self.token_provider = token_provider   # blocking; Zwift access token for the Companion link
+        # announce the Sterzo on 127.0.0.1 (Zwift on this computer, e.g. next to Tretlager's bridge)
+        self.steering_loopback = steering_loopback
         self.loop: asyncio.AbstractEventLoop | None = None
         self.thread: threading.Thread | None = None
         self.error = ""                   # last fatal error, for the user interface
@@ -149,7 +152,8 @@ class BridgeRunner:
         if want and not self.steering:
             # own announcer (one mDNS entry each); none when a test injected its own announcer
             self.steering = SteeringServer(self.config.steering_port,
-                                           announcer=None if self._announcer else default_announcer(),
+                                           announcer=None if self._announcer
+                                           else default_announcer(loopback=self.steering_loopback),
                                            angle=self.config.steering_angle,
                                            duration=self.config.steering_time)
             try:

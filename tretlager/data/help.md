@@ -96,6 +96,21 @@ rate strap.
   over the Zwift window during the ride, on the left below Zwift's power panel. Other positions:
   *Shifting* page, *Display*.
 
+## Voice chat
+<!-- icon: audio-input-microphone -->
+
+- **How it works**: Press the trigger, speak a sentence, pause. Tretlager recognises it on this
+  computer (whisper.cpp), shows it over Zwift for three seconds and then sends it to the riders
+  nearby. Pressing the trigger again or saying “stop” cancels it.
+- **Triggers**: a keyboard shortcut (Meta+Space by default, also while Zwift is in front), a
+  Shimano Di2 button set to *Voice chat message* on the *Shifting* page, the Wristpilot action
+  *Dictate chat message*, or a wake word such as “Tretlager” (off by default).
+- **Needs**: the Companion link on the *Watch remote* page (a watch is not needed for it) and the
+  speech model, downloaded once on the *Voice chat* page (148 MB, the more accurate one 488 MB).
+- **Privacy**: No audio leaves the computer. With the wake word on, the microphone stays open
+  during the ride; until the word only this one word is recognised, nothing is stored.
+- **Microphone**: A headset works far better than a built-in microphone next to the fan.
+
 ## Sign-in
 <!-- icon: user-identity -->
 
@@ -114,7 +129,8 @@ using it is at your own risk.**
 <!-- icon: security-high -->
 
 - **No usage data**: Tretlager only connects to Zwift, GitHub (winetricks) and Microsoft
-  (components via winetricks). Zwift itself sends crash reports to Sentry.
+  (components via winetricks), and – when the voice chat models are downloaded – Hugging Face and
+  alphacephei.com. Zwift itself sends crash reports to Sentry.
 - **Everything in one place**: `~/.var/app/de.linuxundich.Tretlager/` – Zwift environment and backups
   under `data/tretlager`, bridge settings under `config/tretlager`, cache under `cache/tretlager`.
 - **Removing**: Uninstalling removes the program; the Zwift environment (about 9 GB) stays until the

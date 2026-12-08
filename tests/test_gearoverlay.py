@@ -33,3 +33,9 @@ def test_script_places_window_in_corner(corner, x, y):
 def test_signed_argument_for_shift():
     assert bridgectl._gvariant(bridgectl.Int32(-2)) == "int32 -2"
     assert bridgectl._gvariant(3) == "uint32 3"
+
+
+def test_voice_box_sits_below_the_gear_display():
+    js = gearoverlay.script("left", gearoverlay.VOICE_TITLE, gearoverlay.VOICE_BELOW)
+    assert '"Tretlager Voice"' in js and "Tretlager Gear" not in js
+    assert f"Math.round(z.height * 0.25) + {gearoverlay.VOICE_BELOW};" in js

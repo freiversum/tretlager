@@ -255,10 +255,15 @@ is where Tretlager comes in: the old computer can stay, only the system undernea
    one gear; the bridge reads the Di2's D-Fly channels and rewrites the gradient Zwift sends to
    the trainer (FTMS) for the virtual gear, from the road force at the current speed. A small box
    over the Zwift window shows the gear. Off by default.
+6. Experimental: *voice chat*. A spoken sentence goes to the riders nearby: whisper.cpp recognises
+   it on the computer, the text stands over Zwift for a few seconds (cancel by button or by saying
+   "stop") and goes out over the Companion link. Triggers: global shortcut (portal), Di2 button,
+   Wristpilot action, or a Vosk wake word. Off by default; see [docs/voice-chat.md](docs/voice-chat.md).
 
 No telemetry, no changed Zwift files, no bypassing of sign-in or licence checks. Network traffic
 goes only to Zwift, to GitHub for winetricks and to the download sources of winetricks (Microsoft
-fonts, .NET and WebView2) during setup.
+fonts, .NET and WebView2) during setup, and to Hugging Face and alphacephei.com when the voice chat
+models are downloaded.
 
 The interface uses Kirigami and Kirigami Addons on PySide6, the bridge uses
 [Bleak](https://github.com/hbldh/bleak). [qdomyos-zwift](https://github.com/cagnulein/qdomyos-zwift)

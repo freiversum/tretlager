@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprachnachricht in den Chat – Mockup</title>
+<style>
+  :root {
+    --bg: #eff0f1; --card: #fcfcfc; --text: #232629; --muted: #707d8a; --line: #dcdfe2;
+    --accent: #3daee9; --accent-soft: #d6eefb; --warn: #f67400; --warn-soft: #fde9d6;
+    --ok: #27ae60; --bad: #da4453;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+  header { padding: 18px 24px 8px; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); max-width: 900px; }
+  .switcher { display: flex; gap: 6px; padding: 10px 24px 2px; flex-wrap: wrap; align-items: center; }
+  .switcher .cap { color: var(--muted); font-size: 12.5px; margin-right: 4px; min-width: 110px; }
+  .switcher button { border: 1px solid var(--line); background: var(--card); color: var(--text);
+                     padding: 6px 12px; border-radius: 4px; cursor: pointer; font: inherit; }
+  .switcher button.on { border-color: var(--accent); background: var(--accent-soft); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; padding: 12px 24px 32px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  .window { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .titlebar { background: #dee0e2; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+  .app { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 560px; }
+  .side { background: #e3e5e7; border-right: 1px solid var(--line); padding: 10px 6px; }
+  .side div { padding: 7px 10px; border-radius: 4px; }
+  .side div.on { background: var(--accent); color: #fff; }
+  .side div.new::after { content: "neu"; font-size: 10px; margin-left: 6px; padding: 0 5px; border-radius: 3px;
+                         background: var(--accent-soft); color: #1d6a91; }
+  .side div.on.new::after { background: #fff; }
+  .page { padding: 16px 20px 24px; }
+  .page h2 { font-size: 20px; font-weight: 400; margin: 0 0 14px; }
+  .fhead { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 4px 6px; }
+  .fcard { background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 48px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row .txt { flex: 1; min-width: 0; }
+  .row .lbl { display: block; }
+  .row .desc { display: block; color: var(--muted); font-size: 12.5px; }
+  .row .val { color: var(--muted); }
+  .row.dim { opacity: .45; }
+  .ico { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: #1d6a91;
+         display: grid; place-items: center; font-size: 13px; flex: none; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 6px; }
+  select, input[type=text] { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  .sw { width: 36px; height: 20px; border-radius: 10px; background: #bdc3c7; position: relative; flex: none; cursor: pointer; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .sw.on { background: var(--accent); }
+  .sw.on::after { left: 18px; }
+  .btn { border: 1px solid var(--line); background: #fff; padding: 4px 10px; border-radius: 4px; font: inherit; cursor: pointer; }
+  .meter { width: 140px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 38%; background: var(--ok); }
+  .note { margin: 8px 4px 0; padding: 8px 12px; border-radius: 4px; background: var(--warn-soft); color: #7a3a00; font-size: 12.5px; }
+  .info { margin: 8px 4px 0; padding: 8px 12px; border-radius: 4px; background: var(--accent-soft); color: #1d4f6b; font-size: 12.5px; }
+  aside h3 { font-size: 14px; margin: 0 0 6px; }
+  aside p, aside li { color: #3b4045; font-size: 13px; }
+  aside ul { padding-left: 18px; margin: 4px 0 12px; }
+  .pro { color: var(--ok); } .con { color: var(--bad); }
+  /* Zwift preview */
+  .zwift { margin-top: 18px; border-radius: 6px; overflow: hidden; position: relative; height: 230px;
+           background: linear-gradient(#8fc6e8 0 46%, #6aa84f 46% 100%); }
+  .zwift .road { position: absolute; left: 38%; right: 38%; bottom: 0; height: 54%; background: #6b6b6b;
+                 clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); }
+  .zwift .hud { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.55);
+                color: #fff; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
+  .zwift .chat { position: absolute; right: 8px; top: 40px; width: 210px; background: rgba(0,0,0,.45); color: #fff;
+                 border-radius: 4px; padding: 6px 8px; font-size: 11.5px; }
+  .zwift .chat b { color: #ffd24a; font-weight: 600; }
+  .zwift .lbl { position: absolute; bottom: 6px; right: 8px; color: #fff; font-size: 11px; text-shadow: 0 1px 2px #000; }
+  .osd { position: absolute; left: 10px; bottom: 12px; width: 300px; background: rgba(35,38,41,.88); color: #fff;
+         border-radius: 6px; padding: 9px 11px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .osd .st { font-size: 11.5px; color: #b9c2cb; display: flex; align-items: center; gap: 6px; }
+  .osd .st .rec { width: 9px; height: 9px; border-radius: 50%; background: var(--bad); animation: blink 1s infinite; }
+  .osd .msg { margin-top: 4px; font-size: 14px; }
+  .osd .bar { margin-top: 7px; height: 4px; border-radius: 2px; background: #4d545b; overflow: hidden; }
+  .osd .bar i { display: block; height: 100%; background: var(--accent); }
+  .osd .keys { margin-top: 6px; font-size: 11px; color: #b9c2cb; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .steps { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .steps button { border: 1px solid var(--line); background: var(--card); padding: 4px 10px; border-radius: 4px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .steps button.on { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sprachnachricht in den Chat – Mockup</h1>
+  <p>Während der Fahrt einen Satz sprechen, Tretlager erkennt ihn lokal (whisper.cpp, nichts geht ins Netz) und schickt ihn über
+     die vorhandene Companion-Verbindung als Chatnachricht an alle in der Nähe. Oben die Auslöse-Variante wählen, darunter
+     die Bestätigung. Rechts Abwägung und offene Entscheidungen.</p>
+</header>
+<div class="switcher"><span class="cap">Auslöser</span>
+  <button data-k="trig" data-v="ptt" class="on">A · Taste drücken</button>
+  <button data-k="trig" data-v="wake">B · Kommandowort</button>
+  <button data-k="trig" data-v="both">C · beides</button>
+</div>
+<div class="switcher"><span class="cap">Bestätigung</span>
+  <button data-k="conf" data-v="count" class="on">1 · Countdown, dann senden</button>
+  <button data-k="conf" data-v="say">2 · „Senden“ sagen</button>
+  <button data-k="conf" data-v="none">3 · sofort senden</button>
+</div>
+<main>
+  <div>
+    <div class="window">
+      <div class="titlebar">Tretlager</div>
+      <div class="app">
+        <div class="side">
+          <div>Übersicht</div><div>Sensoren</div><div>Schalten</div><div>Uhr-Fernbedienung</div>
+          <div class="on new">Sprachchat</div><div>Zwift</div><div>Hilfe</div>
+        </div>
+        <div class="page" id="page"></div>
+      </div>
+    </div>
+  </div>
+  <aside id="aside"></aside>
+</main>
+<script>
+const state = { trig: "ptt", conf: "count", step: 0 };
+document.querySelectorAll(".switcher button").forEach(b => b.onclick = () => {
+  state[b.dataset.k] = b.dataset.v; state.step = 0;
+  document.querySelectorAll(`.switcher button[data-k=${b.dataset.k}]`).forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+const sw = on => `<div class="sw ${on ? "on" : ""}" onclick="this.classList.toggle('on')"></div>`;
+const row = (ico, lbl, desc, right, cls = "") =>
+  `<div class="row ${cls}"><div class="ico">${ico}</div><div class="txt"><span class="lbl">${lbl}</span>${desc ? `<span class="desc">${desc}</span>` : ""}</div>${right}</div>`;
+
+function settings() {
+  const ptt = state.trig !== "wake", wake = state.trig !== "ptt";
+  let h = `<h2>Sprachchat</h2>
+  <div class="fhead">Allgemein</div><div class="fcard">
+    ${row("💬", "Sprachnachrichten in den Chat", "Gesprochener Text geht als Nachricht an alle Fahrer in der Nähe. Braucht die Companion-Verbindung.", sw(true))}
+    ${row("●", "Companion-Verbindung", "", `<span class="val"><span class="dot"></span>verbunden</span>`)}
+  </div>
+  <div class="fhead">Mikrofon und Erkennung</div><div class="fcard">
+    ${row("🎤", "Mikrofon", "", `<select><option>Jabra Evolve2 (Headset)</option><option>Eingebautes Mikrofon</option></select>`)}
+    ${row("", "Pegel", "Sprechen zum Testen", `<div class="meter"><i></i></div>`)}
+    ${row("A", "Sprache", "", `<select><option>Deutsch</option><option>Englisch</option><option>automatisch</option></select>`)}
+    ${row("⚙", "Erkennungsmodell", "Wird einmalig heruntergeladen, läuft danach ohne Netz", `<select><option>klein (466 MB, ~1,5 s)</option><option>Basis (142 MB, ~0,6 s)</option><option>mittel (1,5 GB, ~4 s)</option></select>`)}
+  </div>
+  <div class="fhead">Auslösen</div><div class="fcard">`;
+  if (ptt) h += `
+    ${row("⌨", "Tastenkürzel", "Gilt systemweit, auch wenn Zwift im Vordergrund ist", `<button class="btn">Meta+Leertaste</button>`)}
+    ${row("⌚", "Uhr-Fernbedienung", "Neue Aktion „Diktieren“ auf eine Uhrentaste legen", `<select><option>lange Taste DOWN</option><option>aus</option></select>`)}
+    ${row("⚙", "Di2-Taste", "Freie D-Fly-Taste, wenn Schalten aktiv ist", `<select><option>aus</option><option>Kanal 3</option><option>Kanal 4</option></select>`)}`;
+  if (wake) h += `
+    ${row("🗣", "Kommandowort", "Danach sofort den Satz sprechen", `<select><option>„Tretlager“</option><option>„Hey Zwift“</option><option>„Nachricht“</option></select>`)}
+    ${row("👂", "Zuhören", "Nur während einer Fahrt; das Mikrofon ist sonst aus", `<select><option>nur während der Fahrt</option><option>immer, wenn Tretlager läuft</option></select>`)}
+    ${row("~", "Empfindlichkeit", "Höher: reagiert öfter, auch fälschlich (Lüfter, Rolle)", `<input type="range" min="1" max="10" value="5">`)}`;
+  h += `</div>
+  <div class="fhead">Vor dem Senden</div><div class="fcard">
+    ${state.conf === "count" ? row("⏱", "Senden nach", "Bis dahin mit derselben Taste oder „Stopp“ abbrechen", `<select><option>3 s</option><option>5 s</option></select>`) : ""}
+    ${state.conf === "say" ? row("✓", "Bestätigen mit", "Abbrechen mit „Stopp“; ohne Antwort verfällt die Nachricht nach 8 s", `<select><option>„Senden“</option><option>„Okay“</option></select>`) : ""}
+    ${state.conf === "none" ? row("!", "Sofort senden", "Kein Zurück: was erkannt wird, geht raus", `<span class="val">aktiv</span>`) : ""}
+    ${row("✂", "Länge begrenzen", "Zwift kürzt lange Nachrichten; Tretlager schneidet am Wortende", `<span class="val">120 Zeichen</span>`)}
+  </div>`;
+  if (wake) h += `<div class="note">Das Mikrofon läuft während der Fahrt durchgehend. Das Kommandowort wird lokal erkannt (Vosk, nur dieses eine Wort); erst danach nimmt Tretlager den Satz auf. Bei Lüfter und Rollengeräusch ist ein Headset Pflicht.</div>`;
+  h += `<div class="info">Nutzt die inoffizielle Companion-Schnittstelle (wie die Uhr-Fernbedienung) – Opt-in, gegen Zwifts Nutzungsbedingungen. Die Companion-App auf dem Handy wird dabei getrennt.</div>`;
+  return h + ride();
+}
+
+function steps() {
+  const s = [];
+  if (state.trig === "wake") s.push("lauscht");
+  s.push(state.trig === "wake" ? "„Tretlager“ erkannt" : "Taste gedrückt");
+  s.push("erkennt …");
+  if (state.conf !== "none") s.push(state.conf === "count" ? "Countdown" : "wartet auf „Senden“");
+  s.push("gesendet");
+  return s;
+}
+function osd(name) {
+  const msg = "Danke fürs Ziehen, ich bleib am Hinterrad";
+  switch (name) {
+    case "lauscht": return `<div class="osd" style="width:auto;padding:5px 9px"><div class="st">🎤 hört auf „Tretlager“</div></div>`;
+    case "Taste gedrückt": case "„Tretlager“ erkannt":
+      return `<div class="osd"><div class="st"><span class="rec"></span>Sprich jetzt … (Pause beendet)</div><div class="msg" style="color:#8d969e">…</div></div>`;
+    case "erkennt …": return `<div class="osd"><div class="st">⏳ erkenne …</div><div class="msg">${msg}</div></div>`;
+    case "Countdown": return `<div class="osd"><div class="st">💬 Chat · senden in 2 s</div><div class="msg">${msg}</div><div class="bar"><i style="width:66%"></i></div><div class="keys">Abbrechen: Taste erneut · „Stopp“</div></div>`;
+    case "wartet auf „Senden“": return `<div class="osd"><div class="st">💬 Chat · „Senden“ oder „Stopp“</div><div class="msg">${msg}</div><div class="bar"><i style="width:40%;background:#8d969e"></i></div></div>`;
+    case "gesendet": return `<div class="osd" style="width:auto"><div class="st" style="color:#7fd69c">✓ gesendet</div></div>`;
+  }
+}
+function ride() {
+  const s = steps(); if (state.step >= s.length) state.step = 0;
+  const cur = s[state.step];
+  const sent = cur === "gesendet";
+  return `<div class="fhead">So sieht es während der Fahrt aus</div>
+  <div class="zwift"><div class="road"></div><div class="hud">245 W · 90 rpm · 3,2 %</div>
+    <div class="chat"><div><b>M. Weber:</b> wer fährt mit zum Radio Tower?</div><div><b>J. Kim:</b> RO 👍</div>
+    ${sent ? `<div><b>C. Langner:</b> Danke fürs Ziehen, ich bleib am Hinterrad</div>` : ""}</div>
+    ${osd(cur)}<div class="lbl">Zwift (Anzeige von Tretlager links unten)</div></div>
+  <div class="steps">${s.map((x, i) => `<button class="${i === state.step ? "on" : ""}" onclick="state.step=${i};render()">${i + 1}. ${x}</button>`).join("")}</div>`;
+}
+
+const asides = {
+  ptt: `<h3>A · Taste drücken (Push-to-talk)</h3>
+    <p>Ein Druck auf Tastenkürzel, Uhrentaste oder freie Di2-Taste startet die Aufnahme, eine Sprechpause beendet sie. So macht es auch zMod (Knopf „Diktieren“).</p>
+    <ul><li class="pro">Mikrofon nur an, wenn gewollt – keine Fehlauslöser durch Lüfter oder Rolle</li>
+    <li class="pro">Uhr und Di2 sind schon da: Hände bleiben am Lenker</li>
+    <li class="pro">Kein zweites Erkennungssystem nötig</li>
+    <li class="con">Ohne Uhr/Di2 heißt es: zur Tastatur greifen</li></ul>`,
+  wake: `<h3>B · Kommandowort</h3>
+    <p>Tretlager lauscht während der Fahrt dauerhaft, aber nur auf ein Wort. Vosk mit festem Wortschatz (ein Wort + „unbekannt“) braucht ~3–5 % eines Kerns, der eigentliche Satz geht danach an whisper.cpp.</p>
+    <ul><li class="pro">Ganz ohne Hände</li>
+    <li class="con">Mikrofon immer offen (nur lokal, aber gefühlt „lauscht“)</li>
+    <li class="con">Rolle, Lüfter, Musik, Keuchen: Fehlauslöser oder Aussetzer, Headset faktisch Pflicht</li>
+    <li class="con">Kurze deutsche Wörter erkennt Vosk schlecht; „Tretlager“ hat drei Silben und ist selten – gut geeignet</li></ul>`,
+  both: `<h3>C · beides</h3>
+    <p>Taste ist Standard, Kommandowort lässt sich zusätzlich einschalten (aus im Auslieferungszustand). Baut sich in zwei Stufen: erst A, später B, ohne die Oberfläche umzuwerfen.</p>
+    <ul><li class="pro">Jeder wählt nach Ausstattung (Uhr, Di2, Headset)</li>
+    <li class="con">Mehr Einstellungen auf der Seite</li></ul>`,
+};
+const confs = {
+  count: `<h3>1 · Countdown</h3><p>Erkannter Text steht 3 s über Zwift, dann geht er raus. Abbruch mit derselben Taste oder „Stopp“. Mein Favorit: schnell, aber ein Fehler der Erkennung landet nicht ungesehen im Chat.</p>`,
+  say: `<h3>2 · „Senden“ sagen</h3><p>Sicherer, aber ein Satz mehr während der Anstrengung, und es braucht nach der Aufnahme kurz die Wort-Erkennung.</p>`,
+  none: `<h3>3 · sofort</h3><p>Am schnellsten. Erkennungsfehler (Namen, Zwift-Slang wie „RO“, „Draft“) gehen ungeprüft an alle in der Nähe.</p>`,
+};
+function render() {
+  document.getElementById("page").innerHTML = settings();
+  document.getElementById("aside").innerHTML = asides[state.trig] + confs[state.conf] + `
+    <h3>Technik (für alle Varianten gleich)</h3>
+    <ul><li><b>Erkennung:</b> whisper.cpp im Flatpak, Modell „small“ mehrsprachig, CPU oder Vulkan. Deutsch gut, Satzzeichen inklusive.</li>
+    <li><b>Mikrofon:</b> PipeWire über den vorhandenen pulseaudio-Socket, kein neues Recht nötig.</li>
+    <li><b>Senden:</b> CompanionToGame, Befehl SOCIAL_PLAYER_ACTION (25) mit socialAction TEXT_MESSAGE, Gruppe GLOBAL – wie Sauce for Zwift. Läuft über die Companion-Verbindung der Uhr-Fernbedienung.</li>
+    <li><b>Anzeige:</b> dieselbe KWin-Einblendung wie die Gang-Anzeige.</li></ul>
+    <h3>Offen – entscheidest du</h3>
+    <ul><li>Auslöser A, B oder C?</li><li>Bestätigung 1, 2 oder 3?</li>
+    <li>Modell: klein (Standard) oder Basis (schneller, schwächer)?</li>
+    <li>Wie zMod zusätzlich ein Textfeld im Fenster zum Nachbessern?</li>
+    <li>Schnellnachrichten („RO“, „Danke!“) auf Uhrentasten als Nebenprodukt?</li></ul>`;
+}
+render();
+</script>
+</body>
+</html>

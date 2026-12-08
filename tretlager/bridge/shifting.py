@@ -35,7 +35,8 @@ MAX_GRADE = 20.0
 RESEND_STEP = 0.2
 RESEND_INTERVAL = 2.0
 
-ACTIONS = {"down": -1, "up": 1, "none": 0}
+# "dictate" does not shift: the bridge reports the press (ButtonPressed) and the voice chat records
+ACTIONS = {"down": -1, "up": 1, "none": 0, "dictate": 0}
 LONG_PRESS_GEARS = 3
 
 
@@ -155,6 +156,10 @@ class Shifter:
         """Gear change for a press of D-Fly channel `channel` (1-based)."""
         step = ACTIONS.get(self.cfg.buttons.get(str(channel), "none"), 0)
         return step * (LONG_PRESS_GEARS if long else 1)
+
+    def command(self, channel: int) -> str:
+        """What channel `channel` is set to: "down", "up", "dictate" or "none"."""
+        return self.cfg.buttons.get(str(channel), "none")
 
     def trainer_grade(self) -> float | None:
         if self.sim is None:

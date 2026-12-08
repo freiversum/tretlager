@@ -101,6 +101,23 @@ Pulsgurt.
   während der Fahrt über dem Zwift-Fenster ein, links unter Zwifts Leistungsanzeige. Andere
   Positionen: Seite *Schalten*, *Anzeige*.
 
+## Sprachchat
+<!-- icon: audio-input-microphone -->
+
+- **So geht es**: Auslöser drücken, einen Satz sprechen, kurz Pause. Tretlager erkennt ihn auf
+  diesem Rechner (whisper.cpp), zeigt ihn drei Sekunden über Zwift und schickt ihn dann an die
+  Fahrer in der Nähe. Erneut drücken oder „Stopp“ sagen bricht ab.
+- **Auslöser**: ein Tastenkürzel (Standard Meta+Leertaste, auch wenn Zwift im Vordergrund ist),
+  eine Shimano-Di2-Taste, auf der Seite *Schalten* auf *Sprachnachricht* gestellt, die
+  Wristpilot-Aktion *Chatnachricht diktieren* oder ein Kommandowort wie „Tretlager“ (anfangs aus).
+- **Voraussetzungen**: die Companion-Verbindung auf der Seite *Uhr-Fernbedienung* (eine Uhr braucht
+  es dafür nicht) und das Sprachmodell, einmalig auf der Seite *Sprachchat* geladen (148 MB, das
+  genauere 488 MB).
+- **Datenschutz**: Keine Aufnahme verlässt den Rechner. Mit Kommandowort bleibt das Mikrofon
+  während der Fahrt offen; bis zum Wort wird nur dieses eine Wort erkannt, gespeichert wird nichts.
+- **Mikrofon**: Ein Headset funktioniert deutlich besser als ein eingebautes Mikrofon neben dem
+  Lüfter.
+
 ## Anmeldung
 <!-- icon: user-identity -->
 
@@ -119,7 +136,8 @@ Anmeldeseite von Zwift deshalb in einem eigenen Fenster. **Zwift erlaubt das nic
 <!-- icon: security-high -->
 
 - **Keine Nutzungsdaten**: Tretlager verbindet sich nur mit Zwift, GitHub (winetricks) und Microsoft
-  (Komponenten über winetricks). Zwift selbst sendet Absturzberichte an Sentry.
+  (Komponenten über winetricks), dazu beim Laden der Sprachchat-Modelle mit Hugging Face und
+  alphacephei.com. Zwift selbst sendet Absturzberichte an Sentry.
 - **Alles an einem Ort**: `~/.var/app/de.linuxundich.Tretlager/` – Zwift-Umgebung und Sicherungen
   unter `data/tretlager`, Einstellungen der Bridge unter `config/tretlager`, Zwischenspeicher unter
   `cache/tretlager`.

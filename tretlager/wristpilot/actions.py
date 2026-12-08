@@ -27,6 +27,7 @@ HUD = 0x44
 POWERUP = 0x50
 BELL = 0x80  # app-specific range 0x80-0x9F
 LANE = 0x81  # app-specific: lane change through the virtual steering device (steering.py)
+DICTATE = 0x82  # app-specific: the shell records a spoken chat message (Tretlager's voice chat)
 LANE_LEFT = 0x01
 LANE_RIGHT = 0x02
 
@@ -72,6 +73,8 @@ ACTIONS: tuple[Action, ...] = (
     # no key: Zwift steers only through a steering device; the bridge offers one (steering.py)
     Action(LANE, LANE_LEFT, "", "Lane left", "Spur links"),
     Action(LANE, LANE_RIGHT, "", "Lane right", "Spur rechts"),
+    # no key: handled by the shell that registered a handler (Engine.handlers), e.g. Tretlager
+    Action(DICTATE, ANY, "", "Dictate chat message", "Chatnachricht diktieren"),
     Action(SCREENSHOT, SHOT_PHOTO, "f10", "Photo", "Foto"),
     Action(SCREENSHOT, SHOT_VIDEO, "f9", "Video clip", "Video-Clip"),
     Action(CAMERA, CAMERA_NEXT, "camera", "Next camera view", "Nächste Kamera"),

@@ -43,19 +43,20 @@ def set_option(name: str, value) -> None:
         state.update("gear_display", **{name: value})
 
 
-def script(corner: str) -> str:
-    """KWin script: keep the gear window above the Zwift window, in `corner`."""
+def script(corner: str, title: str = WINDOW_TITLE, below: int = 0) -> str:
+    """KWin script: keep the window `title` above the Zwift window, in `corner`, `below` pixels lower
+    (the voice chat box sits under the gear display)."""
     right = "right" in corner
     top = "top" in corner
     if corner == "left":
-        y = f"z.y + Math.round(z.height * {BELOW_POWER})"
+        y = f"z.y + Math.round(z.height * {BELOW_POWER})" + (f" + {below}" if below else "")
     elif top:
         y = f"z.y + {TOP}"
     else:
         y = f"z.y + z.height - w.height - {MARGIN}"
     return f"""
 const isZwift = {launch.ZWIFT_WINDOW};
-const isGear = (w) => w.caption === {json.dumps(WINDOW_TITLE)};
+const isGear = (w) => w.caption === {json.dumps(title)};
 function place() {{
     const zwift = workspace.windowList().find(isZwift);
     for (const w of workspace.windowList()) {{
@@ -93,3 +94,17 @@ def show(corner: str, log: Callable[[str], None]) -> bool:
 
 def hide() -> None:
     launch.unload_kwin_script(SCRIPT_NAME)
+
+
+# Voice chat box (VoiceOverlay.qml): same mechanism, on the left below the gear display.
+VOICE_TITLE = "Tretlager Voice"
+VOICE_SCRIPT = "tretlager-voice"
+VOICE_BELOW = 110
+
+
+def show_voice(log: Callable[[str], None]) -> bool:
+    return launch.run_kwin_script(VOICE_SCRIPT, script("left", VOICE_TITLE, VOICE_BELOW), log, keep=True)
+
+
+def hide_voice() -> None:
+    launch.unload_kwin_script(VOICE_SCRIPT)

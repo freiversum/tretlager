@@ -17,7 +17,7 @@ from PySide6.QtQml import QQmlApplicationEngine
 from .. import APP_ID, BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH, __version__, build_id
 from . import desktopstyle, zwiftwindow
 from .i18n import LocalizedContext
-from ..core import applog, awake, bridgectl, btcompat, debug, display, gearoverlay, gnomealive, helpdoc, instance, launch, login, media, power, prepare, report, setup, state, systemcheck, watchremote, wine
+from ..core import applog, awake, bridgectl, btcompat, debug, display, gearoverlay, gnomealive, helpdoc, instance, launch, login, media, power, prepare, report, setup, state, systemcheck, voicechat, watchremote, wine
 from ..i18n import LANGUAGE, _, ngettext
 
 # Embedded sign-in (as in the official launcher): needs QtWebEngine. Without the module,
@@ -57,6 +57,7 @@ class Backend(QObject):
         self._init_shifting()
         self._init_watch()
         self._init_launch()
+        self._init_voice()
         self._init_report()
 
     @Property(list, notify=checksChanged)
@@ -289,6 +290,7 @@ class Backend(QObject):
     def on_quit(self) -> None:
         """Clean up on quit: if Zwift is no longer running, stop the bridge (unless on autostart).
         Otherwise it would keep running if the window closed before the post-ride cleanup."""
+        self._voice_stop()
         self._watch.stop()
         zwift = self._launch.get("zwiftRunning", False)
         applog.info("Window closed, Zwift running: %s", zwift)
@@ -406,6 +408,126 @@ class Backend(QObject):
     @Slot(str)
     def testWatchAction(self, name: str) -> None:
         self._watch.test(name)
+
+    # --- Voice chat ---
+
+    voiceChatChanged = Signal()
+    _voiceChanged = Signal()
+    _voicePressed = Signal()
+
+    def _init_voice(self) -> None:
+        from ..core.voice import shortcut
+        self._voice_sources: list = []
+        self._voice = voicechat.VoiceChat(send=self._watch.send_chat, chat_ready=self._watch.chat_ready,
+                                          on_change=self._voiceChanged.emit)   # worker thread → queued
+        self._voiceChanged.connect(self._on_voice_changed)
+        self._voicePressed.connect(self.voiceTrigger)
+        self._watch.on_dictate = self._dictate_from_watch
+        self._voice_overlay = False
+        self._shortcut = shortcut.GlobalShortcut(_("Voice chat message to Zwift"), self._voicePressed.emit,
+                                                 self._voiceChanged.emit)
+        if not QDBusConnection.sessionBus().connect("", BRIDGE_OBJECT_PATH, BRIDGE_BUS_NAME, "ButtonPressed",
+                                                    self, SLOT("onBridgeButton(QString)")):
+            applog.warning("D-Bus: cannot follow the Di2 buttons of the bridge")
+        self._apply_voice()
+
+    def _apply_voice(self) -> None:
+        cfg = voicechat.settings()
+        if cfg["enabled"]:
+            self._voice.start()
+            if cfg["shortcut"]:
+                self._shortcut.start()
+            else:
+                self._shortcut.stop()
+        else:
+            self._voice_stop()
+        self._update_voice()
+        self.voiceChatChanged.emit()
+
+    def _voice_stop(self) -> None:
+        self._shortcut.stop()
+        self._voice.stop()
+
+    def _dictate_from_watch(self) -> bool:
+        """Watch action "dictate" (runner thread)."""
+        if not voicechat.settings()["enabled"]:
+            return False
+        self._voicePressed.emit()
+        return True
+
+    @Slot(str)
+    def onBridgeButton(self, command: str) -> None:
+        if command == "dictate":
+            self.voiceTrigger()
+
+    def _on_voice_changed(self) -> None:
+        self.voiceChatChanged.emit()
+        self._update_voice_overlay()
+
+    def _update_voice(self) -> None:
+        self._voice.set_active(bool(self._launch.get("zwiftRunning")) and voicechat.settings()["enabled"])
+        self._update_voice_overlay()
+
+    def _update_voice_overlay(self) -> None:
+        """The box over Zwift shows while a sentence is on its way (and while it listens for the wake word)."""
+        wanted = (voicechat.settings()["enabled"] and bool(self._launch.get("zwiftRunning"))
+                  and gearoverlay.available() and self._voice.phase not in ("off", "idle"))
+        if wanted == self._voice_overlay:
+            return
+        self._voice_overlay = wanted
+        self.voiceChatChanged.emit()
+        if wanted:
+            threading.Thread(target=lambda: gearoverlay.show_voice(applog.warning), daemon=True).start()
+        else:
+            threading.Thread(target=gearoverlay.hide_voice, daemon=True).start()
+
+    @Property("QVariantMap", notify=voiceChatChanged)
+    def voiceChat(self) -> dict:
+        wr = self._watch.snapshot()
+        return dict(self._voice.snapshot(), overlay=self._voice_overlay, shortcutTrigger=self._shortcut.trigger,
+                    shortcutActive=self._shortcut.active, shortcutError=self._shortcut.error,
+                    companionOn=bool(wr.get("enabled") and wr.get("companion")),
+                    companionAllowed=bool(wr.get("companionAllowed")), sources=self._voice_sources)
+
+    @Slot()
+    def refreshVoiceSources(self) -> None:
+        from ..core.voice import audio
+
+        def work():
+            self._voice_sources = audio.sources()
+            self._voiceChanged.emit()
+        threading.Thread(target=work, daemon=True).start()
+
+    @Slot(str, "QVariant")
+    def setVoiceOption(self, name: str, value) -> None:
+        if name == "countdown":
+            value = int(value)
+        if voicechat.set_option(name, value):
+            applog.info("Voice chat: %s = %s", name, value if name != "device" else "(device)")
+            if name in ("enabled", "shortcut"):
+                self._apply_voice()
+            self.voiceChatChanged.emit()
+
+    @Slot()
+    def voiceTrigger(self) -> None:
+        if voicechat.settings()["enabled"]:
+            self._voice.trigger()
+
+    @Slot()
+    def voiceTest(self) -> None:
+        """"Try it" on the page: record and recognise, never send."""
+        self._voice.start()
+        self._voice.trigger(test=True)
+
+    @Slot(bool)
+    def setVoiceMeter(self, on: bool) -> None:
+        if on:
+            self._voice.start()
+        self._voice.set_meter(on)
+
+    @Slot("QVariantList")
+    def downloadVoiceModels(self, ids: list) -> None:
+        self._voice.fetch_models([str(i) for i in ids])
 
     # --- Sensors (bridge) ---
 
@@ -741,6 +863,7 @@ class Backend(QObject):
         self.launchChanged.emit()
         self._update_awake()
         self._update_overlay()
+        self._update_voice()
 
     # --- Keep the screen on during the ride ---
 

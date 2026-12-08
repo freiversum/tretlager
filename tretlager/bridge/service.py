@@ -60,6 +60,9 @@ class _Hooks(ShiftHooks):
     def presses(self, dev: BridgedDevice, presses: list) -> None:
         for channel, kind in presses:
             log.info("shifter: channel %d %s press", channel, kind)
+            if self.bridge.shifter.command(channel) == "dictate":
+                self.bridge.ButtonPressed("dictate")   # voice chat in the interface, also without shifting
+                continue
             delta = self.bridge.shifter.action(channel, kind == "long")
             if delta and self.bridge.shifter.cfg.enabled:
                 self.bridge.shift(delta)
@@ -338,6 +341,11 @@ class Bridge(ServiceInterface):
     @dbus_signal()
     def GearChanged(self, status: "s") -> "s":
         return status
+
+    @dbus_signal()
+    def ButtonPressed(self, command: "s") -> "s":
+        """A Di2 button set to a command for the interface ("dictate": voice chat)."""
+        return command
 
 
 async def run() -> None:

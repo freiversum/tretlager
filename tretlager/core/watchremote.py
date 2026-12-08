@@ -73,6 +73,7 @@ class WatchRemote:
         self.runner = None
         self.events: list[dict] = []
         self.sink_error = ""
+        self.on_dictate: Callable[[], bool] | None = None   # watch action "dictate" -> voice chat
 
     def _make_runner(self):
         from ..wristpilot.config import Config
@@ -86,6 +87,8 @@ class WatchRemote:
             applog.warning("Watch remote: no keyboard output (%s)", e)
             sink, self.sink_error = KeySink(), str(e)
         runner = BridgeRunner(Config.load(CONFIG_FILE), config_path=CONFIG_FILE, sink=sink, token_provider=zwift_token)
+        from ..wristpilot import actions
+        runner.handlers[actions.DICTATE] = lambda _value: bool(self.on_dictate and self.on_dictate())
         runner.on_event.append(self._event)
         runner.on_state.append(lambda _s: self.on_change())
         runner.on_status.append(self.on_change)
@@ -125,6 +128,21 @@ class WatchRemote:
             setattr(c, name, value)
             c.save(CONFIG_FILE)
         self.on_change()
+
+    def chat_ready(self) -> bool:
+        """The Companion link is up: chat messages can go to the game."""
+        return bool(self.runner and self.runner.chat_ready)
+
+    def send_chat(self, text: str) -> bool:
+        """Blocking; called from the voice chat thread."""
+        fut = self.runner.send_chat(text) if self.runner else None
+        if fut is None:
+            return False
+        try:
+            return bool(fut.result(5))
+        except Exception as e:  # noqa: BLE001 - timeout or a closed loop: not sent
+            applog.warning("Voice chat: sending failed (%s)", e)
+            return False
 
     def test(self, name: str) -> bool:
         if not self.runner or name not in TEST_ACTIONS:

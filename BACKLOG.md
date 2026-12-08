@@ -352,3 +352,11 @@ Implementation in milestones (core Python `tretlager/core`, UI PySide6 + Kirigam
 - [ ] "Checking the sign-in" waits without a hint while KDE Wallet asks for its password, and the
       wallet dialog can sit behind the Tretlager window (tinytin, 2026-12-07): after a few seconds
       say "Unlock the keyring" and raise the dialog if possible
+
+## Voice chat
+- [x] Plan and mockup with variants (docs/mockups/voice-chat.html); decided 2026-12-08: triggers by button, wake word optional (C), countdown
+- [x] whisper.cpp + Vosk wake word, model downloads, shortcut portal, Di2 and watch action, box over Zwift (docs/voice-chat.md)
+- [ ] Real ride: does Zwift show the message nearby, length limit, how long whisper `base` takes on tinytin while Zwift runs
+- [ ] Wake word with a headset and with the built-in microphone next to the fan: false triggers per hour, misses
+- [ ] Watch app (Wristpilot): tile or button for the action "Dictate chat message" (0x82)
+- [ ] Voice chat without the watch remote: Companion link on its own, without the Bluetooth service for the watch

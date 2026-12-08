@@ -54,6 +54,7 @@ class BridgeRunner:
         self.on_event: list[Callable[[Event], None]] = []
         self.on_state: list[Callable[[State], None]] = []
         self.on_status: list[Callable[[], None]] = []   # running/error/watch changes
+        self.handlers: dict[int, Callable[[int], bool]] = {}   # see Engine.handlers; set before start
 
     # --- Lifecycle on the loop ---
 
@@ -61,6 +62,7 @@ class BridgeRunner:
         self._stop = asyncio.Event()
         sink = self._sink or default_sink()
         self.engine = Engine(sink, self.config)
+        self.engine.handlers.update(self.handlers)
         self.engine.listeners += [lambda ev: [cb(ev) for cb in self.on_event]]
         self.engine.state_listeners += [lambda s: [cb(s) for cb in self.on_state]]
         info = f"Wristpilot {__version__} · {socket.gethostname()}".encode()
@@ -221,6 +223,16 @@ class BridgeRunner:
         self._submit(self._apply_companion())
         self._submit(self._apply_steering())
         self._changed()
+
+    def send_chat(self, text: str) -> Future | None:
+        """Send a chat message to the riders nearby over the Companion link (Future of bool)."""
+        if not self.companion:
+            return None
+        return self._submit(self.companion.chat(text))
+
+    @property
+    def chat_ready(self) -> bool:
+        return bool(self.companion and self.companion.linked)
 
     def test_action(self, action: int, value: int = 1) -> Future | None:
         """Run an action as if the watch had sent it ("Test actions" in the shells)."""

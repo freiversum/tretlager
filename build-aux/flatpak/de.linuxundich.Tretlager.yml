@@ -60,6 +60,44 @@ modules:
   # bleak, dbus-fast, SecretStorage as pinned wheels (build-aux/flatpak/gen-python-deps.py)
   - python-deps.json
 
+  # Voice chat: speech to text (whisper-server, docs/voice-chat.md). Portable x86-64 build
+  # (GGML_NATIVE=OFF: SSE4.2/AVX2/FMA/F16C, like Zwift's own requirements); the models are
+  # downloaded on request, not part of the Flatpak.
+  - name: whisper-cpp
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DGGML_NATIVE=OFF
+      - -DWHISPER_BUILD_TESTS=OFF
+      - -DWHISPER_BUILD_EXAMPLES=ON
+      - -DWHISPER_BUILD_SERVER=ON
+      - -DWHISPER_SDL2=OFF
+      - -DWHISPER_CURL=OFF
+      - -DWHISPER_FFMPEG=OFF
+    post-install:
+      # only the server is used; drop the other example programs
+      - find /app/bin -maxdepth 1 -type f \( -name 'whisper-*' -o -name 'vad-*' -o -name 'quantize' \) ! -name whisper-server -delete
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.5.tar.gz
+        sha256: ff1a9053feb509ff9d7729703355541ae9690073a6b1c40eb692c962e0dc1720
+
+  # Voice chat: wake word and spoken "stop" with Vosk. Only libvosk.so from the official wheel;
+  # Tretlager loads it with ctypes (core/voice/wake.py), so srt/requests/tqdm are not needed.
+  - name: libvosk
+    buildsystem: simple
+    build-commands:
+      - python3 -m zipfile -e vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl wheel
+      - install -Dm755 wheel/vosk/libvosk.so /app/lib/libvosk.so
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/fc/ca/83398cfcd557360a3d7b2d732aee1c5f6999f68618d1645f38d53e14c9ff/vosk-0.3.45-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl
+        sha256: 25e025093c4399d7278f543568ed8cc5460ac3a4bf48c23673ace1e25d26619f
+
   # Wine from source as WoW64 (64-bit Unix part, 32-bit Windows code via mingw), like the
   # WoW64 Flatpak on Flathub. Prebuilt Kron4ek WoW64 builds crashed at startup in every Flatpak
   # runtime (virtual_init, code 139); the KDE runtime has no 32-bit extensions.

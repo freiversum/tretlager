@@ -2,8 +2,8 @@
 
 The bridge listens on TCP and registers that address with Zwift's relay; the running game then
 connects and streams its state (power-up, turn choices at the next junction, social actions). The
-bridge sends commands the same way – turns including straight on, U-turn, Ride On, power-up and
-emotes – without keyboard and without window focus.
+bridge sends commands the same way – turns including straight on, U-turn, Ride On, power-up,
+emotes and chat messages to the riders nearby – without keyboard and without window focus.
 
 Plain mode as used by Sauce for Zwift: every message is a 4-byte big-endian length plus a
 protobuf message (GameToCompanion from the game, CompanionToGame to the game). Field numbers
@@ -46,8 +46,11 @@ GAME_SESSION_INFO, CLIENT_INFO, INTERSECTION_AHEAD, CLIENT_ACTION = 3, 4, 6, 15
 CMD_CAMERA, CMD_ELBOW, CMD_WAVE, CMD_RIDE_ON, CMD_BELL, CMD_HAMMER, CMD_TOAST, CMD_NICE = 1, 4, 5, 6, 7, 8, 9, 10
 CMD_SCREENSHOT, CMD_POWERUP, CMD_CUSTOM, CMD_U_TURN, CMD_PAIRING, CMD_PACKET, CMD_VIDEO = 17, 21, 22, 23, 28, 29, 31
 SUB_LEFT, SUB_STRAIGHT, SUB_RIGHT, SUB_HUD_ON, SUB_HUD_OFF = 1010, 1011, 1012, 1080, 1081
+CMD_SOCIAL = 25            # CompanionToGameCommand.socialAction (field 11) carries a SocialPlayerAction
 START_CONNECTED_SESSION, ACTION_BAR_OPEN = 5, 10
-RIDE_ON_SOCIAL = 2
+TEXT_MESSAGE_SOCIAL, RIDE_ON_SOCIAL = 1, 2
+GROUP_GLOBAL = 1           # MessageGroupType: the public chat, shown to the riders nearby
+CHAT_MAX = 200             # longer messages are cut at a word boundary
 
 # Zwift POWERUP_TYPE (powerUpId - 1) -> Wristpilot power-up id (watch: Protocol.PU_*)
 PU_NONE, PU_UNKNOWN = 0, 10
@@ -125,6 +128,7 @@ class CompanionLink:
         self.api = api
         self.state = GameState()
         self.athlete_id = 0
+        self.profile: dict = {}   # name, avatar and country for chat messages
         self.error = ""
         self.registered = False
         self.hud_on = True
@@ -175,7 +179,8 @@ class CompanionLink:
                         self._fail("no Zwift sign-in")
                     else:
                         if not self.athlete_id:
-                            self.athlete_id = await loop.run_in_executor(None, self.api.athlete_id, token)
+                            self.profile = await loop.run_in_executor(None, self.api.profile, token)
+                            self.athlete_id = self.profile["id"]
                         await loop.run_in_executor(None, self.api.register_phone, token, self.address, self.port)
                         if not self.registered or self.error:
                             log.info("Companion: registered %s:%d for athlete %d", self.address, self.port,
@@ -290,6 +295,20 @@ class CompanionLink:
             self.on_change()
         return ok
 
+    async def chat(self, text: str) -> bool:
+        """Send `text` to the public chat (riders nearby), as the Companion app does.
+        Same fields as Sauce for Zwift's chatMessage(): sender's profile, no recipient, group GLOBAL."""
+        text = chat_text(text)
+        if not text or not self.linked:
+            return False
+        p = self.profile
+        social = {1: self.athlete_id, 2: 0, 3: TEXT_MESSAGE_SOCIAL, 4: p.get("firstName", ""),
+                  5: p.get("lastName", ""), 6: text, 7: p.get("imageSrc", ""), 8: p.get("countryCode", 0),
+                  10: GROUP_GLOBAL}
+        ok = await self._send([{2: CMD_SOCIAL, 11: social}])
+        log.info("Companion: chat message (%d characters) %s", len(text), "sent" if ok else "failed")
+        return ok
+
     # --- What the game tells us ---
 
     def handle_game_message(self, data: bytes, now: float | None = None) -> None:
@@ -359,6 +378,15 @@ class CompanionLink:
                     st.turns.clear()
                 return True
         return False
+
+
+def chat_text(text: str, limit: int = CHAT_MAX) -> str:
+    """One line, at most `limit` characters, cut at a word boundary."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit + 1].rsplit(" ", 1)[0]
+    return (cut if len(cut) > limit // 2 else text[:limit]).rstrip(" ,;:-")
 
 
 def turn_bit(title: str, direction: int) -> int:

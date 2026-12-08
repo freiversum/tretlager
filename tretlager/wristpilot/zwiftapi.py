@@ -51,9 +51,16 @@ def _request(method: str, url: str, token: str | None = None, body: dict | None 
         raise ZwiftApiError(f"{method} {urllib.parse.urlparse(url).path}: {e}") from None
 
 
+def profile(token: str, opener=urllib.request.urlopen) -> dict:
+    """The signed-in rider: id plus what a chat message carries (name, avatar, country)."""
+    raw = json.loads(_request("GET", f"{API}/api/profiles/me", token, opener=opener))
+    return {"id": int(raw["id"]), "firstName": str(raw.get("firstName") or ""),
+            "lastName": str(raw.get("lastName") or ""), "imageSrc": str(raw.get("imageSrc") or ""),
+            "countryCode": int(raw.get("countryCode") or 0)}
+
+
 def athlete_id(token: str, opener=urllib.request.urlopen) -> int:
-    profile = json.loads(_request("GET", f"{API}/api/profiles/me", token, opener=opener))
-    return int(profile["id"])
+    return profile(token, opener)["id"]
 
 
 def register_phone(token: str, address: str, port: int, opener=urllib.request.urlopen) -> None:

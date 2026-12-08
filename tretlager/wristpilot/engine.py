@@ -44,6 +44,8 @@ class Engine:
         self.obc = obc                       # obc.ObcServer or None
         self.companion = companion           # companion.CompanionLink or None
         self.steering = steering             # steering.SteeringServer or None
+        # action id -> handler(value) -> bool, for actions a shell handles itself (actions.DICTATE)
+        self.handlers: dict[int, Callable[[int], bool]] = {}
         self._last_game: bytes | None = None
         self.camera = actions.CameraCycle()
         self.last_write = 0.0
@@ -154,6 +156,9 @@ class Engine:
             return Result.DISABLED
         if action is None:
             return Result.UNKNOWN_ACTION
+        handler = self.handlers.get(action.id)
+        if handler is not None:
+            return Result.OK if handler(cmd.value) else Result.NOT_RUNNING
         if action.id == actions.LANE:
             if not self.steering:
                 return Result.NO_STEERING

@@ -252,13 +252,13 @@ ColumnsPage {
                     required property int index
                     Layout.fillWidth: true
                     spacing: 0
-                    readonly property var actions: ["down", "up", "none"]
+                    readonly property var actions: ["down", "up", "dictate", "none"]
                     FormCard.FormDelegateSeparator { visible: index > 0 }
                     FormCard.FormComboBoxDelegate {
                         Layout.fillWidth: true
                         text: i18n("D-Fly channel %1", modelData)
                         description: index < 2 ? i18n("Hold: three gears at once") : ""
-                        model: [i18n("One gear easier"), i18n("One gear harder"), i18n("Nothing")]
+                        model: [i18n("One gear easier"), i18n("One gear harder"), i18n("Voice chat message"), i18n("Nothing")]
                         currentIndex: Math.max(0, parent.actions.indexOf((sp.cfg.buttons || {})[String(modelData)] || "none"))
                         onActivated: function (i) { backend.setShiftingOption("button" + modelData, parent.actions[i]) }
                     }

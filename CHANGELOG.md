@@ -17,6 +17,15 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   Zwift's power panel (where Zwift's HUD leaves room) or in a chosen corner, placed and kept on top by a KWin script; it follows the bridge's new `GearChanged`
   D-Bus signal without polling.
 - Bridge D-Bus methods `Shift` and `SetShifting`, shifting state in the status JSON.
+- *Voice chat*: speak a sentence during the ride and it goes to the riders nearby. whisper.cpp
+  recognises it on the computer (model `base` or `small`, downloaded once with pinned checksums),
+  the text stands over the Zwift window for 3 or 5 seconds and is then sent over the Companion link
+  as a chat message (`SOCIAL_PLAYER_ACTION`, public group). Pressing the trigger again or saying
+  "stop" cancels it. Triggers: a global shortcut through the GlobalShortcuts portal (Meta+Space
+  preferred), a Di2 button set to "Voice chat message", the Wristpilot action "Dictate chat
+  message", or an optional wake word ("Tretlager" and others, Vosk with a one-word grammar, only
+  during the ride). Off by default. The Flatpak brings whisper-server 1.9.5 and libvosk 0.3.45.
+- Bridge D-Bus signal `ButtonPressed` for Di2 buttons set to a command for the interface.
 
 ## [0.15.1] - 2026-11-29
 

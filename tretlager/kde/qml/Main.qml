@@ -27,7 +27,8 @@ Kirigami.ApplicationWindow {
     readonly property bool inWizard: current === "setup"
     readonly property bool navigation: !inWizard || backend.setupComplete
     readonly property var destinations: ({
-        "overview": "MainPage.qml", "sensors": "SensorsPage.qml", "shifting": "ShiftingPage.qml", "watch": "WatchRemotePage.qml", "help": "HelpPage.qml",
+        "overview": "MainPage.qml", "sensors": "SensorsPage.qml", "shifting": "ShiftingPage.qml", "watch": "WatchRemotePage.qml", "voice": "VoiceChatPage.qml",
+        "help": "HelpPage.qml",
         "about": "AboutPage.qml" })
 
     function show(name, props) {
@@ -75,6 +76,13 @@ Kirigami.ApplicationWindow {
                 checkable: true
                 checked: root.current === "watch"
                 onTriggered: root.show("watch")
+            },
+            Kirigami.Action {
+                text: i18n("Voice chat")
+                icon.name: "audio-input-microphone"
+                checkable: true
+                checked: root.current === "voice"
+                onTriggered: root.show("voice")
             },
             Kirigami.Action {
                 text: i18n("Help")
@@ -171,5 +179,7 @@ Kirigami.ApplicationWindow {
     WarningDialog { id: warningDialog }
     // Gear over the Zwift window (virtual shifting)
     GearOverlay {}
+    // Voice chat message over the Zwift window
+    VoiceOverlay {}
     function showWarnings() { warningDialog.open() }
 }

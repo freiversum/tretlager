@@ -110,14 +110,21 @@ modules:
   # bleak, dbus-fast, SecretStorage as pinned wheels (build-aux/flatpak/gen-python-deps.py)
   - python-deps.json
 
-  # Voice chat: speech to text (whisper-server, docs/voice-chat.md). Portable x86-64 build
-  # (GGML_NATIVE=OFF: SSE4.2/AVX2/FMA/F16C, like Zwift's own requirements); the models are
-  # downloaded on request, not part of the Flatpak.
+  # Voice chat: speech to text (whisper-server, docs/voice-chat.md). Portable x86-64 build with
+  # SSE4.2/AVX2/FMA/F16C/BMI2 (Haswell and newer). The instruction sets must be named: with
+  # SOURCE_DATE_EPOCH set (flatpak-builder) ggml turns them all off, and recognition took 6 s
+  # instead of 1 s on tinytin. The models are downloaded on request, not part of the Flatpak.
   - name: whisper-cpp
     buildsystem: cmake-ninja
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DGGML_NATIVE=OFF
+      - -DGGML_SSE42=ON
+      - -DGGML_AVX=ON
+      - -DGGML_AVX2=ON
+      - -DGGML_BMI2=ON
+      - -DGGML_FMA=ON
+      - -DGGML_F16C=ON
       - -DWHISPER_BUILD_TESTS=OFF
       - -DWHISPER_BUILD_EXAMPLES=ON
       - -DWHISPER_BUILD_SERVER=ON

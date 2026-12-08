@@ -179,3 +179,52 @@ def test_server_end_to_end_over_tcp():
 
 def test_local_ipv4_addresses_include_loopback():
     assert "127.0.0.1" in dircon.local_ipv4_addresses()
+
+
+def test_is_local_peer(monkeypatch):
+    monkeypatch.setattr(dircon, "local_ipv4_addresses", lambda: {"192.168.0.50", "127.0.0.1"})
+    assert dircon.is_local_peer("127.0.0.1")
+    assert dircon.is_local_peer("192.168.0.50")          # Zwift on this computer via the Wi-Fi address
+    assert dircon.is_local_peer("::ffff:192.168.0.50")
+    assert not dircon.is_local_peer("192.168.0.77")      # another computer in the network
+    assert not dircon.is_local_peer("")
+
+
+def test_local_only_server_refuses_foreign_peer(monkeypatch):
+    monkeypatch.setattr(dircon, "is_local_peer", lambda address: False)
+
+    async def scenario():
+        server = dircon.Server(FakeBackend(), port=0, local_only=True)
+        server._server = await asyncio.start_server(server._client, "127.0.0.1", 0)
+        port = server._server.sockets[0].getsockname()[1]
+        reader, writer = await asyncio.open_connection("127.0.0.1", port)
+        writer.write(Packet(dircon.MSG_DISCOVER_SERVICES, 1).encode())
+        try:
+            await writer.drain()
+            data = await asyncio.wait_for(reader.read(1024), 2)
+        except ConnectionError:
+            data = b""
+        writer.close()
+        await server.stop()
+        return data, server.client_count
+
+    data, clients = run(scenario())
+    assert data == b"" and clients == 0
+
+
+def test_local_only_server_accepts_lan_address_of_this_computer(monkeypatch):
+    monkeypatch.setattr(dircon, "is_local_peer", lambda address: True)
+
+    async def scenario():
+        server = dircon.Server(FakeBackend(), port=0, local_only=True)
+        server._server = await asyncio.start_server(server._client, "127.0.0.1", 0)
+        port = server._server.sockets[0].getsockname()[1]
+        reader, writer = await asyncio.open_connection("127.0.0.1", port)
+        writer.write(Packet(dircon.MSG_DISCOVER_SERVICES, 1).encode())
+        await writer.drain()
+        data = await asyncio.wait_for(reader.read(1024), 2)
+        writer.close()
+        await server.stop()
+        return data
+
+    assert parse_packets(bytearray(run(scenario())))[0].message == dircon.MSG_DISCOVER_SERVICES

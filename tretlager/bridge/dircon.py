@@ -67,6 +67,13 @@ def local_ipv4_addresses() -> set[str]:
     return out
 
 
+def is_local_peer(address: str) -> bool:
+    """True for a connection from this computer: loopback or one of its own addresses."""
+    if address.startswith("::ffff:"):
+        address = address[7:]
+    return address.startswith("127.") or address == "::1" or address in local_ipv4_addresses()
+
+
 def full_uuid(value: str | int) -> str:
     """Turn a short (0x2AD2, "2ad2") or long UUID into the lowercase 128-bit form."""
     if isinstance(value, int):
@@ -253,10 +260,19 @@ class Session:
 class Server:
     """TCP server for one device; several clients at once are allowed."""
 
-    def __init__(self, backend: GattBackend, host: str = "0.0.0.0", port: int = 36866):
+    def __init__(self, backend: GattBackend, host: str = "0.0.0.0", port: int = 36866,
+                 local_only: bool = False):
+        """local_only: accept only connections from this computer.
+
+        The server still listens on all addresses: Zwift does not always use the address the
+        announcement points to. With several devices announced under different host names it
+        took one address for all of them (on 2026-12-08 tinytin's Wi-Fi address instead of
+        127.0.0.1), so a server bound to loopback refused the connection.
+        """
         self.backend = backend
         self.host = host
         self.port = port
+        self.local_only = local_only
         self.sessions: set[Session] = set()
         self._server: asyncio.base_events.Server | None = None
         self._watchdog: asyncio.Task | None = None
@@ -311,6 +327,10 @@ class Server:
 
     async def _client(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         peer = writer.get_extra_info("peername")
+        if self.local_only and not is_local_peer(peer[0] if peer else ""):
+            log.warning("DIRCON: connection from %s refused (only Zwift on this computer)", peer)
+            writer.transport.abort()
+            return
         session = Session(self.backend, writer)
         self.sessions.add(session)
         log.info("DIRCON client connected: %s", peer)

@@ -32,6 +32,13 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   Python wheels, whisper.cpp and libvosk. A change to those no longer rebuilds all of Wine
   (flatpak-builder rebuilds every module after a changed one).
 
+### Fixed
+- Zwift did not connect to the trainer and heart rate strap when the Wristpilot steering device
+  (Sterzo) was announced at the same time: Zwift took tinytin's Wi-Fi address for all devices
+  instead of the announced 127.0.0.1 and hit a bridge that listened on loopback only ("Connection
+  refused"). The bridge now listens on all addresses and, in the default mode for Zwift on this
+  computer, accepts only connections from this computer's own addresses.
+
 ## [0.15.1] - 2026-11-29
 
 ### Fixed

@@ -278,9 +278,10 @@ class BridgedDevice:
         self._services: list[dircon.Service] = []
         self._client: BleakClient | None = None
         self._notifying: set[str] = set()
-        # Only for Zwift on this computer: listen on loopback only, so nobody in the network can
-        # control the trainer.
-        self._server = dircon.Server(self, host="127.0.0.1" if local_only else "0.0.0.0", port=cfg.port)
+        # Only for Zwift on this computer: accept connections from this computer only, so nobody
+        # in the network can control the trainer. Listen on all addresses anyway, because Zwift
+        # may connect to a LAN address of this computer instead of the announced 127.0.0.1.
+        self._server = dircon.Server(self, port=cfg.port, local_only=local_only)
         self._task: asyncio.Task | None = None
         self._disconnected = asyncio.Event()
         self._was_connected = False

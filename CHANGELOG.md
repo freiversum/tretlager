@@ -27,6 +27,11 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   during the ride). Off by default. The Flatpak brings whisper-server 1.9.5 and libvosk 0.3.45.
 - Bridge D-Bus signal `ButtonPressed` for Di2 buttons set to a command for the interface.
 
+### Changed
+- Flatpak: Wine now comes right after cabextract and osslsigncode in the manifest, before the
+  Python wheels, whisper.cpp and libvosk. A change to those no longer rebuilds all of Wine
+  (flatpak-builder rebuilds every module after a changed one).
+
 ## [0.15.1] - 2026-11-29
 
 ### Fixed

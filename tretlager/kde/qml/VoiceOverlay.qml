@@ -30,7 +30,7 @@ Window {
 
     function status() {
         switch (vc.phase) {
-        case "listening": return i18n("Listening for “%1”", (vc.settings || {}).wake_word || "")
+        case "listening": return i18n("Listening for “%1”", ((vc.settings || {}).wake_word || "").replace(/^./, c => c.toUpperCase()))
         case "recording": return i18n("Speak now… a pause ends the message")
         case "recognizing": return i18n("Recognising…")
         case "countdown": return i18n("Chat · sending in %1 s", Math.ceil(vc.remaining))

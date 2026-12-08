@@ -25,10 +25,11 @@ ColumnsPage {
         "not understood": i18n("Not understood"),
         "sending failed": i18n("Sending failed") })
 
+    function word(w) { return w ? w.charAt(0).toUpperCase() + w.slice(1) : "" }
     function size(bytes) { return i18n("%1 MB", Math.round(bytes / 1000000)) }
     function phaseText() {
         switch (vc.phase) {
-        case "listening": return i18n("Listening for “%1”", cfg.wake_word)
+        case "listening": return i18n("Listening for “%1”", word(cfg.wake_word))
         case "recording": return i18n("Speak now – a pause ends the message")
         case "recognizing": return i18n("Recognising…")
         case "countdown": return i18n("Sending in %1 s", Math.ceil(vc.remaining))
@@ -133,7 +134,8 @@ ColumnsPage {
             FormCard.FormButtonDelegate {
                 text: i18n("Shimano Di2 button")
                 description: i18n("Set a D-Fly channel to “Voice chat message” on the page Shifting")
-                icon.name: "go-next"
+                icon.source: Qt.resolvedUrl("../../data/icons/tretlager-shifting-symbolic.svg")
+                icon.color: Kirigami.Theme.textColor
                 onClicked: applicationWindow().show("shifting")
             }
             FormCard.FormDelegateSeparator {}
@@ -146,7 +148,7 @@ ColumnsPage {
             FormCard.FormSwitchDelegate {
                 text: i18n("Wake word")
                 description: !page.vc.wakeAvailable ? i18n("Not available: Vosk is missing")
-                           : i18n("Say “%1”, then the message. The microphone stays open during the ride; only this word is recognised until then.", page.cfg.wake_word || "")
+                           : i18n("Say “%1”, then the message. The microphone stays open during the ride; only this word is recognised until then.", page.word(page.cfg.wake_word))
                 checked: page.cfg.wake === true
                 enabled: page.cfg.enabled === true && page.vc.wakeAvailable
                 onToggled: backend.setVoiceOption("wake", checked)
@@ -154,7 +156,7 @@ ColumnsPage {
             FormCard.FormComboBoxDelegate {
                 visible: page.cfg.wake === true
                 text: i18n("Word")
-                model: page.vc.wakeWords || []
+                model: (page.vc.wakeWords || []).map(w => page.word(w))
                 currentIndex: Math.max(0, (page.vc.wakeWords || []).indexOf(page.cfg.wake_word))
                 onActivated: function (i) { backend.setVoiceOption("wake_word", page.vc.wakeWords[i]) }
             }

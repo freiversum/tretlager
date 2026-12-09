@@ -345,6 +345,7 @@ Implementation in milestones (core Python `tretlager/core`, UI PySide6 + Kirigam
 - [x] Shifting feels slow (Christoph, 2026-12-09): measured with `shift-trace.log`: bridge ≤ 10 ms, KICKR ack 170–280 ms, KICKR reaches the new resistance after about 2–3 s
 - [x] Shift impulse (overdo the step for 1 s), off by default
 - [x] Shift sound: derailleur sound on every shift (synthesised from a Di2 recording)
+- [ ] Tretlager window restarted while Zwift runs (2026-12-09): the new instance does not know about the ride (no gear display, voice chat, keep-awake, cleanup). Each `flatpak run` has its own PID namespace, so `/proc` does not show the Zwift of the old instance (tried and reverted). Options: ask KWin for a window of class `zwiftapp.exe`, or a marker file from the launcher plus the wineserver socket
 - [ ] Shift sound: test on a ride (latency, volume against Zwift's sound, headphones)
 - [ ] Test the shift impulse on a ride: feel, and in `shift-trace.log` how fast the power follows; tune BOOST_FACTOR / BOOST_TIME
 - [ ] Cadence from the KICKR jumps at very low torque (92 → 115–119 rpm for 7 s at 60–90 W, 2026-12-09): own cadence sensor in the bridge instead of the KICKR's estimate?

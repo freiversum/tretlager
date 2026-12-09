@@ -792,6 +792,7 @@ class Backend(QObject):
         self._power_timer.setInterval(2000)
         self._power_timer.timeout.connect(self._check_power)
         self._power_timer.start()
+        QTimer.singleShot(0, self._adopt_running_zwift)
 
     def _check_power(self) -> None:
         ac = power.on_ac()
@@ -970,6 +971,46 @@ class Backend(QObject):
         applog.info("Previous Wine version %s", "on" if on else "off")
         self.refreshOverview()
 
+    def _follow_ride(self, launcher: launch.Launcher, started_at: float) -> None:
+        """Zwift is running: watch it until it ends, then clean up (background thread)."""
+        self._launchEvent.emit({"busy": False, "zwiftRunning": True, "text": _("Zwift is running"), "percent": -1})
+        applog.info("Zwift running (%s)", systemcheck.wine_version())
+        ride_start = time.monotonic()
+        # An error while checking must not end the monitoring: otherwise the UI would stay
+        # at "Zwift is running" forever, and nobody would clean up.
+        misses = 0
+        while misses < 2:  # not seen twice = ended (short gap on an in-game restart)
+            time.sleep(5)
+            try:
+                misses = 0 if launcher.running() else misses + 1
+            except OSError:
+                pass
+        applog.info("Zwift ended, cleaning up")
+        self._after_exit_quietly(launcher)
+        self._handle_media(started_at)
+        try:  # if the bundled Wine has proven itself, it becomes the kept version
+            kept = wine.record_ride(time.monotonic() - ride_start)
+            if kept:
+                applog.info("Wine %s kept as the proven version", kept)
+                self._launchEvent.emit({"logline": _("{version} kept as the proven Wine version").format(version=kept)})
+        except OSError as e:
+            applog.warning("Keeping Wine: %s", e)
+        self._launchEvent.emit({"zwiftRunning": False, "text": _("Zwift closed")})
+        self._report_gpu_errors(started_at)
+        self.refreshOverview()
+
+    def _adopt_running_zwift(self) -> None:
+        """Zwift runs already (the window was restarted mid-ride): follow that ride, so the gear
+        display, voice chat, keeping the screen on and the cleanup afterwards work as usual."""
+        def work():
+            started_at = launch.process_started("ZwiftApp.exe")
+            if started_at is None or self._launch["busy"] or self._launch["zwiftRunning"]:
+                return
+            applog.info("Zwift is running already, following it")
+            launcher = launch.Launcher(progress=lambda t, p=-1: None, log=lambda t: applog.debug("Launch: %s", t))
+            self._follow_ride(launcher, started_at)
+        threading.Thread(target=work, daemon=True).start()
+
     @Slot()
     def startZwift(self) -> None:
         if self._launch["busy"] or self._launch["zwiftRunning"]:
@@ -1000,31 +1041,7 @@ class Backend(QObject):
                 self._launchEvent.emit({"busy": False, "error": _("Unexpected error ({name})").format(name=type(e).__name__), "text": ""})
                 self._after_exit_quietly(launcher)
                 return
-            self._launchEvent.emit({"busy": False, "zwiftRunning": True, "text": _("Zwift is running"), "percent": -1})
-            applog.info("Zwift running (%s)", systemcheck.wine_version())
-            ride_start = time.monotonic()
-            # An error while checking must not end the monitoring: otherwise the UI would stay
-            # at "Zwift is running" forever, and nobody would clean up.
-            misses = 0
-            while misses < 2:  # not seen twice = ended (short gap on an in-game restart)
-                time.sleep(5)
-                try:
-                    misses = 0 if launcher.running() else misses + 1
-                except OSError:
-                    pass
-            applog.info("Zwift ended, cleaning up")
-            self._after_exit_quietly(launcher)
-            self._handle_media(started_at)
-            try:  # if the bundled Wine has proven itself, it becomes the kept version
-                kept = wine.record_ride(time.monotonic() - ride_start)
-                if kept:
-                    applog.info("Wine %s kept as the proven version", kept)
-                    self._launchEvent.emit({"logline": _("{version} kept as the proven Wine version").format(version=kept)})
-            except OSError as e:
-                applog.warning("Keeping Wine: %s", e)
-            self._launchEvent.emit({"zwiftRunning": False, "text": _("Zwift closed")})
-            self._report_gpu_errors(started_at)
-            self.refreshOverview()
+            self._follow_ride(launcher, started_at)
         threading.Thread(target=work, daemon=True).start()
 
 

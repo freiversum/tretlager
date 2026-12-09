@@ -313,6 +313,14 @@ ColumnsPage {
                 enabled: sp.bridge
                 onValueModified: debounce.restart()
             }
+            FormCard.FormDelegateSeparator {}
+            FormCard.FormSwitchDelegate {
+                text: i18n("Shift impulse")
+                description: i18n("Briefly overdoes each shift so that the trainer reaches the new resistance sooner. For trainers that ease into a new gradient slowly, such as the KICKR.")
+                checked: sp.cfg.boost === true
+                enabled: sp.bridge
+                onToggled: backend.setShiftingOption("boost", checked)
+            }
             Timer {
                 id: debounce
                 interval: 600

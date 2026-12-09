@@ -17,6 +17,9 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   Zwift's power panel (where Zwift's HUD leaves room) or in a chosen corner, placed and kept on top by a KWin script; it follows the bridge's new `GearChanged`
   D-Bus signal without polling.
 - Bridge D-Bus methods `Shift` and `SetShifting`, shifting state in the status JSON.
+- *Shift impulse* (Shifting page, off by default): on a shift the bridge first sends the gradient
+  step doubled for one second, then the right gradient, because the KICKR eases into a new
+  gradient over about two seconds (measured with the shift trace).
 - `shift-trace.log` next to `bridge.log`: for every shift press the milliseconds until the bridge
   sends the new gradient, until the trainer acknowledges it, and the trainer's power, cadence
   and speed for six seconds afterwards. Part of the diagnostics report.

@@ -25,7 +25,7 @@ from .config import BridgeConfig
 from . import device
 from .device import BridgedDevice, ShiftHooks, connect_lock
 from .mdns import Announcer
-from .shifting import Shifter, ShiftingConfig
+from .shifting import BOOST_TIME, Shifter, ShiftingConfig
 from .shifttrace import ShiftTrace
 from ..core import paths
 
@@ -177,6 +177,8 @@ class Bridge(ServiceInterface):
             self.trace.event(f"gear {self.shifter.gear}" + ("" if self.shifter.active else " (not sent: shifting idle or ERG)"))
             if self.shifter.active:
                 self.send_grade()
+                if self.shifter.boosting:  # back to the right grade once the impulse is over
+                    asyncio.get_running_loop().call_later(BOOST_TIME + 0.02, self.send_grade)
         self.gear_changed()
 
     def gear_changed(self) -> None:
@@ -201,7 +203,8 @@ class Bridge(ServiceInterface):
                 return
             data = self.shifter.encode()
             self.shifter.sent_at = time.monotonic()
-            self.trace.event(f"sent grade {self.shifter.sent_grade:.2f} %")
+            self.trace.event(f"sent grade {self.shifter.sent_grade:.2f} %"
+                             + (" (impulse)" if self.shifter.boosting else ""))
             answer = await trainer.write_own(gatt.FTMS_CONTROL_POINT, data)
             self.trace.event("trainer ack" if answer else "no ack from trainer")
             if answer:

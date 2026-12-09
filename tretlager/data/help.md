@@ -92,6 +92,9 @@ rate strap.
   same ratio gets Zwift's gradient unchanged; harder gears brake more, also on the flat.
 - **Workouts**: In ERG mode Zwift sets the power itself. Shifting rests until Zwift drives the
   trainer with the road again.
+- **Shift impulse**: Some trainers, the KICKR among them, ease into a new gradient over about two
+  seconds. With *Shift impulse* on, Tretlager overdoes each shift for one second, so the new
+  resistance arrives sooner.
 - **Gear display**: Zwift does not show the virtual gear. On the Plasma desktop Tretlager shows it
   over the Zwift window during the ride, on the left below Zwift's power panel. Other positions:
   *Shifting* page, *Display*.

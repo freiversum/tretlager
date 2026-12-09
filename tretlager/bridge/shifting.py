@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 import struct
+import time
 from dataclasses import dataclass, field
 
 OP_SET_TARGET_POWER = 0x05
@@ -38,6 +39,12 @@ RESEND_INTERVAL = 2.0
 # "dictate" does not shift: the bridge reports the press (ButtonPressed) and the voice chat records
 ACTIONS = {"down": -1, "up": 1, "none": 0, "dictate": 0}
 LONG_PRESS_GEARS = 3
+# Shift impulse: trainers such as the KICKR ease into a new grade over about two seconds
+# (shift-trace.log, 2026-12-09). On a shift the bridge first sends the step overdone by
+# BOOST_FACTOR, then after BOOST_TIME the right grade, so the trainer gets there sooner.
+BOOST_FACTOR = 1.0
+BOOST_TIME = 1.0      # s
+BOOST_MIN_STEP = 0.1  # % grade; smaller steps get no impulse
 
 
 def table(preset: str) -> list[float]:
@@ -80,6 +87,7 @@ class ShiftingConfig:
     chainring: int = 50  # real gear the chain stays on
     cog: int = 17
     mass: int = 85  # rider and bike, kg
+    boost: bool = False  # shift impulse (BOOST_FACTOR)
     # D-Fly channel (1-4) -> "down" (easier), "up" (harder) or "none"
     buttons: dict = field(default_factory=lambda: {"1": "down", "2": "up", "3": "none", "4": "none"})
 
@@ -89,7 +97,7 @@ class ShiftingConfig:
         for key, value in (raw or {}).items():
             if key == "buttons" and isinstance(value, dict):
                 cfg.buttons = {**cfg.buttons, **{str(k): v for k, v in value.items() if v in ACTIONS}}
-            elif key in ("enabled",) and isinstance(value, bool):
+            elif key in ("enabled", "boost") and isinstance(value, bool):
                 setattr(cfg, key, value)
             elif key == "preset" and value in PRESETS:
                 cfg.preset = value
@@ -100,7 +108,7 @@ class ShiftingConfig:
 
     def to_dict(self) -> dict:
         return {"enabled": self.enabled, "preset": self.preset, "chainring": self.chainring, "cog": self.cog,
-                "mass": self.mass, "buttons": dict(self.buttons)}
+                "mass": self.mass, "boost": self.boost, "buttons": dict(self.buttons)}
 
     @property
     def real_ratio(self) -> float:
@@ -110,8 +118,9 @@ class ShiftingConfig:
 class Shifter:
     """Gear state and the rewriting of Zwift's simulation parameters (no I/O)."""
 
-    def __init__(self, cfg: ShiftingConfig) -> None:
+    def __init__(self, cfg: ShiftingConfig, clock=time.monotonic) -> None:
         self.cfg = cfg
+        self.clock = clock
         self.ratios = table(cfg.preset)
         self.gear = self.neutral_gear()
         self.erg = False
@@ -119,6 +128,9 @@ class Shifter:
         self.speed_kmh = 0.0
         self.sent_grade: float | None = None
         self.sent_at = 0.0
+        self.target_grade: float | None = None  # grade for the gear last sent, without impulse
+        self.boost_grade = 0.0
+        self.boost_until = 0.0
 
     def configure(self, cfg: ShiftingConfig) -> None:
         old = (self.cfg.preset, self.cfg.chainring, self.cfg.cog)
@@ -150,7 +162,17 @@ class Shifter:
         gear = min(max(self.gear + delta, 1), self.gears)
         changed = gear != self.gear
         self.gear = gear
+        if changed and self.cfg.boost and self.active and self.target_grade is not None:
+            target = self.trainer_grade()
+            step = target - self.target_grade if target is not None else 0.0
+            if abs(step) >= BOOST_MIN_STEP:
+                self.boost_grade = min(max(target + BOOST_FACTOR * step, MIN_GRADE), MAX_GRADE)
+                self.boost_until = self.clock() + BOOST_TIME
         return changed
+
+    @property
+    def boosting(self) -> bool:
+        return self.clock() < self.boost_until
 
     def action(self, channel: int, long: bool) -> int:
         """Gear change for a press of D-Fly channel `channel` (1-based)."""
@@ -186,14 +208,16 @@ class Shifter:
     def encode(self) -> bytes:
         """Simulation parameters with the grade for the current gear."""
         wind, _grade, crr, cw = self.sim  # type: ignore[misc]
-        grade = self.trainer_grade() or 0.0
+        target = self.trainer_grade() or 0.0
+        self.target_grade = target
+        grade = self.boost_grade if self.cfg.enabled and self.boosting else target
         self.sent_grade = grade
         return SIM.pack(OP_SET_SIMULATION, round(wind * 1000), round(grade * 100), round(crr * 10000),
                         round(cw * 100))
 
     def needs_resend(self, now: float) -> bool:
         """After a speed change: is the grade for the current gear off by enough to send again?"""
-        if not self.active or self.sent_grade is None or now - self.sent_at < RESEND_INTERVAL:
+        if not self.active or self.sent_grade is None or now - self.sent_at < RESEND_INTERVAL or self.boosting:
             return False
         grade = self.trainer_grade()
         return grade is not None and abs(grade - self.sent_grade) >= RESEND_STEP

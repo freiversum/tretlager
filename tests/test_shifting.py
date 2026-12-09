@@ -149,3 +149,69 @@ def test_reset_on_new_link():
     d.feed(bytes([0x30, 0x11, 0xF0]))
     d.reset()
     assert d.feed(bytes([0x20, 0x11, 0xF0])) == [(1, "short")]
+
+
+# --- shift impulse ---
+
+class Clock:
+    def __init__(self):
+        self.now = 50.0
+
+    def __call__(self):
+        return self.now
+
+
+def test_impulse_overdoes_the_step_then_settles():
+    clock = Clock()
+    s = Shifter(ShiftingConfig(enabled=True, boost=True), clock=clock)
+    s.speed_kmh = 30
+    first = grade_of(s.rewrite(sim(1.0)))
+    assert not s.boosting                      # Zwift's write alone is no shift
+    s.shift(2)
+    target = s.trainer_grade()
+    boosted = grade_of(s.encode())
+    assert s.boosting
+    assert boosted == pytest.approx(target + (target - first), abs=0.01)
+    s.sent_at = clock.now - 10
+    s.speed_kmh = 40
+    assert not s.needs_resend(clock.now)       # no resend while the impulse runs
+    s.speed_kmh = 30
+    clock.now += 0.5
+    assert grade_of(s.rewrite(sim(1.0))) == pytest.approx(boosted, abs=0.01)  # Zwift keeps it
+    clock.now += shifting.BOOST_TIME
+    assert not s.boosting
+    assert grade_of(s.encode()) == pytest.approx(target, abs=0.01)
+
+
+def test_impulse_both_directions_and_clamped():
+    clock = Clock()
+    s = Shifter(ShiftingConfig(enabled=True, boost=True), clock=clock)
+    s.speed_kmh = 20
+    first = grade_of(s.rewrite(sim(2.0)))
+    s.shift(-3)
+    target = s.trainer_grade()
+    assert target < first and grade_of(s.encode()) < target   # easier: overdone downwards
+    clock.now += shifting.BOOST_TIME
+    s.encode()
+    s.rewrite(sim(14.0))
+    s.shift(9)
+    assert grade_of(s.encode()) == shifting.MAX_GRADE
+
+
+def test_no_impulse_when_off_or_in_erg():
+    clock = Clock()
+    s = Shifter(ShiftingConfig(enabled=True, boost=False), clock=clock)
+    s.speed_kmh = 30
+    s.rewrite(sim(1.0))
+    s.shift(2)
+    assert not s.boosting
+    s.cfg.boost = True
+    s.rewrite(bytes([0x05, 200, 0]))  # ERG
+    s.shift(2)
+    assert not s.boosting
+
+
+def test_boost_setting_round_trip():
+    cfg = ShiftingConfig.from_dict({"boost": True})
+    assert cfg.boost and cfg.to_dict()["boost"] is True
+    assert ShiftingConfig.from_dict({"boost": "yes"}).boost is False

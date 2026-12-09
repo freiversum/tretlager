@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 07:52+0100\n"
+"POT-Creation-Date: 2026-12-09 13:26+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,27 +61,27 @@ msgstr ""
 msgid "Connection failed, retrying"
 msgstr ""
 
-#: tretlager/bridge/device.py:416
+#: tretlager/bridge/device.py:420
 msgid ""
 "Bluetooth keeps a slow setting for this sensor – unplug and plug in the "
 "Bluetooth adapter, or restart the computer"
 msgstr ""
 
-#: tretlager/bridge/device.py:468
+#: tretlager/bridge/device.py:472
 msgid ""
 "Device offers no supported service (FTMS, Cycling Power, CSC, heart rate)"
 msgstr ""
 
-#: tretlager/bridge/device.py:493 tretlager/bridge/device.py:505
+#: tretlager/bridge/device.py:497 tretlager/bridge/device.py:509
 msgid "Connection to the device lost"
 msgstr ""
 
-#: tretlager/bridge/device.py:498
+#: tretlager/bridge/device.py:502
 msgid ""
 "No D-Fly channels – assign the buttons to D-Fly channels in Shimano E-TUBE"
 msgstr ""
 
-#: tretlager/bridge/device.py:576
+#: tretlager/bridge/device.py:580
 msgid "Device not connected"
 msgstr ""
 
@@ -146,7 +146,7 @@ msgstr ""
 msgid "Adjusting the window"
 msgstr ""
 
-#: tretlager/core/launch.py:235 tretlager/kde/app.py:981
+#: tretlager/core/launch.py:235 tretlager/kde/app.py:983
 msgid "Zwift is running"
 msgstr ""
 
@@ -764,104 +764,104 @@ msgstr ""
 msgid "Voice chat message to Zwift"
 msgstr ""
 
-#: tretlager/kde/app.py:783
+#: tretlager/kde/app.py:785
 msgid "Power source changed: AC"
 msgstr ""
 
-#: tretlager/kde/app.py:783
+#: tretlager/kde/app.py:785
 msgid "Power source changed: battery"
 msgstr ""
 
-#: tretlager/kde/app.py:785
+#: tretlager/kde/app.py:787
 msgid "Power source changed"
 msgstr ""
 
-#: tretlager/kde/app.py:786
+#: tretlager/kde/app.py:788
 msgid ""
 "Switching between AC and battery can upset the NVIDIA driver. If Zwift "
 "hangs, close it with Alt+F4 and restart it with the power adapter connected."
 msgstr ""
 
-#: tretlager/kde/app.py:815
+#: tretlager/kde/app.py:817
 msgid ""
 "GNU General Public License, version 3 or later: https://www.gnu.org/licenses/"
 "gpl-3.0.html"
 msgstr ""
 
-#: tretlager/kde/app.py:832
+#: tretlager/kde/app.py:834
 msgid "Sensor bridge restarted after an update"
 msgstr ""
 
-#: tretlager/kde/app.py:874
+#: tretlager/kde/app.py:876
 msgid "Zwift ride"
 msgstr ""
 
-#: tretlager/kde/app.py:912
+#: tretlager/kde/app.py:914
 msgid "Zwift has not saved anything there yet"
 msgstr ""
 
-#: tretlager/kde/app.py:933
+#: tretlager/kde/app.py:935
 msgid "valid"
 msgstr ""
 
-#: tretlager/kde/app.py:933
+#: tretlager/kde/app.py:935
 msgid "renewed at start"
 msgstr ""
 
-#: tretlager/kde/app.py:934
+#: tretlager/kde/app.py:936
 msgid "expired – please sign in again"
 msgstr ""
 
-#: tretlager/kde/app.py:935
+#: tretlager/kde/app.py:937
 msgid "not signed in"
 msgstr ""
 
-#: tretlager/kde/app.py:938
+#: tretlager/kde/app.py:940
 #, python-brace-format
 msgid ", renewal for {n} more day"
 msgid_plural ", renewal for {n} more days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tretlager/kde/app.py:957
+#: tretlager/kde/app.py:959
 msgid "Preparing the start"
 msgstr ""
 
-#: tretlager/kde/app.py:978
+#: tretlager/kde/app.py:980
 #, python-brace-format
 msgid "Unexpected error ({name})"
 msgstr ""
 
-#: tretlager/kde/app.py:1000
+#: tretlager/kde/app.py:1002
 #, python-brace-format
 msgid "{version} kept as the proven Wine version"
 msgstr ""
 
-#: tretlager/kde/app.py:1003
+#: tretlager/kde/app.py:1005
 msgid "Zwift closed"
 msgstr ""
 
-#: tretlager/kde/app.py:1022
+#: tretlager/kde/app.py:1024
 msgid "Could not handle Zwift's photos and clips"
 msgstr ""
 
-#: tretlager/kde/app.py:1028
+#: tretlager/kde/app.py:1030
 #, python-brace-format
 msgid ""
 "Moved {photos} photos and {clips} clips to your Pictures and Videos folders"
 msgstr ""
 
-#: tretlager/kde/app.py:1029
+#: tretlager/kde/app.py:1031
 #, python-brace-format
 msgid "Moved {photos} photos and {clips} clips to the trash"
 msgstr ""
 
-#: tretlager/kde/app.py:1037
+#: tretlager/kde/app.py:1039
 #, python-brace-format
 msgid "NVIDIA driver reported {errors}"
 msgstr ""
 
-#: tretlager/kde/app.py:1097
+#: tretlager/kde/app.py:1099
 #, python-brace-format
 msgid "Could not save the error report ({name})."
 msgstr ""
@@ -1899,7 +1899,7 @@ msgstr ""
 msgid "Shifting"
 msgstr ""
 
-#: tretlager/kde/qml/Main.qml:74 tretlager/kde/qml/VoiceChatPage.qml:65
+#: tretlager/kde/qml/Main.qml:74 tretlager/kde/qml/VoiceChatPage.qml:66
 #: tretlager/kde/qml/WatchRemotePage.qml:10
 #: tretlager/kde/qml/WatchRemotePage.qml:21
 #: tretlager/kde/qml/WatchRemotePage.qml:56
@@ -1907,8 +1907,8 @@ msgid "Watch remote"
 msgstr ""
 
 #: tretlager/kde/qml/Main.qml:81 tretlager/kde/qml/VoiceChatPage.qml:10
-#: tretlager/kde/qml/VoiceChatPage.qml:48
-#: tretlager/kde/qml/VoiceChatPage.qml:94
+#: tretlager/kde/qml/VoiceChatPage.qml:49
+#: tretlager/kde/qml/VoiceChatPage.qml:95
 msgid "Voice chat"
 msgstr ""
 
@@ -1936,7 +1936,7 @@ msgstr ""
 msgid "Prepare system"
 msgstr ""
 
-#: tretlager/kde/qml/PreparePage.qml:17 tretlager/kde/qml/VoiceChatPage.qml:28
+#: tretlager/kde/qml/PreparePage.qml:17 tretlager/kde/qml/VoiceChatPage.qml:29
 msgid "%1 MB"
 msgstr ""
 
@@ -1986,7 +1986,7 @@ msgstr ""
 msgid "Key %1"
 msgstr ""
 
-#: tretlager/kde/qml/PreparePage.qml:82 tretlager/kde/qml/VoiceChatPage.qml:84
+#: tretlager/kde/qml/PreparePage.qml:82 tretlager/kde/qml/VoiceChatPage.qml:85
 msgid "Download"
 msgstr ""
 
@@ -2532,76 +2532,86 @@ msgstr ""
 msgid "As entered in Zwift, plus the bike"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:327
+#: tretlager/kde/qml/ShiftingPage.qml:318
+msgid "Shift impulse"
+msgstr ""
+
+#: tretlager/kde/qml/ShiftingPage.qml:319
+msgid ""
+"Briefly overdoes each shift so that the trainer reaches the new resistance "
+"sooner. For trainers that ease into a new gradient slowly, such as the KICKR."
+msgstr ""
+
+#: tretlager/kde/qml/ShiftingPage.qml:335
 msgid "Display"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:330
+#: tretlager/kde/qml/ShiftingPage.qml:338
 msgid "Show the gear over Zwift"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:331
+#: tretlager/kde/qml/ShiftingPage.qml:339
 msgid "A small box over the Zwift window during the ride"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:332
+#: tretlager/kde/qml/ShiftingPage.qml:340
 msgid "Only on the Plasma desktop"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:339
+#: tretlager/kde/qml/ShiftingPage.qml:347
 msgid "Position"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Left, below the power"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Top right"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Top left"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Bottom right"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Bottom left"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:348
+#: tretlager/kde/qml/ShiftingPage.qml:356
 msgid "Set up the Di2"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:352
+#: tretlager/kde/qml/ShiftingPage.qml:360
 msgid "1. Assign D-Fly channels"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:353
+#: tretlager/kde/qml/ShiftingPage.qml:361
 msgid ""
 "In Shimano's E-TUBE app, assign the extra buttons on top of the levers to D-"
 "Fly channels: left channel 1, right channel 2. The shift paddles keep "
 "shifting the real derailleur."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:354
+#: tretlager/kde/qml/ShiftingPage.qml:362
 msgid "2. Close E-TUBE and the bike computer"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:355
+#: tretlager/kde/qml/ShiftingPage.qml:363
 msgid ""
 "The derailleur accepts only a few connections. Disconnect E-TUBE and, if "
 "needed, the bike computer before searching."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:356
+#: tretlager/kde/qml/ShiftingPage.qml:364
 msgid "3. Chain on the middle"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:357
+#: tretlager/kde/qml/ShiftingPage.qml:365
 msgid ""
 "Shift the real chain to the gear entered under “Feel” and leave it there "
 "during the ride."
@@ -2635,285 +2645,285 @@ msgstr ""
 msgid "Sending failed"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:31 tretlager/kde/qml/VoiceOverlay.qml:33
+#: tretlager/kde/qml/VoiceChatPage.qml:32 tretlager/kde/qml/VoiceOverlay.qml:33
 msgid "Listening for “%1”"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:32
+#: tretlager/kde/qml/VoiceChatPage.qml:33
 msgid "Speak now – a pause ends the message"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:33
-#: tretlager/kde/qml/VoiceChatPage.qml:233
+#: tretlager/kde/qml/VoiceChatPage.qml:34
+#: tretlager/kde/qml/VoiceChatPage.qml:235
 #: tretlager/kde/qml/VoiceOverlay.qml:35
 msgid "Recognising…"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:34
+#: tretlager/kde/qml/VoiceChatPage.qml:35
 msgid "Sending in %1 s"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:35 tretlager/kde/qml/VoiceOverlay.qml:37
+#: tretlager/kde/qml/VoiceChatPage.qml:36 tretlager/kde/qml/VoiceOverlay.qml:37
 msgid "Sending…"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:36
+#: tretlager/kde/qml/VoiceChatPage.qml:37
 msgid "Recognised (test, not sent)"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:36 tretlager/kde/qml/VoiceOverlay.qml:38
+#: tretlager/kde/qml/VoiceChatPage.qml:37 tretlager/kde/qml/VoiceOverlay.qml:38
 msgid "Sent"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:39
-#: tretlager/kde/qml/VoiceChatPage.qml:123
+#: tretlager/kde/qml/VoiceChatPage.qml:40
+#: tretlager/kde/qml/VoiceChatPage.qml:124
 msgid "Off"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:41
+#: tretlager/kde/qml/VoiceChatPage.qml:42
 msgid "Ready – waiting for the trigger"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:41
+#: tretlager/kde/qml/VoiceChatPage.qml:42
 msgid "Ready – works during a ride"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:49
+#: tretlager/kde/qml/VoiceChatPage.qml:50
 msgid ""
 "Speak a sentence during the ride and Tretlager sends it to the riders "
 "nearby. The speech recognition runs on this computer; no audio leaves it."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:55
+#: tretlager/kde/qml/VoiceChatPage.qml:56
 msgid ""
 "whisper.cpp is missing (whisper-server). The Flatpak of Tretlager brings it "
 "along."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:61
+#: tretlager/kde/qml/VoiceChatPage.qml:62
 msgid ""
 "Messages reach Zwift through the Companion link. Turn on the watch remote "
 "and its “Zwift Companion link” – a watch is not needed for it."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:62
+#: tretlager/kde/qml/VoiceChatPage.qml:63
 #: tretlager/kde/qml/WatchRemotePage.qml:87
 msgid ""
 "Not available while the sensors come through the Zwift Companion app: Zwift "
 "accepts only one phone per account."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:76
+#: tretlager/kde/qml/VoiceChatPage.qml:77
 msgid "Download failed: %1"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:78
+#: tretlager/kde/qml/VoiceChatPage.qml:79
 msgid "Downloading the speech model… %1 of %2"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:79
+#: tretlager/kde/qml/VoiceChatPage.qml:80
 msgid ""
 "The speech recognition needs its models once (%1). After that it works "
 "without network."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:96
+#: tretlager/kde/qml/VoiceChatPage.qml:97
 msgid ""
 "Uses the same undocumented connection as the Zwift Companion app. This "
 "contradicts Zwift's terms of service. Messages go to the public chat, like "
 "messages from the Companion app."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:101
+#: tretlager/kde/qml/VoiceChatPage.qml:102
 msgid "Voice messages to the chat"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:108
+#: tretlager/kde/qml/VoiceChatPage.qml:109
 msgid "Connection to the game"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:110
+#: tretlager/kde/qml/VoiceChatPage.qml:111
 #: tretlager/kde/qml/WatchRemotePage.qml:66
 msgid "connected"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:110
+#: tretlager/kde/qml/VoiceChatPage.qml:111
 msgid "waiting for Zwift"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:110
+#: tretlager/kde/qml/VoiceChatPage.qml:111
 msgid "Companion link off"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:115
+#: tretlager/kde/qml/VoiceChatPage.qml:116
 msgid "Trigger"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:117
+#: tretlager/kde/qml/VoiceChatPage.qml:118
 msgid ""
 "Press once to start, a pause ends the message. Pressing again during the "
 "recording ends it at once, during the countdown it cancels the message."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:122
+#: tretlager/kde/qml/VoiceChatPage.qml:123
 msgid "Keyboard shortcut"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:124
+#: tretlager/kde/qml/VoiceChatPage.qml:125
 msgid "Not available: %1"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:125
+#: tretlager/kde/qml/VoiceChatPage.qml:126
 msgid "%1 – works while Zwift is in front"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:126
+#: tretlager/kde/qml/VoiceChatPage.qml:127
 msgid "No key yet – set it in the system settings under Shortcuts"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:127
+#: tretlager/kde/qml/VoiceChatPage.qml:128
 msgid "The desktop asks once to confirm the key (Meta+Space)"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:134
+#: tretlager/kde/qml/VoiceChatPage.qml:135
 msgid "Shimano Di2 button"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:135
+#: tretlager/kde/qml/VoiceChatPage.qml:136
 msgid "Set a D-Fly channel to “Voice chat message” on the page Shifting"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:141
+#: tretlager/kde/qml/VoiceChatPage.qml:143
 #: tretlager/kde/qml/WatchRemotePage.qml:64
 msgid "Watch"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:142
+#: tretlager/kde/qml/VoiceChatPage.qml:144
 msgid "The Wristpilot action “Dictate chat message” starts a message"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:147
+#: tretlager/kde/qml/VoiceChatPage.qml:149
 msgid "Wake word"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:148
+#: tretlager/kde/qml/VoiceChatPage.qml:150
 msgid "Not available: Vosk is missing"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:149
+#: tretlager/kde/qml/VoiceChatPage.qml:151
 msgid ""
 "Say “%1”, then the message. The microphone stays open during the ride; only "
 "this word is recognised until then."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:156
+#: tretlager/kde/qml/VoiceChatPage.qml:158
 msgid "Word"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:163
+#: tretlager/kde/qml/VoiceChatPage.qml:165
 msgid "Before sending"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:166
+#: tretlager/kde/qml/VoiceChatPage.qml:168
 msgid "Send after"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:168
+#: tretlager/kde/qml/VoiceChatPage.qml:170
 msgid ""
 "Until then the text stands over Zwift. Cancel with the trigger or by saying "
 "“stop”."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:169
+#: tretlager/kde/qml/VoiceChatPage.qml:171
 msgid "Until then the text stands over Zwift. Cancel with the trigger."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:170
+#: tretlager/kde/qml/VoiceChatPage.qml:172
 msgid "3 seconds"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:170
+#: tretlager/kde/qml/VoiceChatPage.qml:172
 msgid "5 seconds"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:178
+#: tretlager/kde/qml/VoiceChatPage.qml:180
 msgid "Microphone and recognition"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:183
+#: tretlager/kde/qml/VoiceChatPage.qml:185
 msgid "Microphone"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:184
+#: tretlager/kde/qml/VoiceChatPage.qml:186
 msgid "A headset hears you better than the fan and the trainer"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:185
+#: tretlager/kde/qml/VoiceChatPage.qml:187
 msgid "System default"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:192
+#: tretlager/kde/qml/VoiceChatPage.qml:194
 msgid "Language"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:193
+#: tretlager/kde/qml/VoiceChatPage.qml:195
 msgid "German"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:193
+#: tretlager/kde/qml/VoiceChatPage.qml:195
 msgid "English"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:193
+#: tretlager/kde/qml/VoiceChatPage.qml:195
 msgid "Detect automatically"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:200
+#: tretlager/kde/qml/VoiceChatPage.qml:202
 msgid "Speech model"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:201
+#: tretlager/kde/qml/VoiceChatPage.qml:203
 msgid "More accurate, takes a few seconds per message (488 MB)"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:202
+#: tretlager/kde/qml/VoiceChatPage.qml:204
 msgid "Fast, about a second per message (148 MB)"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:203
+#: tretlager/kde/qml/VoiceChatPage.qml:205
 msgid "Fast (base)"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:203
+#: tretlager/kde/qml/VoiceChatPage.qml:205
 msgid "Accurate (small)"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:210
+#: tretlager/kde/qml/VoiceChatPage.qml:212
 msgid "Try it"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:212
+#: tretlager/kde/qml/VoiceChatPage.qml:214
 msgid ""
 "Records one sentence and shows what Tretlager understood. Nothing is sent."
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:217
+#: tretlager/kde/qml/VoiceChatPage.qml:219
 msgid "Listening… press to finish"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:217
+#: tretlager/kde/qml/VoiceChatPage.qml:219
 msgid "Speak a test sentence"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:236
+#: tretlager/kde/qml/VoiceChatPage.qml:238
 msgid "Understood"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:240
+#: tretlager/kde/qml/VoiceChatPage.qml:242
 msgid "Last messages"
 msgstr ""
 
-#: tretlager/kde/qml/VoiceChatPage.qml:245
+#: tretlager/kde/qml/VoiceChatPage.qml:247
 msgid "No messages yet"
 msgstr ""
 

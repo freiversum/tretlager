@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tretlager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 07:52+0100\n"
+"POT-Creation-Date: 2026-12-09 13:26+0100\n"
 "PO-Revision-Date: 2026-10-31 17:00+0100\n"
 "Last-Translator: Christoph Langner <mail@christoph-langner.de>\n"
 "Language-Team: German\n"
@@ -20,8 +20,12 @@ msgid "Bluetooth is stuck – switch Bluetooth off and on again"
 msgstr "Bluetooth hängt – Bluetooth kurz aus- und wieder einschalten"
 
 #: tretlager/bridge/device.py:187
-msgid "Another Bluetooth device such as headphones is using the adapter – disconnect it or connect it through another adapter"
-msgstr "Ein anderes Bluetooth-Gerät wie Kopfhörer belegt den Adapter – trennen oder über einen anderen Adapter verbinden"
+msgid ""
+"Another Bluetooth device such as headphones is using the adapter – "
+"disconnect it or connect it through another adapter"
+msgstr ""
+"Ein anderes Bluetooth-Gerät wie Kopfhörer belegt den Adapter – trennen oder "
+"über einen anderen Adapter verbinden"
 
 #: tretlager/bridge/device.py:214
 msgid "Out of range or asleep"
@@ -55,23 +59,31 @@ msgstr "Bluetooth verweigert den Zugriff auf das Gerät"
 msgid "Connection failed, retrying"
 msgstr "Verbindung fehlgeschlagen, neuer Versuch folgt"
 
-#: tretlager/bridge/device.py:416
-msgid "Bluetooth keeps a slow setting for this sensor – unplug and plug in the Bluetooth adapter, or restart the computer"
-msgstr "Bluetooth hält für diesen Sensor eine langsame Einstellung fest – Bluetooth-Stick ab- und wieder anstecken oder den Rechner neu starten"
+#: tretlager/bridge/device.py:420
+msgid ""
+"Bluetooth keeps a slow setting for this sensor – unplug and plug in the "
+"Bluetooth adapter, or restart the computer"
+msgstr ""
+"Bluetooth hält für diesen Sensor eine langsame Einstellung fest – Bluetooth-"
+"Stick ab- und wieder anstecken oder den Rechner neu starten"
 
-#: tretlager/bridge/device.py:468
-msgid "Device offers no supported service (FTMS, Cycling Power, CSC, heart rate)"
-msgstr "Gerät bietet keinen unterstützten Dienst (FTMS, Cycling Power, CSC, Herzfrequenz)"
+#: tretlager/bridge/device.py:472
+msgid ""
+"Device offers no supported service (FTMS, Cycling Power, CSC, heart rate)"
+msgstr ""
+"Gerät bietet keinen unterstützten Dienst (FTMS, Cycling Power, CSC, "
+"Herzfrequenz)"
 
-#: tretlager/bridge/device.py:493 tretlager/bridge/device.py:505
+#: tretlager/bridge/device.py:497 tretlager/bridge/device.py:509
 msgid "Connection to the device lost"
 msgstr "Verbindung zum Gerät verloren"
 
-#: tretlager/bridge/device.py:498
-msgid "No D-Fly channels – assign the buttons to D-Fly channels in Shimano E-TUBE"
+#: tretlager/bridge/device.py:502
+msgid ""
+"No D-Fly channels – assign the buttons to D-Fly channels in Shimano E-TUBE"
 msgstr "Keine D-Fly-Kanäle – Taster in Shimano E-TUBE auf D-Fly-Kanäle legen"
 
-#: tretlager/bridge/device.py:576
+#: tretlager/bridge/device.py:580
 msgid "Device not connected"
 msgstr "Gerät nicht verbunden"
 
@@ -81,11 +93,13 @@ msgstr "gdbus fehlt (Paket libglib2.0-bin bzw. glib2)"
 
 #: tretlager/core/bridgectl.py:66
 msgid "Bluetooth is switched off. Switch on Bluetooth and try again."
-msgstr "Bluetooth ist ausgeschaltet. Bluetooth einschalten und erneut versuchen."
+msgstr ""
+"Bluetooth ist ausgeschaltet. Bluetooth einschalten und erneut versuchen."
 
 #: tretlager/core/bridgectl.py:68
 msgid "Bluetooth is busy. Try again in a few seconds."
-msgstr "Bluetooth ist gerade beschäftigt. In ein paar Sekunden erneut versuchen."
+msgstr ""
+"Bluetooth ist gerade beschäftigt. In ein paar Sekunden erneut versuchen."
 
 #: tretlager/core/bridgectl.py:70
 msgid "No Bluetooth adapter found. Plug in or switch on the adapter."
@@ -93,7 +107,8 @@ msgstr "Kein Bluetooth-Adapter gefunden. Adapter einstecken bzw. einschalten."
 
 #: tretlager/core/bridgectl.py:72
 msgid "The sensor bridge is not responding. It restarts on the next attempt."
-msgstr "Die Sensor-Bridge antwortet nicht. Sie startet beim nächsten Versuch neu."
+msgstr ""
+"Die Sensor-Bridge antwortet nicht. Sie startet beim nächsten Versuch neu."
 
 #: tretlager/core/bridgectl.py:73
 msgid "The sensor bridge reported an error. Details are in the log."
@@ -136,13 +151,15 @@ msgstr "Zwift starten"
 msgid "Adjusting the window"
 msgstr "Fenster anpassen"
 
-#: tretlager/core/launch.py:235 tretlager/kde/app.py:981
+#: tretlager/core/launch.py:235 tretlager/kde/app.py:983
 msgid "Zwift is running"
 msgstr "Zwift läuft"
 
 #: tretlager/core/launch.py:242
-msgid "Sensors come through the Zwift Companion app, the sensor bridge stays off"
-msgstr "Sensoren kommen über die Zwift Companion App, die Sensor-Bridge bleibt aus"
+msgid ""
+"Sensors come through the Zwift Companion app, the sensor bridge stays off"
+msgstr ""
+"Sensoren kommen über die Zwift Companion App, die Sensor-Bridge bleibt aus"
 
 #: tretlager/core/launch.py:245
 msgid "Sensor bridge not installed, starting without sensors"
@@ -215,8 +232,11 @@ msgid "Zwift updated to {version}"
 msgstr "Zwift aktualisiert auf {version}"
 
 #: tretlager/core/launch.py:325
-msgid "The Zwift update did not finish. Tretlager continues it on the next start."
-msgstr "Das Zwift-Update wurde nicht fertig. Beim nächsten Start setzt Tretlager es fort."
+msgid ""
+"The Zwift update did not finish. Tretlager continues it on the next start."
+msgstr ""
+"Das Zwift-Update wurde nicht fertig. Beim nächsten Start setzt Tretlager es "
+"fort."
 
 #: tretlager/core/launch.py:342
 msgid "Could not compile the start helper."
@@ -252,37 +272,55 @@ msgid "The sign-in was cancelled."
 msgstr "Die Anmeldung wurde abgebrochen."
 
 #: tretlager/core/login.py:63 tretlager/core/login.py:64
-msgid "Zwift requires signing in with email and password. Please sign in again."
-msgstr "Zwift verlangt eine Anmeldung mit E-Mail und Passwort. Bitte erneut anmelden."
+msgid ""
+"Zwift requires signing in with email and password. Please sign in again."
+msgstr ""
+"Zwift verlangt eine Anmeldung mit E-Mail und Passwort. Bitte erneut anmelden."
 
 #: tretlager/core/login.py:65
 msgid "Zwift sign-in is unavailable right now. Please try again later."
-msgstr "Die Zwift-Anmeldung ist gerade nicht erreichbar. Bitte später erneut versuchen."
+msgstr ""
+"Die Zwift-Anmeldung ist gerade nicht erreichbar. Bitte später erneut "
+"versuchen."
 
 #: tretlager/core/login.py:66
 msgid "Zwift sign-in reported an error. Please try again later."
-msgstr "Bei der Zwift-Anmeldung ist ein Fehler aufgetreten. Bitte später erneut versuchen."
+msgstr ""
+"Bei der Zwift-Anmeldung ist ein Fehler aufgetreten. Bitte später erneut "
+"versuchen."
 
 #: tretlager/core/login.py:71
 #, python-brace-format
-msgid "Zwift did not complete the sign-in (error “{code}”). Please sign in again."
-msgstr "Zwift hat die Anmeldung nicht abgeschlossen (Fehler „{code}“). Bitte erneut anmelden."
+msgid ""
+"Zwift did not complete the sign-in (error “{code}”). Please sign in again."
+msgstr ""
+"Zwift hat die Anmeldung nicht abgeschlossen (Fehler „{code}“). Bitte erneut "
+"anmelden."
 
 #: tretlager/core/login.py:79
-msgid "This is not the address shown after signing in to Zwift (launcher.zwift.com/launcher?…)."
-msgstr "Das ist nicht die Adresse nach der Zwift-Anmeldung (launcher.zwift.com/launcher?…)."
+msgid ""
+"This is not the address shown after signing in to Zwift (launcher.zwift.com/"
+"launcher?…)."
+msgstr ""
+"Das ist nicht die Adresse nach der Zwift-Anmeldung (launcher.zwift.com/"
+"launcher?…)."
 
 #: tretlager/core/login.py:85
 msgid "The address is missing the sign-in code (code=…)."
 msgstr "In der Adresse fehlt der Anmeldecode (code=…)."
 
 #: tretlager/core/login.py:87
-msgid "The address belongs to an earlier sign-in. Please sign in again in the browser."
-msgstr "Die Adresse gehört zu einer älteren Anmeldung. Bitte erneut im Browser anmelden."
+msgid ""
+"The address belongs to an earlier sign-in. Please sign in again in the "
+"browser."
+msgstr ""
+"Die Adresse gehört zu einer älteren Anmeldung. Bitte erneut im Browser "
+"anmelden."
 
 #: tretlager/core/login.py:99
 msgid "Zwift rejected the sign-in (code expired or already used)."
-msgstr "Zwift hat die Anmeldung abgelehnt (Code abgelaufen oder bereits benutzt)."
+msgstr ""
+"Zwift hat die Anmeldung abgelehnt (Code abgelaufen oder bereits benutzt)."
 
 #: tretlager/core/login.py:100
 #, python-brace-format
@@ -307,16 +345,27 @@ msgid "Zwift sign-in unreachable; signed out locally."
 msgstr "Zwift-Anmeldung nicht erreichbar; lokal abgemeldet."
 
 #: tretlager/core/login.py:161
-msgid "python3-secretstorage is missing; without a keyring Tretlager does not store a token."
-msgstr "python3-secretstorage fehlt; ohne Schlüsselbund speichert Tretlager kein Token."
+msgid ""
+"python3-secretstorage is missing; without a keyring Tretlager does not store "
+"a token."
+msgstr ""
+"python3-secretstorage fehlt; ohne Schlüsselbund speichert Tretlager kein "
+"Token."
 
 #: tretlager/core/login.py:168
 msgid "The keyring is locked. Unlock the keyring to start Zwift."
-msgstr "Der Schlüsselbund ist gesperrt. Zum Starten von Zwift den Schlüsselbund entsperren."
+msgstr ""
+"Der Schlüsselbund ist gesperrt. Zum Starten von Zwift den Schlüsselbund "
+"entsperren."
 
 #: tretlager/core/login.py:171
-msgid "No keyring available. Tretlager keeps the Zwift session in the desktop keyring (KWallet or GNOME Keyring), which must be running and unlocked."
-msgstr "Kein Schlüsselbund erreichbar. Tretlager speichert die Zwift-Sitzung im Schlüsselbund des Desktops (KWallet bzw. GNOME Schlüsselbund); dieser muss laufen und entsperrt sein."
+msgid ""
+"No keyring available. Tretlager keeps the Zwift session in the desktop "
+"keyring (KWallet or GNOME Keyring), which must be running and unlocked."
+msgstr ""
+"Kein Schlüsselbund erreichbar. Tretlager speichert die Zwift-Sitzung im "
+"Schlüsselbund des Desktops (KWallet bzw. GNOME Schlüsselbund); dieser muss "
+"laufen und entsperrt sein."
 
 #: tretlager/core/prepare.py:141
 #, python-brace-format
@@ -355,7 +404,8 @@ msgstr "Signatur prüfen"
 
 #: tretlager/core/setup.py:249
 msgid "The Zwift installer's signature is invalid; the file was discarded."
-msgstr "Die Signatur des Zwift-Installers ist ungültig; die Datei wurde verworfen."
+msgstr ""
+"Die Signatur des Zwift-Installers ist ungültig; die Datei wurde verworfen."
 
 #: tretlager/core/setup.py:252
 #, python-brace-format
@@ -520,8 +570,13 @@ msgstr " – Anzeige"
 
 #: tretlager/core/systemcheck.py:160
 #, python-brace-format
-msgid "NVIDIA driver {version} is loaded, but the Flatpak lacks the matching extension. Run “flatpak update” in a terminal and restart Tretlager."
-msgstr "NVIDIA-Treiber {version} geladen, aber dem Flatpak fehlt die passende Erweiterung. Im Terminal „flatpak update“ ausführen und Tretlager neu starten."
+msgid ""
+"NVIDIA driver {version} is loaded, but the Flatpak lacks the matching "
+"extension. Run “flatpak update” in a terminal and restart Tretlager."
+msgstr ""
+"NVIDIA-Treiber {version} geladen, aber dem Flatpak fehlt die passende "
+"Erweiterung. Im Terminal „flatpak update“ ausführen und Tretlager neu "
+"starten."
 
 #: tretlager/core/systemcheck.py:165
 #, python-brace-format
@@ -529,8 +584,10 @@ msgid "NVIDIA driver {version} loaded"
 msgstr "NVIDIA-Treiber {version} geladen"
 
 #: tretlager/core/systemcheck.py:168
-msgid "Secure Boot is on; the kernel module must be signed (see the TUXEDO guide)."
-msgstr "Secure Boot ist an; das Kernelmodul muss signiert sein (TUXEDO-Anleitung)."
+msgid ""
+"Secure Boot is on; the kernel module must be signed (see the TUXEDO guide)."
+msgstr ""
+"Secure Boot ist an; das Kernelmodul muss signiert sein (TUXEDO-Anleitung)."
 
 #: tretlager/core/systemcheck.py:171
 msgid "NVIDIA card found, but the proprietary driver is not loaded."
@@ -551,17 +608,28 @@ msgstr "Anzeige über {vendor}, Zwift per PRIME-Offload (GLX)"
 
 #: tretlager/core/systemcheck.py:181
 #, python-brace-format
-msgid "Laptop with two graphics chips – Zwift runs on {vendor} until the NVIDIA card is usable"
-msgstr "Notebook mit zwei Grafikchips – Zwift läuft auf {vendor}, bis die NVIDIA-Karte nutzbar ist"
+msgid ""
+"Laptop with two graphics chips – Zwift runs on {vendor} until the NVIDIA "
+"card is usable"
+msgstr ""
+"Notebook mit zwei Grafikchips – Zwift läuft auf {vendor}, bis die NVIDIA-"
+"Karte nutzbar ist"
 
 #: tretlager/core/systemcheck.py:186
 #, python-brace-format
-msgid "{vendor} graphics (Mesa): Zwift runs, but at a lower frame rate than with NVIDIA"
-msgstr "{vendor}-Grafik (Mesa): Zwift läuft, aber mit weniger Bildrate als mit NVIDIA"
+msgid ""
+"{vendor} graphics (Mesa): Zwift runs, but at a lower frame rate than with "
+"NVIDIA"
+msgstr ""
+"{vendor}-Grafik (Mesa): Zwift läuft, aber mit weniger Bildrate als mit NVIDIA"
 
 #: tretlager/core/systemcheck.py:187
-msgid "Laptop with the NVIDIA card switched off (e.g. envycontrol “integrated”)? Then Tretlager cannot see it; see Help, “Zwift on the NVIDIA card”."
-msgstr "Notebook mit abgeschalteter NVIDIA-Karte (etwa envycontrol „integrated“)? Dann sieht Tretlager sie nicht; siehe Hilfe, „Zwift auf der NVIDIA-Karte“."
+msgid ""
+"Laptop with the NVIDIA card switched off (e.g. envycontrol “integrated”)? "
+"Then Tretlager cannot see it; see Help, “Zwift on the NVIDIA card”."
+msgstr ""
+"Notebook mit abgeschalteter NVIDIA-Karte (etwa envycontrol „integrated“)? "
+"Dann sieht Tretlager sie nicht; siehe Hilfe, „Zwift auf der NVIDIA-Karte“."
 
 #: tretlager/core/systemcheck.py:219 tretlager/core/systemcheck.py:226
 #: tretlager/core/systemcheck.py:228
@@ -569,8 +637,11 @@ msgid "Bluetooth"
 msgstr "Bluetooth"
 
 #: tretlager/core/systemcheck.py:220
-msgid "No Bluetooth adapter found – sensors can only be connected with an adapter"
-msgstr "Kein Bluetooth-Adapter gefunden – Sensoren lassen sich erst mit Adapter verbinden"
+msgid ""
+"No Bluetooth adapter found – sensors can only be connected with an adapter"
+msgstr ""
+"Kein Bluetooth-Adapter gefunden – Sensoren lassen sich erst mit Adapter "
+"verbinden"
 
 #: tretlager/core/systemcheck.py:224
 #, python-brace-format
@@ -695,16 +766,24 @@ msgid "Avahi is running, Zwift can find the sensors"
 msgstr "Avahi läuft, Zwift kann die Sensoren finden"
 
 #: tretlager/core/systemcheck.py:309
-msgid "Avahi is not running – Zwift will not find the sensors. Remedy: install the avahi package and start the avahi-daemon service."
-msgstr "Avahi läuft nicht – Zwift findet die Sensoren dann nicht. Abhilfe: Paket avahi installieren und den Dienst avahi-daemon starten."
+msgid ""
+"Avahi is not running – Zwift will not find the sensors. Remedy: install the "
+"avahi package and start the avahi-daemon service."
+msgstr ""
+"Avahi läuft nicht – Zwift findet die Sensoren dann nicht. Abhilfe: Paket "
+"avahi installieren und den Dienst avahi-daemon starten."
 
 #: tretlager/kde/__main__.py:13
 msgid "Tretlager cannot start"
 msgstr "Tretlager startet nicht"
 
 #: tretlager/kde/__main__.py:14
-msgid "The program libraries do not match the installed KDE runtime. Please update Tretlager (flatpak update). Details are in the log."
-msgstr "Die Programmbibliotheken passen nicht zur installierten KDE-Laufzeit. Bitte Tretlager aktualisieren (flatpak update). Details im Protokoll."
+msgid ""
+"The program libraries do not match the installed KDE runtime. Please update "
+"Tretlager (flatpak update). Details are in the log."
+msgstr ""
+"Die Programmbibliotheken passen nicht zur installierten KDE-Laufzeit. Bitte "
+"Tretlager aktualisieren (flatpak update). Details im Protokoll."
 
 #: tretlager/kde/app.py:144
 msgid "Requesting permission…"
@@ -728,99 +807,109 @@ msgstr "Helfer beendet mit Code {code}"
 msgid "Voice chat message to Zwift"
 msgstr "Sprachnachricht an Zwift"
 
-#: tretlager/kde/app.py:783
+#: tretlager/kde/app.py:785
 msgid "Power source changed: AC"
 msgstr "Stromversorgung gewechselt: Netz"
 
-#: tretlager/kde/app.py:783
+#: tretlager/kde/app.py:785
 msgid "Power source changed: battery"
 msgstr "Stromversorgung gewechselt: Akku"
 
-#: tretlager/kde/app.py:785
+#: tretlager/kde/app.py:787
 msgid "Power source changed"
 msgstr "Stromversorgung gewechselt"
 
-#: tretlager/kde/app.py:786
-msgid "Switching between AC and battery can upset the NVIDIA driver. If Zwift hangs, close it with Alt+F4 and restart it with the power adapter connected."
-msgstr "Der Wechsel zwischen Netz und Akku kann den NVIDIA-Treiber stören. Hängt Zwift, Zwift mit Alt+F4 beenden und mit angeschlossenem Netzteil neu starten."
+#: tretlager/kde/app.py:788
+msgid ""
+"Switching between AC and battery can upset the NVIDIA driver. If Zwift "
+"hangs, close it with Alt+F4 and restart it with the power adapter connected."
+msgstr ""
+"Der Wechsel zwischen Netz und Akku kann den NVIDIA-Treiber stören. Hängt "
+"Zwift, Zwift mit Alt+F4 beenden und mit angeschlossenem Netzteil neu starten."
 
-#: tretlager/kde/app.py:815
-msgid "GNU General Public License, version 3 or later: https://www.gnu.org/licenses/gpl-3.0.html"
-msgstr "GNU General Public License, Version 3 oder später: https://www.gnu.org/licenses/gpl-3.0.html"
+#: tretlager/kde/app.py:817
+msgid ""
+"GNU General Public License, version 3 or later: https://www.gnu.org/licenses/"
+"gpl-3.0.html"
+msgstr ""
+"GNU General Public License, Version 3 oder später: https://www.gnu.org/"
+"licenses/gpl-3.0.html"
 
-#: tretlager/kde/app.py:832
+#: tretlager/kde/app.py:834
 msgid "Sensor bridge restarted after an update"
 msgstr "Sensor-Bridge nach Update neu gestartet"
 
-#: tretlager/kde/app.py:874
+#: tretlager/kde/app.py:876
 msgid "Zwift ride"
 msgstr "Zwift-Fahrt"
 
-#: tretlager/kde/app.py:912
+#: tretlager/kde/app.py:914
 msgid "Zwift has not saved anything there yet"
 msgstr "Zwift hat dort noch nichts gespeichert"
 
-#: tretlager/kde/app.py:933
+#: tretlager/kde/app.py:935
 msgid "valid"
 msgstr "gültig"
 
-#: tretlager/kde/app.py:933
+#: tretlager/kde/app.py:935
 msgid "renewed at start"
 msgstr "wird beim Start erneuert"
 
-#: tretlager/kde/app.py:934
+#: tretlager/kde/app.py:936
 msgid "expired – please sign in again"
 msgstr "abgelaufen – bitte neu anmelden"
 
-#: tretlager/kde/app.py:935
+#: tretlager/kde/app.py:937
 msgid "not signed in"
 msgstr "nicht angemeldet"
 
-#: tretlager/kde/app.py:938
+#: tretlager/kde/app.py:940
 #, python-brace-format
 msgid ", renewal for {n} more day"
 msgid_plural ", renewal for {n} more days"
 msgstr[0] ", Erneuerung noch {n} Tag"
 msgstr[1] ", Erneuerung noch {n} Tage"
 
-#: tretlager/kde/app.py:957
+#: tretlager/kde/app.py:959
 msgid "Preparing the start"
 msgstr "Start vorbereiten"
 
-#: tretlager/kde/app.py:978
+#: tretlager/kde/app.py:980
 #, python-brace-format
 msgid "Unexpected error ({name})"
 msgstr "Unerwarteter Fehler ({name})"
 
-#: tretlager/kde/app.py:1000
+#: tretlager/kde/app.py:1002
 #, python-brace-format
 msgid "{version} kept as the proven Wine version"
 msgstr "{version} als bewährte Wine-Version aufbewahrt"
 
-#: tretlager/kde/app.py:1003
+#: tretlager/kde/app.py:1005
 msgid "Zwift closed"
 msgstr "Zwift beendet"
 
-#: tretlager/kde/app.py:1022
+#: tretlager/kde/app.py:1024
 msgid "Could not handle Zwift's photos and clips"
 msgstr "Zwifts Fotos und Clips konnten nicht verarbeitet werden"
 
-#: tretlager/kde/app.py:1028
+#: tretlager/kde/app.py:1030
 #, python-brace-format
-msgid "Moved {photos} photos and {clips} clips to your Pictures and Videos folders"
-msgstr "{photos} Fotos und {clips} Clips in die Ordner Bilder und Videos verschoben"
+msgid ""
+"Moved {photos} photos and {clips} clips to your Pictures and Videos folders"
+msgstr ""
+"{photos} Fotos und {clips} Clips in die Ordner Bilder und Videos verschoben"
 
-#: tretlager/kde/app.py:1029
+#: tretlager/kde/app.py:1031
 #, python-brace-format
 msgid "Moved {photos} photos and {clips} clips to the trash"
 msgstr "{photos} Fotos und {clips} Clips in den Papierkorb verschoben"
 
-#: tretlager/kde/app.py:1037
+#: tretlager/kde/app.py:1039
 #, python-brace-format
 msgid "NVIDIA driver reported {errors}"
 msgstr "NVIDIA-Treiber meldete {errors}"
 
-#: tretlager/kde/app.py:1097
+#: tretlager/kde/app.py:1099
 #, python-brace-format
 msgid "Could not save the error report ({name})."
 msgstr "Der Fehlerbericht konnte nicht gespeichert werden ({name})."
@@ -875,11 +964,16 @@ msgstr "Tretlager %1"
 
 #: tretlager/kde/qml/AboutPage.qml:33
 msgid ""
-"Set up Zwift on Linux, keep it up to date and connect it to your trainer and heart rate strap.\n"
-"Tretlager is a private project and not a program by Zwift Inc. Zwift does not support running on Linux. Use at your own risk."
+"Set up Zwift on Linux, keep it up to date and connect it to your trainer and "
+"heart rate strap.\n"
+"Tretlager is a private project and not a program by Zwift Inc. Zwift does "
+"not support running on Linux. Use at your own risk."
 msgstr ""
-"Zwift unter Linux einrichten, aktuell halten und mit Trainer und Pulsgurt verbinden.\n"
-"Tretlager ist ein privates Projekt und kein Programm von Zwift Inc. Zwift unterstützt den Betrieb unter Linux nicht. Die Benutzung erfolgt auf eigene Gefahr."
+"Zwift unter Linux einrichten, aktuell halten und mit Trainer und Pulsgurt "
+"verbinden.\n"
+"Tretlager ist ein privates Projekt und kein Programm von Zwift Inc. Zwift "
+"unterstützt den Betrieb unter Linux nicht. Die Benutzung erfolgt auf eigene "
+"Gefahr."
 
 #: tretlager/kde/qml/AboutPage.qml:36
 msgid "© 2026 Christoph Langner · GPL-3.0-or-later"
@@ -958,24 +1052,38 @@ msgid "No support from Zwift"
 msgstr "Kein Support von Zwift"
 
 #: tretlager/kde/qml/AboutPage.qml:79
-msgid "Zwift does not support Linux or Wine. Report problems to Tretlager, not to Zwift."
-msgstr "Zwift unterstützt Linux und Wine nicht. Probleme an Tretlager melden, nicht an Zwift."
+msgid ""
+"Zwift does not support Linux or Wine. Report problems to Tretlager, not to "
+"Zwift."
+msgstr ""
+"Zwift unterstützt Linux und Wine nicht. Probleme an Tretlager melden, nicht "
+"an Zwift."
 
 #: tretlager/kde/qml/AboutPage.qml:84
 msgid "Sign-in through the browser"
 msgstr "Anmeldung über den Browser"
 
 #: tretlager/kde/qml/AboutPage.qml:85
-msgid "Bypasses the official launcher and contradicts Zwift's terms of service. Restrictions up to a suspended account cannot be ruled out."
-msgstr "Umgeht den offiziellen Launcher und widerspricht den Zwift-Nutzungsbedingungen. Einschränkungen bis hin zur Sperre des Kontos lassen sich nicht ausschließen."
+msgid ""
+"Bypasses the official launcher and contradicts Zwift's terms of service. "
+"Restrictions up to a suspended account cannot be ruled out."
+msgstr ""
+"Umgeht den offiziellen Launcher und widerspricht den Zwift-"
+"Nutzungsbedingungen. Einschränkungen bis hin zur Sperre des Kontos lassen "
+"sich nicht ausschließen."
 
 #: tretlager/kde/qml/AboutPage.qml:90
 msgid "Zwift stays unmodified"
 msgstr "Zwift bleibt unverändert"
 
 #: tretlager/kde/qml/AboutPage.qml:91
-msgid "Tretlager does not modify any Zwift files and bypasses neither copy protection nor the subscription check. Riding requires a valid Zwift subscription."
-msgstr "Tretlager verändert keine Zwift-Dateien und umgeht weder Kopierschutz noch Abo-Prüfung. Ohne gültiges Zwift-Abo ist keine Fahrt möglich."
+msgid ""
+"Tretlager does not modify any Zwift files and bypasses neither copy "
+"protection nor the subscription check. Riding requires a valid Zwift "
+"subscription."
+msgstr ""
+"Tretlager verändert keine Zwift-Dateien und umgeht weder Kopierschutz noch "
+"Abo-Prüfung. Ohne gültiges Zwift-Abo ist keine Fahrt möglich."
 
 #: tretlager/kde/qml/AboutPage.qml:96 tretlager/kde/qml/SensorsPage.qml:210
 #: tretlager/kde/qml/SensorsPage.qml:218
@@ -983,8 +1091,12 @@ msgid "Sensor bridge"
 msgstr "Sensor-Bridge"
 
 #: tretlager/kde/qml/AboutPage.qml:97
-msgid "Presents itself to Zwift as a Wahoo device with “Direct Connect” and passes on the device's values without changing them."
-msgstr "Gibt sich gegenüber Zwift als Wahoo-Gerät mit „Direct Connect“ aus und reicht die Werte des Geräts weiter, ohne sie zu verändern."
+msgid ""
+"Presents itself to Zwift as a Wahoo device with “Direct Connect” and passes "
+"on the device's values without changing them."
+msgstr ""
+"Gibt sich gegenüber Zwift als Wahoo-Gerät mit „Direct Connect“ aus und "
+"reicht die Werte des Geräts weiter, ohne sie zu verändern."
 
 #: tretlager/kde/qml/AboutPage.qml:102 tretlager/kde/qml/WarningDialog.qml:25
 #: tretlager/kde/qml/WelcomePage.qml:45
@@ -993,8 +1105,15 @@ msgstr "Sensor-Bridge: auf eigene Gefahr"
 
 #: tretlager/kde/qml/AboutPage.qml:103 tretlager/kde/qml/WarningDialog.qml:26
 #: tretlager/kde/qml/WelcomePage.qml:46
-msgid "Zwift may not be happy that a software bridge sends data to Zwift that could be manipulated. Restrictions up to a suspended account cannot be ruled out – including the XP and drops earned with so much sweat."
-msgstr "Zwift ist womöglich nicht glücklich darüber, dass eine Software-Bridge Daten an Zwift übermittelt, die sich manipulieren ließen. Einschränkungen bis hin zur Sperre des Kontos lassen sich nicht ausschließen – samt der mühsam erstrampelten XP und Drops."
+msgid ""
+"Zwift may not be happy that a software bridge sends data to Zwift that could "
+"be manipulated. Restrictions up to a suspended account cannot be ruled out – "
+"including the XP and drops earned with so much sweat."
+msgstr ""
+"Zwift ist womöglich nicht glücklich darüber, dass eine Software-Bridge Daten "
+"an Zwift übermittelt, die sich manipulieren ließen. Einschränkungen bis hin "
+"zur Sperre des Kontos lassen sich nicht ausschließen – samt der mühsam "
+"erstrampelten XP und Drops."
 
 #: tretlager/kde/qml/AboutPage.qml:108 tretlager/kde/qml/WarningDialog.qml:27
 #: tretlager/kde/qml/WelcomePage.qml:51
@@ -1002,8 +1121,16 @@ msgid "Sensor bridge: not for races"
 msgstr "Sensor-Bridge: nicht für Rennen"
 
 #: tretlager/kde/qml/AboutPage.qml:109
-msgid "There is no guarantee that the sensor bridge passes power, cadence and heart rate to Zwift completely and correctly; transmission errors and dropouts are possible. Do not use the sensor bridge for races or competitions with results."
-msgstr "Es gibt keine Garantie, dass die Sensor-Bridge Leistung, Trittfrequenz und Puls vollständig und korrekt an Zwift weitergibt; Übertragungsfehler und Aussetzer sind möglich. An Rennen und Wettbewerben mit Wertung daher nicht mit der Sensor-Bridge teilnehmen."
+msgid ""
+"There is no guarantee that the sensor bridge passes power, cadence and heart "
+"rate to Zwift completely and correctly; transmission errors and dropouts are "
+"possible. Do not use the sensor bridge for races or competitions with "
+"results."
+msgstr ""
+"Es gibt keine Garantie, dass die Sensor-Bridge Leistung, Trittfrequenz und "
+"Puls vollständig und korrekt an Zwift weitergibt; Übertragungsfehler und "
+"Aussetzer sind möglich. An Rennen und Wettbewerben mit Wertung daher nicht "
+"mit der Sensor-Bridge teilnehmen."
 
 #: tretlager/kde/qml/AboutPage.qml:114 tretlager/kde/qml/WarningDialog.qml:29
 #: tretlager/kde/qml/WelcomePage.qml:57
@@ -1012,8 +1139,14 @@ msgstr "Companion App statt Bridge"
 
 #: tretlager/kde/qml/AboutPage.qml:115 tretlager/kde/qml/WarningDialog.qml:30
 #: tretlager/kde/qml/WelcomePage.qml:58
-msgid "If the Zwift Companion app on the phone connects the trainer and heart rate strap instead, Zwift's own app delivers power, cadence and heart rate. The two notes on the sensor bridge then do not apply."
-msgstr "Verbindet stattdessen die Zwift Companion App auf dem Smartphone Trainer und Pulsgurt, liefert Zwifts eigene App Leistung, Trittfrequenz und Puls. Die beiden Hinweise zur Sensor-Bridge entfallen dann."
+msgid ""
+"If the Zwift Companion app on the phone connects the trainer and heart rate "
+"strap instead, Zwift's own app delivers power, cadence and heart rate. The "
+"two notes on the sensor bridge then do not apply."
+msgstr ""
+"Verbindet stattdessen die Zwift Companion App auf dem Smartphone Trainer und "
+"Pulsgurt, liefert Zwifts eigene App Leistung, Trittfrequenz und Puls. Die "
+"beiden Hinweise zur Sensor-Bridge entfallen dann."
 
 #: tretlager/kde/qml/AboutPage.qml:120
 msgid "Show warnings"
@@ -1028,8 +1161,14 @@ msgid "No warranty"
 msgstr "Keine Gewährleistung"
 
 #: tretlager/kde/qml/AboutPage.qml:128
-msgid "To the extent permitted by law (GPL, sections 15 and 16). Zwift, Wahoo, KICKR, TICKR and Garmin are trademarks of their owners; Tretlager is not affiliated with any of these companies."
-msgstr "Soweit gesetzlich zulässig (GPL, Abschnitte 15 und 16). Zwift, Wahoo, KICKR, TICKR und Garmin sind Marken ihrer Inhaber; Tretlager steht mit keinem dieser Unternehmen in Verbindung."
+msgid ""
+"To the extent permitted by law (GPL, sections 15 and 16). Zwift, Wahoo, "
+"KICKR, TICKR and Garmin are trademarks of their owners; Tretlager is not "
+"affiliated with any of these companies."
+msgstr ""
+"Soweit gesetzlich zulässig (GPL, Abschnitte 15 und 16). Zwift, Wahoo, KICKR, "
+"TICKR und Garmin sind Marken ihrer Inhaber; Tretlager steht mit keinem "
+"dieser Unternehmen in Verbindung."
 
 #: tretlager/kde/qml/AboutPage.qml:133
 msgid "Non-free software that Tretlager downloads"
@@ -1040,24 +1179,35 @@ msgid "Not included in the package"
 msgstr "Nicht im Paket enthalten"
 
 #: tretlager/kde/qml/AboutPage.qml:137
-msgid "The setup downloads these parts directly from the vendor; the vendor's license terms apply."
-msgstr "Die Einrichtung lädt diese Teile direkt beim Hersteller; es gelten dessen Lizenzbedingungen."
+msgid ""
+"The setup downloads these parts directly from the vendor; the vendor's "
+"license terms apply."
+msgstr ""
+"Die Einrichtung lädt diese Teile direkt beim Hersteller; es gelten dessen "
+"Lizenzbedingungen."
 
 #: tretlager/kde/qml/AboutPage.qml:142 tretlager/kde/qml/MainPage.qml:223
 msgid "Zwift"
 msgstr "Zwift"
 
 #: tretlager/kde/qml/AboutPage.qml:143
-msgid "Zwift terms of service · the game itself, downloaded by Tretlager from Zwift"
-msgstr "Zwift-Nutzungsbedingungen · das Spiel selbst, lädt Tretlager von Zwift herunter"
+msgid ""
+"Zwift terms of service · the game itself, downloaded by Tretlager from Zwift"
+msgstr ""
+"Zwift-Nutzungsbedingungen · das Spiel selbst, lädt Tretlager von Zwift "
+"herunter"
 
 #: tretlager/kde/qml/AboutPage.qml:148
 msgid ".NET Framework 4.8, WebView2, Core Fonts, d3dcompiler_47"
 msgstr ".NET Framework 4.8, WebView2, Core Fonts, d3dcompiler_47"
 
 #: tretlager/kde/qml/AboutPage.qml:149
-msgid "Microsoft license terms · required by the Zwift launcher, downloaded by winetricks from Microsoft"
-msgstr "Lizenzbedingungen von Microsoft · braucht der Zwift Launcher, lädt winetricks von Microsoft"
+msgid ""
+"Microsoft license terms · required by the Zwift launcher, downloaded by "
+"winetricks from Microsoft"
+msgstr ""
+"Lizenzbedingungen von Microsoft · braucht der Zwift Launcher, lädt "
+"winetricks von Microsoft"
 
 #: tretlager/kde/qml/AboutPage.qml:155
 msgid "Error reports"
@@ -1068,8 +1218,14 @@ msgid "Detailed logging"
 msgstr "Ausführliches Protokoll"
 
 #: tretlager/kde/qml/AboutPage.qml:159
-msgid "Records more about Tretlager, the sensor bridge and Zwift. Applies from the next start of Zwift; the logs grow larger. Switch it off again once the problem is solved."
-msgstr "Zeichnet mehr über Tretlager, die Sensor-Bridge und Zwift auf. Gilt ab dem nächsten Start von Zwift; die Protokolle werden größer. Wieder ausschalten, sobald das Problem gelöst ist."
+msgid ""
+"Records more about Tretlager, the sensor bridge and Zwift. Applies from the "
+"next start of Zwift; the logs grow larger. Switch it off again once the "
+"problem is solved."
+msgstr ""
+"Zeichnet mehr über Tretlager, die Sensor-Bridge und Zwift auf. Gilt ab dem "
+"nächsten Start von Zwift; die Protokolle werden größer. Wieder ausschalten, "
+"sobald das Problem gelöst ist."
 
 #: tretlager/kde/qml/AboutPage.qml:166
 msgid "Save error report…"
@@ -1084,16 +1240,26 @@ msgid "Saved as %1. Send this file to the developer."
 msgstr "Gespeichert als %1. Diese Datei an den Entwickler schicken."
 
 #: tretlager/kde/qml/AboutPage.qml:170
-msgid "A ZIP file with system information and the logs of Tretlager, the sensor bridge, Wine and Zwift. Sign-in data, passwords and e-mail addresses are removed."
-msgstr "Eine ZIP-Datei mit Systeminformationen und den Protokollen von Tretlager, Sensor-Bridge, Wine und Zwift. Anmeldedaten, Passwörter und Mailadressen werden entfernt."
+msgid ""
+"A ZIP file with system information and the logs of Tretlager, the sensor "
+"bridge, Wine and Zwift. Sign-in data, passwords and e-mail addresses are "
+"removed."
+msgstr ""
+"Eine ZIP-Datei mit Systeminformationen und den Protokollen von Tretlager, "
+"Sensor-Bridge, Wine und Zwift. Anmeldedaten, Passwörter und Mailadressen "
+"werden entfernt."
 
 #: tretlager/kde/qml/AboutPage.qml:177
 msgid "Free software Tretlager builds on"
 msgstr "Freie Software, auf der Tretlager aufbaut"
 
 #: tretlager/kde/qml/AboutPage.qml:191
-msgid "Description of the Wahoo “Direct Connect” protocol (DIRCON) the bridge is based on"
-msgstr "Beschreibung des Protokolls Wahoo „Direct Connect“ (DIRCON), nach der die Bridge umgesetzt ist"
+msgid ""
+"Description of the Wahoo “Direct Connect” protocol (DIRCON) the bridge is "
+"based on"
+msgstr ""
+"Beschreibung des Protokolls Wahoo „Direct Connect“ (DIRCON), nach der die "
+"Bridge umgesetzt ist"
 
 #: tretlager/kde/qml/CheckPage.qml:9
 msgid "Check system"
@@ -1109,11 +1275,14 @@ msgstr "Nur lesend, am System ändert sich nichts."
 
 #: tretlager/kde/qml/CheckPage.qml:32
 msgid "At least one item prevents the setup. Click an item for details."
-msgstr "Mindestens ein Punkt verhindert die Einrichtung. Details per Klick auf den Punkt."
+msgstr ""
+"Mindestens ein Punkt verhindert die Einrichtung. Details per Klick auf den "
+"Punkt."
 
 #: tretlager/kde/qml/CheckPage.qml:33
 msgid "Setup is possible. Have a look at the items marked yellow first."
-msgstr "Die Einrichtung ist möglich. Die gelb markierten Punkte vorher ansehen."
+msgstr ""
+"Die Einrichtung ist möglich. Die gelb markierten Punkte vorher ansehen."
 
 #: tretlager/kde/qml/CheckPage.qml:34
 msgid "All set."
@@ -1200,20 +1369,37 @@ msgid "The bridge receives data and offers the device to Zwift."
 msgstr "Die Bridge empfängt Daten und bietet das Gerät Zwift an."
 
 #: tretlager/kde/qml/DeviceDelegate.qml:54
-msgid "Pedal briefly or put on the strap; a strap does not transmit without skin contact."
-msgstr "Kurz in die Pedale treten bzw. den Gurt anlegen; ohne Hautkontakt sendet ein Gurt nicht."
+msgid ""
+"Pedal briefly or put on the strap; a strap does not transmit without skin "
+"contact."
+msgstr ""
+"Kurz in die Pedale treten bzw. den Gurt anlegen; ohne Hautkontakt sendet ein "
+"Gurt nicht."
 
 #: tretlager/kde/qml/DeviceDelegate.qml:55
-msgid "The sensor has answered. After a dropout it often still uses a slow connection setting; reading its services can then take up to two minutes."
-msgstr "Der Sensor hat geantwortet. Nach einem Abbruch nutzt er oft noch eine langsame Verbindungseinstellung; das Auslesen seiner Dienste kann dann bis zu zwei Minuten dauern."
+msgid ""
+"The sensor has answered. After a dropout it often still uses a slow "
+"connection setting; reading its services can then take up to two minutes."
+msgstr ""
+"Der Sensor hat geantwortet. Nach einem Abbruch nutzt er oft noch eine "
+"langsame Verbindungseinstellung; das Auslesen seiner Dienste kann dann bis "
+"zu zwei Minuten dauern."
 
 #: tretlager/kde/qml/DeviceDelegate.qml:56
-msgid "The device is asleep, too far away or connected to another device. If it is not in use right now: pause it."
-msgstr "Das Gerät schläft, ist zu weit entfernt oder mit einem anderen Gerät verbunden. Wird es gerade nicht genutzt: pausieren."
+msgid ""
+"The device is asleep, too far away or connected to another device. If it is "
+"not in use right now: pause it."
+msgstr ""
+"Das Gerät schläft, ist zu weit entfernt oder mit einem anderen Gerät "
+"verbunden. Wird es gerade nicht genutzt: pausieren."
 
 #: tretlager/kde/qml/DeviceDelegate.qml:57
-msgid "Paused: the bridge does not search for the device or offer it to Zwift. Resume as soon as it is needed again."
-msgstr "Pausiert: Die Bridge sucht das Gerät nicht und bietet es Zwift nicht an. Fortsetzen, sobald es wieder gebraucht wird."
+msgid ""
+"Paused: the bridge does not search for the device or offer it to Zwift. "
+"Resume as soon as it is needed again."
+msgstr ""
+"Pausiert: Die Bridge sucht das Gerät nicht und bietet es Zwift nicht an. "
+"Fortsetzen, sobald es wieder gebraucht wird."
 
 #: tretlager/kde/qml/DeviceDelegate.qml:122
 msgid "In Zwift: %1"
@@ -1254,8 +1440,12 @@ msgid "Zwift is ready"
 msgstr "Zwift ist bereit"
 
 #: tretlager/kde/qml/FinishPage.qml:17
-msgid "From now on Zwift starts with one click, from the overview or from the application menu under Zwift (Tretlager)."
-msgstr "Ab jetzt startet Zwift mit einem Klick, in der Übersicht oder im Startmenü unter Zwift (Tretlager)."
+msgid ""
+"From now on Zwift starts with one click, from the overview or from the "
+"application menu under Zwift (Tretlager)."
+msgstr ""
+"Ab jetzt startet Zwift mit einem Klick, in der Übersicht oder im Startmenü "
+"unter Zwift (Tretlager)."
 
 #: tretlager/kde/qml/FinishPage.qml:22
 msgid "Once in Zwift: Paired Devices"
@@ -1282,28 +1472,44 @@ msgid "Notices about Bluetooth and ANT+"
 msgstr "Hinweise zu Bluetooth und ANT+"
 
 #: tretlager/kde/qml/FinishPage.qml:39
-msgid "Zwift reports both as unavailable. That is normal; the devices come through the sensor bridge."
-msgstr "Zwift meldet beides als nicht verfügbar. Das ist normal, die Geräte kommen über die Sensor-Bridge."
+msgid ""
+"Zwift reports both as unavailable. That is normal; the devices come through "
+"the sensor bridge."
+msgstr ""
+"Zwift meldet beides als nicht verfügbar. Das ist normal, die Geräte kommen "
+"über die Sensor-Bridge."
 
 #: tretlager/kde/qml/FinishPage.qml:46
 msgid "Open the Companion app first"
 msgstr "Zuerst die Companion App öffnen"
 
 #: tretlager/kde/qml/FinishPage.qml:47
-msgid "On the phone, on the same network as this computer and signed in with the same Zwift account."
-msgstr "Auf dem Smartphone, im selben Netz wie dieser Rechner und mit demselben Zwift-Konto angemeldet."
+msgid ""
+"On the phone, on the same network as this computer and signed in with the "
+"same Zwift account."
+msgstr ""
+"Auf dem Smartphone, im selben Netz wie dieser Rechner und mit demselben "
+"Zwift-Konto angemeldet."
 
 #: tretlager/kde/qml/FinishPage.qml:52
 msgid "Trainer and heart rate strap"
 msgstr "Trainer und Pulsgurt"
 
 #: tretlager/kde/qml/FinishPage.qml:53
-msgid "Select them under their own names; Zwift reaches them through the Companion app."
-msgstr "Unter ihren eigenen Namen auswählen; Zwift erreicht sie über die Companion App."
+msgid ""
+"Select them under their own names; Zwift reaches them through the Companion "
+"app."
+msgstr ""
+"Unter ihren eigenen Namen auswählen; Zwift erreicht sie über die Companion "
+"App."
 
 #: tretlager/kde/qml/FinishPage.qml:59
-msgid "Until the Companion app is connected, Zwift shows warning signs for both. That is normal; the devices come through the phone."
-msgstr "Solange die Companion App nicht verbunden ist, zeigt Zwift für beides Warnsymbole. Das ist normal; die Geräte kommen über das Smartphone."
+msgid ""
+"Until the Companion app is connected, Zwift shows warning signs for both. "
+"That is normal; the devices come through the phone."
+msgstr ""
+"Solange die Companion App nicht verbunden ist, zeigt Zwift für beides "
+"Warnsymbole. Das ist normal; die Geräte kommen über das Smartphone."
 
 #: tretlager/kde/qml/FinishPage.qml:65 tretlager/kde/qml/LoginPage.qml:132
 msgid "Go to overview"
@@ -1336,10 +1542,18 @@ msgid "The password is only entered on Zwift's sign-in page."
 msgstr "Das Passwort wird nur auf der Anmeldeseite von Zwift eingegeben."
 
 #: tretlager/kde/qml/LoginPage.qml:29
-msgid "Signed in. Tretlager renews the session by itself for one more day; after that, signing in again is required."
-msgid_plural "Signed in. Tretlager renews the session by itself for %1 more days; after that, signing in again is required."
-msgstr[0] "Angemeldet. Tretlager erneuert die Sitzung noch einen Tag lang selbst, danach ist eine neue Anmeldung nötig."
-msgstr[1] "Angemeldet. Tretlager erneuert die Sitzung noch %1 Tage lang selbst, danach ist eine neue Anmeldung nötig."
+msgid ""
+"Signed in. Tretlager renews the session by itself for one more day; after "
+"that, signing in again is required."
+msgid_plural ""
+"Signed in. Tretlager renews the session by itself for %1 more days; after "
+"that, signing in again is required."
+msgstr[0] ""
+"Angemeldet. Tretlager erneuert die Sitzung noch einen Tag lang selbst, "
+"danach ist eine neue Anmeldung nötig."
+msgstr[1] ""
+"Angemeldet. Tretlager erneuert die Sitzung noch %1 Tage lang selbst, danach "
+"ist eine neue Anmeldung nötig."
 
 #: tretlager/kde/qml/LoginPage.qml:32
 msgid "Sign out"
@@ -1354,20 +1568,36 @@ msgid "How it works"
 msgstr "So funktioniert es"
 
 #: tretlager/kde/qml/LoginPage.qml:48
-msgid "Zwift's sign-in page opens in a private Tretlager window, as in the official launcher. Tretlager then takes over the session and stores it in the keyring. Tretlager neither reads nor stores the password."
-msgstr "Die Anmeldeseite von Zwift öffnet sich in einem privaten Fenster von Tretlager, wie im offiziellen Launcher. Danach übernimmt Tretlager die Sitzung und legt sie im Schlüsselbund ab. Das Passwort liest und speichert Tretlager nicht."
+msgid ""
+"Zwift's sign-in page opens in a private Tretlager window, as in the official "
+"launcher. Tretlager then takes over the session and stores it in the "
+"keyring. Tretlager neither reads nor stores the password."
+msgstr ""
+"Die Anmeldeseite von Zwift öffnet sich in einem privaten Fenster von "
+"Tretlager, wie im offiziellen Launcher. Danach übernimmt Tretlager die "
+"Sitzung und legt sie im Schlüsselbund ab. Das Passwort liest und speichert "
+"Tretlager nicht."
 
 #: tretlager/kde/qml/LoginPage.qml:49
-msgid "You sign in on Zwift's page in the browser. Tretlager then takes over the session and stores it in the keyring."
-msgstr "Die Anmeldung erfolgt auf der Zwift-Seite im Browser. Tretlager übernimmt danach die Sitzung und legt sie im Schlüsselbund ab."
+msgid ""
+"You sign in on Zwift's page in the browser. Tretlager then takes over the "
+"session and stores it in the keyring."
+msgstr ""
+"Die Anmeldung erfolgt auf der Zwift-Seite im Browser. Tretlager übernimmt "
+"danach die Sitzung und legt sie im Schlüsselbund ab."
 
 #: tretlager/kde/qml/LoginPage.qml:54
 msgid "Not permitted by Zwift"
 msgstr "Nicht von Zwift erlaubt"
 
 #: tretlager/kde/qml/LoginPage.qml:55
-msgid "Zwift does not allow third-party programs to use its sign-in (terms of service, section 5). Using this route is at your own risk."
-msgstr "Zwift erlaubt keine fremden Programme an seiner Anmeldung (Nutzungsbedingungen, Abschnitt 5). Die Nutzung dieses Wegs erfolgt auf eigenes Risiko."
+msgid ""
+"Zwift does not allow third-party programs to use its sign-in (terms of "
+"service, section 5). Using this route is at your own risk."
+msgstr ""
+"Zwift erlaubt keine fremden Programme an seiner Anmeldung "
+"(Nutzungsbedingungen, Abschnitt 5). Die Nutzung dieses Wegs erfolgt auf "
+"eigenes Risiko."
 
 #: tretlager/kde/qml/LoginPage.qml:60
 msgid "I understand the risk, use this route"
@@ -1386,8 +1616,16 @@ msgid "Sign in in the browser"
 msgstr "Im Browser anmelden"
 
 #: tretlager/kde/qml/LoginPage.qml:83
-msgid "Useful if the password is stored in the browser's password manager or you sign in with Google or Apple; these providers often block embedded windows. After signing in, the browser shows an error page whose address Tretlager needs."
-msgstr "Sinnvoll, wenn das Passwort im Passwortmanager des Browsers liegt oder die Anmeldung über Google oder Apple läuft; diese Anbieter sperren eingebettete Fenster oft. Nach der Anmeldung zeigt der Browser eine Fehlerseite, deren Adresse Tretlager braucht."
+msgid ""
+"Useful if the password is stored in the browser's password manager or you "
+"sign in with Google or Apple; these providers often block embedded windows. "
+"After signing in, the browser shows an error page whose address Tretlager "
+"needs."
+msgstr ""
+"Sinnvoll, wenn das Passwort im Passwortmanager des Browsers liegt oder die "
+"Anmeldung über Google oder Apple läuft; diese Anbieter sperren eingebettete "
+"Fenster oft. Nach der Anmeldung zeigt der Browser eine Fehlerseite, deren "
+"Adresse Tretlager braucht."
 
 #: tretlager/kde/qml/LoginPage.qml:89
 msgid "Open the sign-in page again"
@@ -1402,8 +1640,14 @@ msgid "After signing in"
 msgstr "Nach der Anmeldung"
 
 #: tretlager/kde/qml/LoginPage.qml:98
-msgid "The browser shows “Bad Request”; that is normal for this route. Copy the address from the address bar (Ctrl+L, then Ctrl+C); Tretlager picks it up from the clipboard by itself."
-msgstr "Der Browser zeigt „Bad Request“, das ist bei diesem Weg normal. Die Adresse aus der Adresszeile kopieren (Strg+L, dann Strg+C); Tretlager übernimmt sie von selbst aus der Zwischenablage."
+msgid ""
+"The browser shows “Bad Request”; that is normal for this route. Copy the "
+"address from the address bar (Ctrl+L, then Ctrl+C); Tretlager picks it up "
+"from the clipboard by itself."
+msgstr ""
+"Der Browser zeigt „Bad Request“, das ist bei diesem Weg normal. Die Adresse "
+"aus der Adresszeile kopieren (Strg+L, dann Strg+C); Tretlager übernimmt sie "
+"von selbst aus der Zwischenablage."
 
 #: tretlager/kde/qml/LoginPage.qml:105
 msgid "Address"
@@ -1426,8 +1670,12 @@ msgid "Currently not possible"
 msgstr "Derzeit nicht möglich"
 
 #: tretlager/kde/qml/LoginPage.qml:125
-msgid "Since version 1.2, the Zwift launcher uses a Windows feature that Wine does not provide yet."
-msgstr "Der Zwift Launcher nutzt seit Version 1.2 eine Windows-Funktion, die Wine noch fehlt."
+msgid ""
+"Since version 1.2, the Zwift launcher uses a Windows feature that Wine does "
+"not provide yet."
+msgstr ""
+"Der Zwift Launcher nutzt seit Version 1.2 eine Windows-Funktion, die Wine "
+"noch fehlt."
 
 #: tretlager/kde/qml/LoginPage.qml:132 tretlager/kde/qml/PreparePage.qml:137
 #: tretlager/kde/qml/WizardFooter.qml:11
@@ -1439,8 +1687,13 @@ msgid "Sign in to Zwift"
 msgstr "Bei Zwift anmelden"
 
 #: tretlager/kde/qml/LoginWebPage.qml:58
-msgid "Zwift's sign-in page in a private window: it stores nothing and forgets what you entered when closed. Tretlager only takes over the session afterwards."
-msgstr "Anmeldeseite von Zwift in einem privaten Fenster: Es speichert nichts und vergisst die Eingaben beim Schließen. Tretlager übernimmt danach nur die Sitzung."
+msgid ""
+"Zwift's sign-in page in a private window: it stores nothing and forgets what "
+"you entered when closed. Tretlager only takes over the session afterwards."
+msgstr ""
+"Anmeldeseite von Zwift in einem privaten Fenster: Es speichert nichts und "
+"vergisst die Eingaben beim Schließen. Tretlager übernimmt danach nur die "
+"Sitzung."
 
 #: tretlager/kde/qml/LoginWebPage.qml:70 tretlager/kde/qml/PreparePage.qml:35
 #: tretlager/kde/qml/ZwiftPage.qml:28
@@ -1472,16 +1725,23 @@ msgid "%1, bundled with Tretlager"
 msgstr "%1, mit Tretlager"
 
 #: tretlager/kde/qml/MainPage.qml:32
-msgid "Sensors come through the Zwift Companion app. Open it on the phone, on the same network as this computer."
-msgstr "Die Sensoren kommen über die Zwift Companion App. Auf dem Smartphone öffnen, im selben Netz wie dieser Rechner."
+msgid ""
+"Sensors come through the Zwift Companion app. Open it on the phone, on the "
+"same network as this computer."
+msgstr ""
+"Die Sensoren kommen über die Zwift Companion App. Auf dem Smartphone öffnen, "
+"im selben Netz wie dieser Rechner."
 
 #: tretlager/kde/qml/MainPage.qml:34
 msgid "The sensor bridge is starting …"
 msgstr "Die Sensor-Bridge startet …"
 
 #: tretlager/kde/qml/MainPage.qml:36
-msgid "No sensors set up. Zwift starts anyway; sensors can be added under Sensors."
-msgstr "Keine Sensoren eingerichtet. Zwift startet trotzdem; Sensoren lassen sich unter Sensoren hinzufügen."
+msgid ""
+"No sensors set up. Zwift starts anyway; sensors can be added under Sensors."
+msgstr ""
+"Keine Sensoren eingerichtet. Zwift startet trotzdem; Sensoren lassen sich "
+"unter Sensoren hinzufügen."
 
 #: tretlager/kde/qml/MainPage.qml:38
 msgid "Sensor connected: %2"
@@ -1490,44 +1750,80 @@ msgstr[0] "Sensor verbunden: %2"
 msgstr[1] "Alle %1 Sensoren verbunden: %2"
 
 #: tretlager/kde/qml/MainPage.qml:40
-msgid "%1 of %2 sensors connected. Still searching: %3 – pedal briefly or put on the strap."
-msgstr "%1 von %2 Sensoren verbunden. Noch gesucht: %3 – kurz in die Pedale treten bzw. den Gurt anlegen."
+msgid ""
+"%1 of %2 sensors connected. Still searching: %3 – pedal briefly or put on "
+"the strap."
+msgstr ""
+"%1 von %2 Sensoren verbunden. Noch gesucht: %3 – kurz in die Pedale treten "
+"bzw. den Gurt anlegen."
 
 #: tretlager/kde/qml/MainPage.qml:52
 msgid "Log of the last start"
 msgstr "Protokoll des letzten Starts"
 
 #: tretlager/kde/qml/MainPage.qml:58
-msgid "The Zwift session has expired. After signing in again, Zwift starts with one click again."
-msgstr "Die Zwift-Sitzung ist abgelaufen. Nach einer neuen Anmeldung im Browser startet Zwift wieder mit einem Klick."
+msgid ""
+"The Zwift session has expired. After signing in again, Zwift starts with one "
+"click again."
+msgstr ""
+"Die Zwift-Sitzung ist abgelaufen. Nach einer neuen Anmeldung im Browser "
+"startet Zwift wieder mit einem Klick."
 
 #: tretlager/kde/qml/MainPage.qml:60
 msgid "Sign in…"
 msgstr "Anmelden …"
 
 #: tretlager/kde/qml/MainPage.qml:74
-msgid "The graphics driver reported errors during the last ride (%1). Shortly before, the power source switched between AC and battery; that is the likely cause."
-msgstr "Der Grafiktreiber hat bei der letzten Fahrt Fehler gemeldet (%1). Kurz davor wechselte die Stromversorgung zwischen Netz und Akku; das ist die wahrscheinliche Ursache."
+msgid ""
+"The graphics driver reported errors during the last ride (%1). Shortly "
+"before, the power source switched between AC and battery; that is the likely "
+"cause."
+msgstr ""
+"Der Grafiktreiber hat bei der letzten Fahrt Fehler gemeldet (%1). Kurz davor "
+"wechselte die Stromversorgung zwischen Netz und Akku; das ist die "
+"wahrscheinliche Ursache."
 
 #: tretlager/kde/qml/MainPage.qml:75
 msgid "The graphics driver reported errors during the last ride (%1)."
 msgstr "Der Grafiktreiber hat bei der letzten Fahrt Fehler gemeldet (%1)."
 
 #: tretlager/kde/qml/MainPage.qml:76
-msgid "Restart Zwift with the power adapter connected; if it still hangs, restart the computer."
-msgstr "Zwift mit angeschlossenem Netzteil neu starten; hängt es weiter, den Rechner neu starten."
+msgid ""
+"Restart Zwift with the power adapter connected; if it still hangs, restart "
+"the computer."
+msgstr ""
+"Zwift mit angeschlossenem Netzteil neu starten; hängt es weiter, den Rechner "
+"neu starten."
 
 #: tretlager/kde/qml/MainPage.qml:83
-msgid "The power source changed during the start. If Zwift hangs, close it with Alt+F4 and restart it with the power adapter connected."
-msgstr "Die Stromversorgung hat während des Starts gewechselt. Hängt Zwift, Zwift mit Alt+F4 beenden und mit angeschlossenem Netzteil neu starten."
+msgid ""
+"The power source changed during the start. If Zwift hangs, close it with "
+"Alt+F4 and restart it with the power adapter connected."
+msgstr ""
+"Die Stromversorgung hat während des Starts gewechselt. Hängt Zwift, Zwift "
+"mit Alt+F4 beenden und mit angeschlossenem Netzteil neu starten."
 
 #: tretlager/kde/qml/MainPage.qml:84
-msgid "The power source changed during the last ride. Switching between AC and battery can upset the graphics driver; best connect the power adapter before starting and keep it connected during the ride."
-msgstr "Die Stromversorgung hat während der letzten Fahrt gewechselt. Ein Wechsel zwischen Netz und Akku kann den Grafiktreiber stören; das Netzteil am besten vor dem Start anschließen und während der Fahrt angeschlossen lassen."
+msgid ""
+"The power source changed during the last ride. Switching between AC and "
+"battery can upset the graphics driver; best connect the power adapter before "
+"starting and keep it connected during the ride."
+msgstr ""
+"Die Stromversorgung hat während der letzten Fahrt gewechselt. Ein Wechsel "
+"zwischen Netz und Akku kann den Grafiktreiber stören; das Netzteil am besten "
+"vor dem Start anschließen und während der Fahrt angeschlossen lassen."
 
 #: tretlager/kde/qml/MainPage.qml:89
-msgid "The computer is running on battery. Best start Zwift with the power adapter connected and keep it connected during the ride: switching between AC and battery can crash the graphics driver, and on battery the graphics card is heavily throttled."
-msgstr "Der Rechner läuft auf Akku. Zwift am besten mit angeschlossenem Netzteil starten und es während der Fahrt angeschlossen lassen: Ein Wechsel zwischen Netz und Akku kann den Grafiktreiber zum Absturz bringen, und auf Akku drosselt die Grafikkarte stark."
+msgid ""
+"The computer is running on battery. Best start Zwift with the power adapter "
+"connected and keep it connected during the ride: switching between AC and "
+"battery can crash the graphics driver, and on battery the graphics card is "
+"heavily throttled."
+msgstr ""
+"Der Rechner läuft auf Akku. Zwift am besten mit angeschlossenem Netzteil "
+"starten und es während der Fahrt angeschlossen lassen: Ein Wechsel zwischen "
+"Netz und Akku kann den Grafiktreiber zum Absturz bringen, und auf Akku "
+"drosselt die Grafikkarte stark."
 
 #: tretlager/kde/qml/MainPage.qml:98 tretlager/kde/qml/MainPage.qml:106
 #: tretlager/kde/qml/MainPage.qml:112 tretlager/kde/qml/MainPage.qml:178
@@ -1536,12 +1832,22 @@ msgid "Sensors"
 msgstr "Sensoren"
 
 #: tretlager/kde/qml/MainPage.qml:104
-msgid "%1 shares the Bluetooth adapter with the sensors and crowds them out while it plays audio. Disconnect it, or connect it through another Bluetooth adapter."
-msgstr "%1 teilt sich den Bluetooth-Adapter mit den Sensoren und verdrängt sie, solange Ton läuft. Trenne das Gerät oder verbinde es über einen anderen Bluetooth-Adapter."
+msgid ""
+"%1 shares the Bluetooth adapter with the sensors and crowds them out while "
+"it plays audio. Disconnect it, or connect it through another Bluetooth "
+"adapter."
+msgstr ""
+"%1 teilt sich den Bluetooth-Adapter mit den Sensoren und verdrängt sie, "
+"solange Ton läuft. Trenne das Gerät oder verbinde es über einen anderen "
+"Bluetooth-Adapter."
 
 #: tretlager/kde/qml/MainPage.qml:111
-msgid "A sensor often loses its connection. Usually the computer is too far from the trainer."
-msgstr "Ein Sensor verliert oft die Verbindung. Meist steht der Rechner zu weit vom Trainer entfernt."
+msgid ""
+"A sensor often loses its connection. Usually the computer is too far from "
+"the trainer."
+msgstr ""
+"Ein Sensor verliert oft die Verbindung. Meist steht der Rechner zu weit vom "
+"Trainer entfernt."
 
 #: tretlager/kde/qml/MainPage.qml:117
 msgid "Enjoy the ride!"
@@ -1568,32 +1874,69 @@ msgid "Tretlager waits minimised and tidies up after the ride."
 msgstr "Tretlager wartet minimiert und räumt nach der Fahrt auf."
 
 #: tretlager/kde/qml/MainPage.qml:149
-msgid "Before starting, Tretlager checks the sensors' route to Zwift and renews the Zwift session. After a Tretlager update it adapts the Zwift environment, and it installs a new Zwift version through the Zwift launcher. Zwift runs on the most powerful graphics card and at the screen's resolution."
-msgstr "Vor dem Start prüft Tretlager den Weg der Sensoren zu Zwift und erneuert die Zwift-Sitzung. Nach einem Tretlager-Update passt es die Zwift-Umgebung an, und eine neue Zwift-Version spielt es über den Zwift-Launcher ein. Zwift läuft auf der leistungsstärksten Grafikkarte und in der Auflösung des Bildschirms."
+msgid ""
+"Before starting, Tretlager checks the sensors' route to Zwift and renews the "
+"Zwift session. After a Tretlager update it adapts the Zwift environment, and "
+"it installs a new Zwift version through the Zwift launcher. Zwift runs on "
+"the most powerful graphics card and at the screen's resolution."
+msgstr ""
+"Vor dem Start prüft Tretlager den Weg der Sensoren zu Zwift und erneuert die "
+"Zwift-Sitzung. Nach einem Tretlager-Update passt es die Zwift-Umgebung an, "
+"und eine neue Zwift-Version spielt es über den Zwift-Launcher ein. Zwift "
+"läuft auf der leistungsstärksten Grafikkarte und in der Auflösung des "
+"Bildschirms."
 
 #: tretlager/kde/qml/MainPage.qml:170
-msgid "Not an official Zwift app, use at your own risk. Power, cadence and heart rate reach Zwift through the Zwift Companion app, not through Tretlager."
-msgstr "Keine offizielle Zwift-App, Benutzung auf eigene Gefahr. Leistung, Trittfrequenz und Puls erreichen Zwift über die Zwift Companion App, nicht über Tretlager."
+msgid ""
+"Not an official Zwift app, use at your own risk. Power, cadence and heart "
+"rate reach Zwift through the Zwift Companion app, not through Tretlager."
+msgstr ""
+"Keine offizielle Zwift-App, Benutzung auf eigene Gefahr. Leistung, "
+"Trittfrequenz und Puls erreichen Zwift über die Zwift Companion App, nicht "
+"über Tretlager."
 
 #: tretlager/kde/qml/MainPage.qml:171
-msgid "Not an official Zwift app, use at your own risk. Not for races: Tretlager does not guarantee that the sensor bridge passes power, cadence and heart rate to Zwift correctly."
-msgstr "Keine offizielle Zwift-App, Nutzung auf eigene Gefahr. Nicht für Rennen: Tretlager garantiert nicht, dass die Sensor-Bridge Leistung, Trittfrequenz und Puls korrekt an Zwift weitergibt."
+msgid ""
+"Not an official Zwift app, use at your own risk. Not for races: Tretlager "
+"does not guarantee that the sensor bridge passes power, cadence and heart "
+"rate to Zwift correctly."
+msgstr ""
+"Keine offizielle Zwift-App, Nutzung auf eigene Gefahr. Nicht für Rennen: "
+"Tretlager garantiert nicht, dass die Sensor-Bridge Leistung, Trittfrequenz "
+"und Puls korrekt an Zwift weitergibt."
 
 #: tretlager/kde/qml/MainPage.qml:182
-msgid "Zwift cannot use Bluetooth on Linux. The Zwift Companion app on the phone connects to the trainer and heart rate strap and passes them to Zwift over the local network. Tretlager's sensor bridge stays off."
-msgstr "Zwift kann unter Linux kein Bluetooth. Die Zwift Companion App auf dem Smartphone verbindet sich mit Trainer und Pulsgurt und reicht sie über das lokale Netz an Zwift weiter. Die Sensor-Bridge von Tretlager bleibt aus."
+msgid ""
+"Zwift cannot use Bluetooth on Linux. The Zwift Companion app on the phone "
+"connects to the trainer and heart rate strap and passes them to Zwift over "
+"the local network. Tretlager's sensor bridge stays off."
+msgstr ""
+"Zwift kann unter Linux kein Bluetooth. Die Zwift Companion App auf dem "
+"Smartphone verbindet sich mit Trainer und Pulsgurt und reicht sie über das "
+"lokale Netz an Zwift weiter. Die Sensor-Bridge von Tretlager bleibt aus."
 
 #: tretlager/kde/qml/MainPage.qml:183
-msgid "Zwift cannot use Bluetooth on Linux. The sensor bridge connects to the trainer and heart rate strap and offers them to Zwift as Wahoo devices with “Direct Connect”. Select them once in Zwift under Paired Devices: “Wahoo KICKR …” for power, cadence and resistance, “Wahoo HRM …” for heart rate."
-msgstr "Zwift kann unter Linux kein Bluetooth nutzen. Die Sensor-Bridge verbindet sich mit Trainer und Pulsgurt und bietet sie Zwift als Wahoo-Geräte mit „Direct Connect“ an. In Zwift einmalig unter Gekoppelte Geräte auswählen: „Wahoo KICKR …“ für Leistung, Trittfrequenz und Widerstand, „Wahoo HRM …“ für den Puls."
+msgid ""
+"Zwift cannot use Bluetooth on Linux. The sensor bridge connects to the "
+"trainer and heart rate strap and offers them to Zwift as Wahoo devices with "
+"“Direct Connect”. Select them once in Zwift under Paired Devices: “Wahoo "
+"KICKR …” for power, cadence and resistance, “Wahoo HRM …” for heart rate."
+msgstr ""
+"Zwift kann unter Linux kein Bluetooth nutzen. Die Sensor-Bridge verbindet "
+"sich mit Trainer und Pulsgurt und bietet sie Zwift als Wahoo-Geräte mit "
+"„Direct Connect“ an. In Zwift einmalig unter Gekoppelte Geräte auswählen: "
+"„Wahoo KICKR …“ für Leistung, Trittfrequenz und Widerstand, „Wahoo HRM …“ "
+"für den Puls."
 
 #: tretlager/kde/qml/MainPage.qml:191 tretlager/kde/qml/SensorsPage.qml:200
 msgid "Zwift Companion app"
 msgstr "Zwift Companion App"
 
 #: tretlager/kde/qml/MainPage.qml:192
-msgid "The phone holds the sensors. Pair them in Zwift through the Companion app."
-msgstr "Das Smartphone hält die Sensoren. In Zwift über die Companion App koppeln."
+msgid ""
+"The phone holds the sensors. Pair them in Zwift through the Companion app."
+msgstr ""
+"Das Smartphone hält die Sensoren. In Zwift über die Companion App koppeln."
 
 #: tretlager/kde/qml/MainPage.qml:197 tretlager/kde/qml/SensorsPage.qml:158
 msgid "Sensor bridge is off"
@@ -1636,32 +1979,55 @@ msgid "Not checked yet"
 msgstr "Noch nicht geprüft"
 
 #: tretlager/kde/qml/MainPage.qml:241
-msgid "Tretlager tested the graphics path during setup. On laptops with two graphics chips, Zwift runs on the NVIDIA card while the desktop stays on the power-saving chip. The screen resolution stays unchanged."
-msgstr "Den Grafikweg hat Tretlager bei der Einrichtung getestet. Auf Notebooks mit zwei Grafikchips läuft Zwift auf der NVIDIA-Karte, der Desktop bleibt auf dem sparsamen Chip. Die Bildschirmauflösung bleibt unverändert."
+msgid ""
+"Tretlager tested the graphics path during setup. On laptops with two "
+"graphics chips, Zwift runs on the NVIDIA card while the desktop stays on the "
+"power-saving chip. The screen resolution stays unchanged."
+msgstr ""
+"Den Grafikweg hat Tretlager bei der Einrichtung getestet. Auf Notebooks mit "
+"zwei Grafikchips läuft Zwift auf der NVIDIA-Karte, der Desktop bleibt auf "
+"dem sparsamen Chip. Die Bildschirmauflösung bleibt unverändert."
 
 #: tretlager/kde/qml/MainPage.qml:246
 msgid "Wine"
 msgstr "Wine"
 
 #: tretlager/kde/qml/MainPage.qml:250
-msgid "Wine comes with Tretlager and is updated with Tretlager. Tretlager keeps the last proven version: if Zwift runs worse after an update, the switch below starts Zwift with it again. A new Wine counts as proven after two rides and then replaces the kept version."
-msgstr "Wine kommt mit Tretlager und wird mit Tretlager aktualisiert. Die zuletzt bewährte Version hebt Tretlager auf: Läuft Zwift nach einem Update schlechter, startet der Schalter darunter Zwift wieder mit ihr. Ein neues Wine gilt nach zwei Fahrten als bewährt und ersetzt dann die aufgehobene Version."
+msgid ""
+"Wine comes with Tretlager and is updated with Tretlager. Tretlager keeps the "
+"last proven version: if Zwift runs worse after an update, the switch below "
+"starts Zwift with it again. A new Wine counts as proven after two rides and "
+"then replaces the kept version."
+msgstr ""
+"Wine kommt mit Tretlager und wird mit Tretlager aktualisiert. Die zuletzt "
+"bewährte Version hebt Tretlager auf: Läuft Zwift nach einem Update "
+"schlechter, startet der Schalter darunter Zwift wieder mit ihr. Ein neues "
+"Wine gilt nach zwei Fahrten als bewährt und ersetzt dann die aufgehobene "
+"Version."
 
 #: tretlager/kde/qml/MainPage.qml:257
 msgid "Use previous Wine version"
 msgstr "Vorige Wine-Version nutzen"
 
 #: tretlager/kde/qml/MainPage.qml:258
-msgid "%1 instead of %2. Only needed if Zwift has not run properly since the last Tretlager update."
-msgstr "%1 statt %2. Nur nötig, wenn Zwift seit dem letzten Tretlager-Update nicht mehr richtig läuft."
+msgid ""
+"%1 instead of %2. Only needed if Zwift has not run properly since the last "
+"Tretlager update."
+msgstr ""
+"%1 statt %2. Nur nötig, wenn Zwift seit dem letzten Tretlager-Update nicht "
+"mehr richtig läuft."
 
 #: tretlager/kde/qml/MainPage.qml:266
 msgid "Keep screen on during the ride"
 msgstr "Bildschirm während der Fahrt anlassen"
 
 #: tretlager/kde/qml/MainPage.qml:267
-msgid "The screen does not dim, switch off or lock while Zwift runs, even during a break."
-msgstr "Solange Zwift läuft, wird der Bildschirm nicht dunkler, schaltet nicht ab und sperrt nicht – auch nicht in einer Pause."
+msgid ""
+"The screen does not dim, switch off or lock while Zwift runs, even during a "
+"break."
+msgstr ""
+"Solange Zwift läuft, wird der Bildschirm nicht dunkler, schaltet nicht ab "
+"und sperrt nicht – auch nicht in einer Pause."
 
 #: tretlager/kde/qml/MainPage.qml:275
 msgid "Photos and clips after the ride"
@@ -1676,8 +2042,12 @@ msgid "They are moved to %1 and %2."
 msgstr "Sie werden nach %1 und %2 verschoben."
 
 #: tretlager/kde/qml/MainPage.qml:278
-msgid "Zwift has already uploaded the photos to Zwift or Strava. Photos and clips of the ride go to the trash."
-msgstr "Zwift hat die Fotos schon zu Zwift bzw. Strava hochgeladen. Fotos und Clips der Fahrt kommen in den Papierkorb."
+msgid ""
+"Zwift has already uploaded the photos to Zwift or Strava. Photos and clips "
+"of the ride go to the trash."
+msgstr ""
+"Zwift hat die Fotos schon zu Zwift bzw. Strava hochgeladen. Fotos und Clips "
+"der Fahrt kommen in den Papierkorb."
 
 #: tretlager/kde/qml/MainPage.qml:280
 msgid "Keep with Zwift"
@@ -1704,8 +2074,14 @@ msgid "Clips"
 msgstr "Clips"
 
 #: tretlager/kde/qml/MainPage.qml:307
-msgid "The official sign-in does not work on Linux, so it runs through a separate sign-in window. This contradicts Zwift's terms of service. The session is only stored in this computer's keyring."
-msgstr "Die offizielle Anmeldung funktioniert unter Linux nicht, deshalb läuft sie über ein eigenes Anmeldefenster. Das widerspricht den Zwift-Nutzungsbedingungen. Die Sitzung liegt nur im Schlüsselbund dieses Rechners."
+msgid ""
+"The official sign-in does not work on Linux, so it runs through a separate "
+"sign-in window. This contradicts Zwift's terms of service. The session is "
+"only stored in this computer's keyring."
+msgstr ""
+"Die offizielle Anmeldung funktioniert unter Linux nicht, deshalb läuft sie "
+"über ein eigenes Anmeldefenster. Das widerspricht den Zwift-"
+"Nutzungsbedingungen. Die Sitzung liegt nur im Schlüsselbund dieses Rechners."
 
 #: tretlager/kde/qml/MainPage.qml:312
 msgid "Sign in again…"
@@ -1724,7 +2100,7 @@ msgstr "Tretlager"
 msgid "Shifting"
 msgstr "Schalten"
 
-#: tretlager/kde/qml/Main.qml:74 tretlager/kde/qml/VoiceChatPage.qml:65
+#: tretlager/kde/qml/Main.qml:74 tretlager/kde/qml/VoiceChatPage.qml:66
 #: tretlager/kde/qml/WatchRemotePage.qml:10
 #: tretlager/kde/qml/WatchRemotePage.qml:21
 #: tretlager/kde/qml/WatchRemotePage.qml:56
@@ -1732,8 +2108,8 @@ msgid "Watch remote"
 msgstr "Uhr-Fernbedienung"
 
 #: tretlager/kde/qml/Main.qml:81 tretlager/kde/qml/VoiceChatPage.qml:10
-#: tretlager/kde/qml/VoiceChatPage.qml:48
-#: tretlager/kde/qml/VoiceChatPage.qml:94
+#: tretlager/kde/qml/VoiceChatPage.qml:49
+#: tretlager/kde/qml/VoiceChatPage.qml:95
 msgid "Voice chat"
 msgstr "Sprachchat"
 
@@ -1742,12 +2118,21 @@ msgid "Zwift is still running"
 msgstr "Zwift läuft noch"
 
 #: tretlager/kde/qml/Main.qml:131
-msgid "If Tretlager quits now, Zwift ends too. Best save and end the ride in Zwift first; Tretlager only minimises itself during the ride."
-msgstr "Wird Tretlager jetzt beendet, endet auch Zwift. Die Fahrt am besten zuerst in Zwift speichern und beenden; Tretlager minimiert sich während der Fahrt nur."
+msgid ""
+"If Tretlager quits now, Zwift ends too. Best save and end the ride in Zwift "
+"first; Tretlager only minimises itself during the ride."
+msgstr ""
+"Wird Tretlager jetzt beendet, endet auch Zwift. Die Fahrt am besten zuerst "
+"in Zwift speichern und beenden; Tretlager minimiert sich während der Fahrt "
+"nur."
 
 #: tretlager/kde/qml/Main.qml:132
-msgid "Tretlager will then not tidy up after the ride. Best end the ride in Zwift first; Tretlager only minimises itself during the ride."
-msgstr "Tretlager räumt dann nach der Fahrt nicht auf. Die Fahrt am besten zuerst in Zwift beenden; Tretlager minimiert sich während der Fahrt nur."
+msgid ""
+"Tretlager will then not tidy up after the ride. Best end the ride in Zwift "
+"first; Tretlager only minimises itself during the ride."
+msgstr ""
+"Tretlager räumt dann nach der Fahrt nicht auf. Die Fahrt am besten zuerst in "
+"Zwift beenden; Tretlager minimiert sich während der Fahrt nur."
 
 #: tretlager/kde/qml/Main.qml:136
 msgid "Quit anyway"
@@ -1757,7 +2142,7 @@ msgstr "Trotzdem beenden"
 msgid "Prepare system"
 msgstr "System vorbereiten"
 
-#: tretlager/kde/qml/PreparePage.qml:17 tretlager/kde/qml/VoiceChatPage.qml:28
+#: tretlager/kde/qml/PreparePage.qml:17 tretlager/kde/qml/VoiceChatPage.qml:29
 msgid "%1 MB"
 msgstr "%1 MB"
 
@@ -1766,12 +2151,19 @@ msgid "One password prompt for all changes."
 msgstr "Eine Passwortabfrage für alle Änderungen."
 
 #: tretlager/kde/qml/PreparePage.qml:29
-msgid "The WineHQ source and all packages are already present. Nothing to do here."
-msgstr "WineHQ-Quelle und alle Pakete sind schon vorhanden. Hier gibt es nichts zu tun."
+msgid ""
+"The WineHQ source and all packages are already present. Nothing to do here."
+msgstr ""
+"WineHQ-Quelle und alle Pakete sind schon vorhanden. Hier gibt es nichts zu "
+"tun."
 
 #: tretlager/kde/qml/PreparePage.qml:40
-msgid "APT would have to remove packages for this (%1). Tretlager does not do that. The cause is in the log."
-msgstr "APT müsste dafür Pakete entfernen (%1). Das macht Tretlager nicht. Die Ursache steht im Protokoll."
+msgid ""
+"APT would have to remove packages for this (%1). Tretlager does not do that. "
+"The cause is in the log."
+msgstr ""
+"APT müsste dafür Pakete entfernen (%1). Das macht Tretlager nicht. Die "
+"Ursache steht im Protokoll."
 
 #: tretlager/kde/qml/PreparePage.qml:51
 msgid "System prepared."
@@ -1783,15 +2175,22 @@ msgstr "Nötige Änderungen werden ermittelt …"
 
 #: tretlager/kde/qml/PreparePage.qml:59
 msgid "APT simulates the installation without changing anything."
-msgstr "APT rechnet die Installation probeweise durch, ohne etwas zu verändern."
+msgstr ""
+"APT rechnet die Installation probeweise durch, ohne etwas zu verändern."
 
 #: tretlager/kde/qml/PreparePage.qml:67
 msgid "Changes to the system"
 msgstr "Änderungen am System"
 
 #: tretlager/kde/qml/PreparePage.qml:69
-msgid "Left unchanged: no 32-bit architecture, no system upgrade, no graphics drivers, nothing is removed. TUXEDO OS automatically takes a snapshot before and after the installation."
-msgstr "Unverändert bleiben: keine 32-Bit-Architektur, kein Systemupgrade, keine Grafiktreiber, nichts wird entfernt. TUXEDO OS legt vor und nach der Installation automatisch einen Schnappschuss an."
+msgid ""
+"Left unchanged: no 32-bit architecture, no system upgrade, no graphics "
+"drivers, nothing is removed. TUXEDO OS automatically takes a snapshot before "
+"and after the installation."
+msgstr ""
+"Unverändert bleiben: keine 32-Bit-Architektur, kein Systemupgrade, keine "
+"Grafiktreiber, nichts wird entfernt. TUXEDO OS legt vor und nach der "
+"Installation automatisch einen Schnappschuss an."
 
 #: tretlager/kde/qml/PreparePage.qml:76
 msgid "WineHQ package source"
@@ -1801,7 +2200,7 @@ msgstr "Paketquelle WineHQ"
 msgid "Key %1"
 msgstr "Schlüssel %1"
 
-#: tretlager/kde/qml/PreparePage.qml:82 tretlager/kde/qml/VoiceChatPage.qml:84
+#: tretlager/kde/qml/PreparePage.qml:82 tretlager/kde/qml/VoiceChatPage.qml:85
 msgid "Download"
 msgstr "Download"
 
@@ -1850,68 +2249,131 @@ msgid "Pedal briefly and put on the heart rate strap."
 msgstr "Kurz in die Pedale treten und den Pulsgurt anlegen."
 
 #: tretlager/kde/qml/SensorsPage.qml:47
-msgid "The selected Bluetooth adapter is unplugged or turned off. Until it is back, the bridge uses the built-in adapter and then switches back by itself."
-msgstr "Der gewählte Bluetooth-Adapter ist abgezogen oder ausgeschaltet. Bis dahin nutzt die Bridge den eingebauten Adapter und wechselt danach von selbst zurück."
+msgid ""
+"The selected Bluetooth adapter is unplugged or turned off. Until it is back, "
+"the bridge uses the built-in adapter and then switches back by itself."
+msgstr ""
+"Der gewählte Bluetooth-Adapter ist abgezogen oder ausgeschaltet. Bis dahin "
+"nutzt die Bridge den eingebauten Adapter und wechselt danach von selbst "
+"zurück."
 
 #: tretlager/kde/qml/SensorsPage.qml:53
-msgid "%1 is also connected through the sensors' Bluetooth adapter. While it plays audio, the adapter has hardly any time left for the sensors: they are no longer found or do not connect. Disconnect it, or connect it through another Bluetooth adapter."
-msgstr "%1 ist ebenfalls über den Bluetooth-Adapter der Sensoren verbunden. Solange darüber Ton läuft, bleibt dem Adapter kaum Zeit für die Sensoren: Sie werden nicht mehr gefunden oder verbinden sich nicht. Trenne das Gerät oder verbinde es über einen anderen Bluetooth-Adapter."
+msgid ""
+"%1 is also connected through the sensors' Bluetooth adapter. While it plays "
+"audio, the adapter has hardly any time left for the sensors: they are no "
+"longer found or do not connect. Disconnect it, or connect it through another "
+"Bluetooth adapter."
+msgstr ""
+"%1 ist ebenfalls über den Bluetooth-Adapter der Sensoren verbunden. Solange "
+"darüber Ton läuft, bleibt dem Adapter kaum Zeit für die Sensoren: Sie werden "
+"nicht mehr gefunden oder verbinden sich nicht. Trenne das Gerät oder "
+"verbinde es über einen anderen Bluetooth-Adapter."
 
 #: tretlager/kde/qml/SensorsPage.qml:55
-msgid "Also connected through the sensors' Bluetooth adapter: %1. If a sensor does not connect, disconnect this device for a test."
-msgstr "Ebenfalls über den Bluetooth-Adapter der Sensoren verbunden: %1. Verbindet sich ein Sensor nicht, trenne dieses Gerät probehalber."
+msgid ""
+"Also connected through the sensors' Bluetooth adapter: %1. If a sensor does "
+"not connect, disconnect this device for a test."
+msgstr ""
+"Ebenfalls über den Bluetooth-Adapter der Sensoren verbunden: %1. Verbindet "
+"sich ein Sensor nicht, trenne dieses Gerät probehalber."
 
 #: tretlager/kde/qml/SensorsPage.qml:61
-msgid "The connection to %1 drops often. Usually the radio path is too long. Remedy: move the computer closer to the trainer or place a USB Bluetooth dongle on an extension cable next to the trainer."
-msgstr "Die Verbindung zu %1 bricht oft ab. Meist ist der Funkweg zu lang. Abhilfe: Rechner näher an den Trainer stellen oder einen USB-Bluetooth-Stick mit Verlängerung neben den Trainer legen."
+msgid ""
+"The connection to %1 drops often. Usually the radio path is too long. "
+"Remedy: move the computer closer to the trainer or place a USB Bluetooth "
+"dongle on an extension cable next to the trainer."
+msgstr ""
+"Die Verbindung zu %1 bricht oft ab. Meist ist der Funkweg zu lang. Abhilfe: "
+"Rechner näher an den Trainer stellen oder einen USB-Bluetooth-Stick mit "
+"Verlängerung neben den Trainer legen."
 
 #: tretlager/kde/qml/SensorsPage.qml:70
 msgid "Pairing through the Companion app"
 msgstr "Koppeln über die Companion App"
 
 #: tretlager/kde/qml/SensorsPage.qml:72
-msgid "The Zwift Companion app connects to the trainer and heart rate strap through the phone's Bluetooth and passes them to Zwift over the local network. This computer needs no Bluetooth for it, and Tretlager's sensor bridge stays off."
-msgstr "Die Zwift Companion App verbindet sich über das Bluetooth des Smartphones mit Trainer und Pulsgurt und reicht sie über das lokale Netz an Zwift weiter. Dieser Rechner braucht dafür kein Bluetooth, und die Sensor-Bridge von Tretlager bleibt aus."
+msgid ""
+"The Zwift Companion app connects to the trainer and heart rate strap through "
+"the phone's Bluetooth and passes them to Zwift over the local network. This "
+"computer needs no Bluetooth for it, and Tretlager's sensor bridge stays off."
+msgstr ""
+"Die Zwift Companion App verbindet sich über das Bluetooth des Smartphones "
+"mit Trainer und Pulsgurt und reicht sie über das lokale Netz an Zwift "
+"weiter. Dieser Rechner braucht dafür kein Bluetooth, und die Sensor-Bridge "
+"von Tretlager bleibt aus."
 
 #: tretlager/kde/qml/SensorsPage.qml:79
 msgid "1. Same network"
 msgstr "1. Selbes Netz"
 
 #: tretlager/kde/qml/SensorsPage.qml:80
-msgid "Phone and computer must be on the same local network, without VPN and not on a guest network. Zwift on this computer connects to the phone, so the network must let the two reach each other."
-msgstr "Smartphone und Rechner müssen im selben lokalen Netz sein, ohne VPN und nicht im Gastnetz. Zwift auf diesem Rechner verbindet sich mit dem Smartphone; das Netz muss die beiden also zueinander durchlassen."
+msgid ""
+"Phone and computer must be on the same local network, without VPN and not on "
+"a guest network. Zwift on this computer connects to the phone, so the "
+"network must let the two reach each other."
+msgstr ""
+"Smartphone und Rechner müssen im selben lokalen Netz sein, ohne VPN und "
+"nicht im Gastnetz. Zwift auf diesem Rechner verbindet sich mit dem "
+"Smartphone; das Netz muss die beiden also zueinander durchlassen."
 
 #: tretlager/kde/qml/SensorsPage.qml:81
 msgid "2. Open the Companion app"
 msgstr "2. Companion App öffnen"
 
 #: tretlager/kde/qml/SensorsPage.qml:82
-msgid "Sign in with the same Zwift account as here. The app needs the Bluetooth permission (Android: “Nearby devices”); without it Zwift searches and finds nothing. Leave the app open during the ride."
-msgstr "Mit demselben Zwift-Konto wie hier anmelden. Die App braucht die Bluetooth-Berechtigung (Android: „Geräte in der Nähe“); ohne sie sucht Zwift und findet nichts. Die App während der Fahrt geöffnet lassen."
+msgid ""
+"Sign in with the same Zwift account as here. The app needs the Bluetooth "
+"permission (Android: “Nearby devices”); without it Zwift searches and finds "
+"nothing. Leave the app open during the ride."
+msgstr ""
+"Mit demselben Zwift-Konto wie hier anmelden. Die App braucht die Bluetooth-"
+"Berechtigung (Android: „Geräte in der Nähe“); ohne sie sucht Zwift und "
+"findet nichts. Die App während der Fahrt geöffnet lassen."
 
 #: tretlager/kde/qml/SensorsPage.qml:83
 msgid "3. Start Zwift"
 msgstr "3. Zwift starten"
 
 #: tretlager/kde/qml/SensorsPage.qml:84
-msgid "As soon as the Companion app reports that it is connected, Zwift's pairing screen searches for sensors through the phone. Select the trainer and heart rate strap there under their own names. If the list stays empty, switch the filter from “Recommended” to “All”."
-msgstr "Sobald die Companion App meldet, dass sie verbunden ist, sucht der Kopplungsbildschirm von Zwift die Sensoren über das Smartphone. Trainer und Pulsgurt dort unter ihren eigenen Namen auswählen. Bleibt die Liste leer, den Filter von „Recommended“ auf „All“ umschalten."
+msgid ""
+"As soon as the Companion app reports that it is connected, Zwift's pairing "
+"screen searches for sensors through the phone. Select the trainer and heart "
+"rate strap there under their own names. If the list stays empty, switch the "
+"filter from “Recommended” to “All”."
+msgstr ""
+"Sobald die Companion App meldet, dass sie verbunden ist, sucht der "
+"Kopplungsbildschirm von Zwift die Sensoren über das Smartphone. Trainer und "
+"Pulsgurt dort unter ihren eigenen Namen auswählen. Bleibt die Liste leer, "
+"den Filter von „Recommended“ auf „All“ umschalten."
 
 #: tretlager/kde/qml/SensorsPage.qml:85
 msgid "Sensors do not appear in Zwift"
 msgstr "Sensoren erscheinen nicht in Zwift"
 
 #: tretlager/kde/qml/SensorsPage.qml:86
-msgid "Pedal briefly and put on the strap, close other apps that hold the sensors, then restart the Companion app. Zwift and the app only connect while Zwift is running."
-msgstr "Kurz in die Pedale treten und den Gurt anlegen, andere Apps schließen, die die Sensoren belegen, dann die Companion App neu starten. Zwift und die App verbinden sich erst, wenn Zwift läuft."
+msgid ""
+"Pedal briefly and put on the strap, close other apps that hold the sensors, "
+"then restart the Companion app. Zwift and the app only connect while Zwift "
+"is running."
+msgstr ""
+"Kurz in die Pedale treten und den Gurt anlegen, andere Apps schließen, die "
+"die Sensoren belegen, dann die Companion App neu starten. Zwift und die App "
+"verbinden sich erst, wenn Zwift läuft."
 
 #: tretlager/kde/qml/SensorsPage.qml:106
 msgid "Sensors nearby"
 msgstr "Sensoren in der Nähe"
 
 #: tretlager/kde/qml/SensorsPage.qml:108
-msgid "The search takes about ten seconds and finds smart trainers, power meters, cadence sensors and heart rate straps. Pedal briefly beforehand so the trainer wakes up; a heart rate strap only transmits with skin contact."
-msgstr "Die Suche dauert etwa zehn Sekunden und findet Smart-Trainer, Leistungsmesser, Trittfrequenzsensoren und Pulsgurte. Vorher kurz in die Pedale treten, damit der Trainer aufwacht; ein Pulsgurt sendet nur mit Hautkontakt."
+msgid ""
+"The search takes about ten seconds and finds smart trainers, power meters, "
+"cadence sensors and heart rate straps. Pedal briefly beforehand so the "
+"trainer wakes up; a heart rate strap only transmits with skin contact."
+msgstr ""
+"Die Suche dauert etwa zehn Sekunden und findet Smart-Trainer, "
+"Leistungsmesser, Trittfrequenzsensoren und Pulsgurte. Vorher kurz in die "
+"Pedale treten, damit der Trainer aufwacht; ein Pulsgurt sendet nur mit "
+"Hautkontakt."
 
 #: tretlager/kde/qml/SensorsPage.qml:114 tretlager/kde/qml/ShiftingPage.qml:215
 msgid "Searching…"
@@ -1966,24 +2428,43 @@ msgid "Sensors via"
 msgstr "Sensoren über"
 
 #: tretlager/kde/qml/SensorsPage.qml:187
-msgid "Zwift cannot use Bluetooth on Linux. Either Tretlager's sensor bridge on this computer connects to the trainer and heart rate strap, or the Zwift Companion app on the phone does. Use only one of the two: a sensor accepts one connection at a time."
-msgstr "Zwift kann unter Linux kein Bluetooth. Entweder verbindet sich die Sensor-Bridge von Tretlager auf diesem Rechner mit Trainer und Pulsgurt oder die Zwift Companion App auf dem Smartphone. Nur einen der beiden Wege nutzen: Ein Sensor nimmt nur eine Verbindung zugleich an."
+msgid ""
+"Zwift cannot use Bluetooth on Linux. Either Tretlager's sensor bridge on "
+"this computer connects to the trainer and heart rate strap, or the Zwift "
+"Companion app on the phone does. Use only one of the two: a sensor accepts "
+"one connection at a time."
+msgstr ""
+"Zwift kann unter Linux kein Bluetooth. Entweder verbindet sich die Sensor-"
+"Bridge von Tretlager auf diesem Rechner mit Trainer und Pulsgurt oder die "
+"Zwift Companion App auf dem Smartphone. Nur einen der beiden Wege nutzen: "
+"Ein Sensor nimmt nur eine Verbindung zugleich an."
 
 #: tretlager/kde/qml/SensorsPage.qml:192
 msgid "Tretlager sensor bridge"
 msgstr "Sensor-Bridge von Tretlager"
 
 #: tretlager/kde/qml/SensorsPage.qml:193
-msgid "This computer connects to the sensors through Bluetooth. No phone needed."
-msgstr "Dieser Rechner verbindet sich per Bluetooth mit den Sensoren. Kein Smartphone nötig."
+msgid ""
+"This computer connects to the sensors through Bluetooth. No phone needed."
+msgstr ""
+"Dieser Rechner verbindet sich per Bluetooth mit den Sensoren. Kein "
+"Smartphone nötig."
 
 #: tretlager/kde/qml/SensorsPage.qml:201
-msgid "The phone connects to the sensors and passes them to Zwift over the network. The values reach Zwift through Zwift's own app."
-msgstr "Das Smartphone verbindet sich mit den Sensoren und reicht sie über das Netz an Zwift weiter. Die Werte erreichen Zwift über Zwifts eigene App."
+msgid ""
+"The phone connects to the sensors and passes them to Zwift over the network. "
+"The values reach Zwift through Zwift's own app."
+msgstr ""
+"Das Smartphone verbindet sich mit den Sensoren und reicht sie über das Netz "
+"an Zwift weiter. Die Werte erreichen Zwift über Zwifts eigene App."
 
 #: tretlager/kde/qml/SensorsPage.qml:212
-msgid "The sensor bridge connects to the trainer and heart rate strap and offers them to Zwift as Wahoo devices with “Direct Connect”."
-msgstr "Die Sensor-Bridge verbindet sich mit Trainer und Pulsgurt und bietet sie Zwift als Wahoo-Geräte mit „Direct Connect“ an."
+msgid ""
+"The sensor bridge connects to the trainer and heart rate strap and offers "
+"them to Zwift as Wahoo devices with “Direct Connect”."
+msgstr ""
+"Die Sensor-Bridge verbindet sich mit Trainer und Pulsgurt und bietet sie "
+"Zwift als Wahoo-Geräte mit „Direct Connect“ an."
 
 #: tretlager/kde/qml/SensorsPage.qml:219
 msgid "Running and offering the sensors to Zwift"
@@ -2002,8 +2483,14 @@ msgid "The bridge connects all sensors through this adapter."
 msgstr "Über diesen Adapter verbindet die Bridge alle Sensoren."
 
 #: tretlager/kde/qml/SensorsPage.qml:244
-msgid "A USB Bluetooth dongle helps if the computer is far from the trainer (place it next to the trainer on an extension cable) or if the built-in chip does not get along with a sensor. Once plugged in, it can be selected here."
-msgstr "Ein USB-Bluetooth-Stick hilft, wenn der Rechner weit vom Trainer steht (mit Verlängerung neben den Trainer legen) oder der eingebaute Chip einen Sensor nicht verträgt. Angeschlossen lässt er sich hier auswählen."
+msgid ""
+"A USB Bluetooth dongle helps if the computer is far from the trainer (place "
+"it next to the trainer on an extension cable) or if the built-in chip does "
+"not get along with a sensor. Once plugged in, it can be selected here."
+msgstr ""
+"Ein USB-Bluetooth-Stick hilft, wenn der Rechner weit vom Trainer steht (mit "
+"Verlängerung neben den Trainer legen) oder der eingebaute Chip einen Sensor "
+"nicht verträgt. Angeschlossen lässt er sich hier auswählen."
 
 #: tretlager/kde/qml/SensorsPage.qml:249
 msgid "Start at login"
@@ -2018,12 +2505,19 @@ msgid "Offer on the network"
 msgstr "Im Netz anbieten"
 
 #: tretlager/kde/qml/SensorsPage.qml:259
-msgid "Visible on the local network; any device on the network can then control the trainer."
-msgstr "Im lokalen Netz sichtbar; jedes Gerät im Netz kann damit den Trainer steuern."
+msgid ""
+"Visible on the local network; any device on the network can then control the "
+"trainer."
+msgstr ""
+"Im lokalen Netz sichtbar; jedes Gerät im Netz kann damit den Trainer steuern."
 
 #: tretlager/kde/qml/SensorsPage.qml:260
-msgid "Only needed if Zwift runs on another device (Apple TV, iPad, second computer)."
-msgstr "Nur nötig, wenn Zwift auf einem anderen Gerät läuft (Apple TV, iPad, zweiter Rechner)."
+msgid ""
+"Only needed if Zwift runs on another device (Apple TV, iPad, second "
+"computer)."
+msgstr ""
+"Nur nötig, wenn Zwift auf einem anderen Gerät läuft (Apple TV, iPad, zweiter "
+"Rechner)."
 
 #: tretlager/kde/qml/SensorsPage.qml:270
 msgid "Troubleshooting"
@@ -2034,48 +2528,75 @@ msgid "Sensor not in use right now"
 msgstr "Sensor gerade nicht in Gebrauch"
 
 #: tretlager/kde/qml/SensorsPage.qml:281
-msgid "Pause instead of removing: Tretlager then stops searching for it, and the pairing is kept."
-msgstr "Pausieren statt entfernen: Tretlager sucht dann nicht mehr danach, und die Kopplung bleibt erhalten."
+msgid ""
+"Pause instead of removing: Tretlager then stops searching for it, and the "
+"pairing is kept."
+msgstr ""
+"Pausieren statt entfernen: Tretlager sucht dann nicht mehr danach, und die "
+"Kopplung bleibt erhalten."
 
 #: tretlager/kde/qml/SensorsPage.qml:282
 msgid "Zwift does not find the sensors"
 msgstr "Zwift findet die Sensoren nicht"
 
 #: tretlager/kde/qml/SensorsPage.qml:283
-msgid "The bridge must be running. In Zwift, select “Wahoo KICKR …” or “Wahoo HRM …” under Paired Devices."
-msgstr "Die Bridge muss laufen. In Zwift unter Gekoppelte Geräte „Wahoo KICKR …“ bzw. „Wahoo HRM …“ wählen."
+msgid ""
+"The bridge must be running. In Zwift, select “Wahoo KICKR …” or “Wahoo HRM "
+"…” under Paired Devices."
+msgstr ""
+"Die Bridge muss laufen. In Zwift unter Gekoppelte Geräte „Wahoo KICKR …“ "
+"bzw. „Wahoo HRM …“ wählen."
 
 #: tretlager/kde/qml/SensorsPage.qml:284
 msgid "Heart rate far too high"
 msgstr "Puls viel zu hoch"
 
 #: tretlager/kde/qml/SensorsPage.qml:285
-msgid "Moisten the electrodes, tighten the strap and wear only one strap. If that does not help, replace the strap's battery."
-msgstr "Elektroden anfeuchten, Gurt enger stellen und nur einen Gurt tragen. Hilft das nicht, die Batterie des Gurts wechseln."
+msgid ""
+"Moisten the electrodes, tighten the strap and wear only one strap. If that "
+"does not help, replace the strap's battery."
+msgstr ""
+"Elektroden anfeuchten, Gurt enger stellen und nur einen Gurt tragen. Hilft "
+"das nicht, die Batterie des Gurts wechseln."
 
 #: tretlager/kde/qml/SensorsPage.qml:286
 msgid "Device stays at “Searching for the device…”"
 msgstr "Gerät bleibt bei „Sucht das Gerät …“"
 
 #: tretlager/kde/qml/SensorsPage.qml:287
-msgid "Pedal briefly or unclip the strap for a moment; the bridge searches every ten seconds."
-msgstr "Kurz in die Pedale treten oder den Gurt kurz abklipsen; die Bridge sucht alle zehn Sekunden."
+msgid ""
+"Pedal briefly or unclip the strap for a moment; the bridge searches every "
+"ten seconds."
+msgstr ""
+"Kurz in die Pedale treten oder den Gurt kurz abklipsen; die Bridge sucht "
+"alle zehn Sekunden."
 
 #: tretlager/kde/qml/SensorsPage.qml:288
 msgid "Device never connects"
 msgstr "Gerät verbindet sich nie"
 
 #: tretlager/kde/qml/SensorsPage.qml:289
-msgid "Some sensors do not get along with certain Bluetooth chips. Tretlager reports known cases on the device; a USB Bluetooth dongle selected as the Bluetooth adapter helps then."
-msgstr "Manche Sensoren vertragen bestimmte Bluetooth-Chips nicht. Bekannte Fälle meldet Tretlager am Gerät; dann hilft ein USB-Bluetooth-Stick, gewählt als Bluetooth-Adapter."
+msgid ""
+"Some sensors do not get along with certain Bluetooth chips. Tretlager "
+"reports known cases on the device; a USB Bluetooth dongle selected as the "
+"Bluetooth adapter helps then."
+msgstr ""
+"Manche Sensoren vertragen bestimmte Bluetooth-Chips nicht. Bekannte Fälle "
+"meldet Tretlager am Gerät; dann hilft ein USB-Bluetooth-Stick, gewählt als "
+"Bluetooth-Adapter."
 
 #: tretlager/kde/qml/SensorsPage.qml:290
 msgid "Connection drops often"
 msgstr "Verbindung bricht oft ab"
 
 #: tretlager/kde/qml/SensorsPage.qml:291
-msgid "Bluetooth does not travel well through walls. Move the computer closer to the trainer or place a USB Bluetooth dongle on an extension cable next to the trainer."
-msgstr "Bluetooth reicht schlecht durch Wände. Rechner näher an den Trainer stellen oder einen USB-Bluetooth-Stick mit Verlängerung neben den Trainer legen."
+msgid ""
+"Bluetooth does not travel well through walls. Move the computer closer to "
+"the trainer or place a USB Bluetooth dongle on an extension cable next to "
+"the trainer."
+msgstr ""
+"Bluetooth reicht schlecht durch Wände. Rechner näher an den Trainer stellen "
+"oder einen USB-Bluetooth-Stick mit Verlängerung neben den Trainer legen."
 
 #: tretlager/kde/qml/SensorsPage.qml:309
 msgid "Skip"
@@ -2102,24 +2623,42 @@ msgid "Virtual shifting"
 msgstr "Virtuelles Schalten"
 
 #: tretlager/kde/qml/ShiftingPage.qml:43
-msgid "Leave the chain on one gear. The buttons of your Shimano Di2 shift virtual gears, and Tretlager has the trainer brake as hard as the road in that gear would. Zwift itself does not notice."
-msgstr "Die Kette bleibt auf einem Gang. Die Taster deiner Shimano Di2 schalten virtuelle Gänge, und Tretlager lässt die Rolle so stark bremsen, wie es die Straße in diesem Gang täte. Zwift selbst merkt davon nichts."
+msgid ""
+"Leave the chain on one gear. The buttons of your Shimano Di2 shift virtual "
+"gears, and Tretlager has the trainer brake as hard as the road in that gear "
+"would. Zwift itself does not notice."
+msgstr ""
+"Die Kette bleibt auf einem Gang. Die Taster deiner Shimano Di2 schalten "
+"virtuelle Gänge, und Tretlager lässt die Rolle so stark bremsen, wie es die "
+"Straße in diesem Gang täte. Zwift selbst merkt davon nichts."
 
 #: tretlager/kde/qml/ShiftingPage.qml:49
-msgid "Virtual shifting needs Tretlager's sensor bridge. The sensors currently come through the Zwift Companion app (Sensors page)."
-msgstr "Virtuelles Schalten braucht die Sensor-Brücke von Tretlager. Die Sensoren kommen gerade über die Zwift-Companion-App (Seite „Sensoren“)."
+msgid ""
+"Virtual shifting needs Tretlager's sensor bridge. The sensors currently come "
+"through the Zwift Companion app (Sensors page)."
+msgstr ""
+"Virtuelles Schalten braucht die Sensor-Brücke von Tretlager. Die Sensoren "
+"kommen gerade über die Zwift-Companion-App (Seite „Sensoren“)."
 
 #: tretlager/kde/qml/ShiftingPage.qml:54
 msgid "Turn on the sensor bridge on the Sensors page."
 msgstr "Schalte die Sensor-Brücke auf der Seite „Sensoren“ ein."
 
 #: tretlager/kde/qml/ShiftingPage.qml:59
-msgid "No smart trainer is paired. Shifting only changes the resistance of a trainer with FTMS."
-msgstr "Es ist kein Smart-Trainer gekoppelt. Schalten ändert nur den Widerstand einer Rolle mit FTMS."
+msgid ""
+"No smart trainer is paired. Shifting only changes the resistance of a "
+"trainer with FTMS."
+msgstr ""
+"Es ist kein Smart-Trainer gekoppelt. Schalten ändert nur den Widerstand "
+"einer Rolle mit FTMS."
 
 #: tretlager/kde/qml/ShiftingPage.qml:64
-msgid "Zwift sets a target power right now (workout or ERG mode). Shifting rests until Zwift drives the trainer with the road again."
-msgstr "Zwift gibt gerade eine Zielleistung vor (Workout oder ERG-Modus). Das Schalten ruht, bis Zwift die Rolle wieder nach der Strecke steuert."
+msgid ""
+"Zwift sets a target power right now (workout or ERG mode). Shifting rests "
+"until Zwift drives the trainer with the road again."
+msgstr ""
+"Zwift gibt gerade eine Zielleistung vor (Workout oder ERG-Modus). Das "
+"Schalten ruht, bis Zwift die Rolle wieder nach der Strecke steuert."
 
 #: tretlager/kde/qml/ShiftingPage.qml:72
 msgid "The buttons shift virtual gears; the chain stays on %1 × %2."
@@ -2163,8 +2702,14 @@ msgid "Shift buttons"
 msgstr "Schalttaster"
 
 #: tretlager/kde/qml/ShiftingPage.qml:173
-msgid "Tretlager reads the buttons of a wireless Shimano Di2 (12-speed, e.g. 105, Ultegra, Dura-Ace) through the rear derailleur. The buttons must be assigned to D-Fly channels in Shimano's E-TUBE app."
-msgstr "Tretlager liest die Taster einer kabellosen Shimano Di2 (12-fach, etwa 105, Ultegra, Dura-Ace) über das Schaltwerk. Die Taster müssen in Shimanos App E-TUBE auf D-Fly-Kanäle gelegt sein."
+msgid ""
+"Tretlager reads the buttons of a wireless Shimano Di2 (12-speed, e.g. 105, "
+"Ultegra, Dura-Ace) through the rear derailleur. The buttons must be assigned "
+"to D-Fly channels in Shimano's E-TUBE app."
+msgstr ""
+"Tretlager liest die Taster einer kabellosen Shimano Di2 (12-fach, etwa 105, "
+"Ultegra, Dura-Ace) über das Schaltwerk. Die Taster müssen in Shimanos App E-"
+"TUBE auf D-Fly-Kanäle gelegt sein."
 
 #: tretlager/kde/qml/ShiftingPage.qml:191
 msgid "last: channel %1"
@@ -2187,8 +2732,12 @@ msgid "No Di2 found"
 msgstr "Keine Di2 gefunden"
 
 #: tretlager/kde/qml/ShiftingPage.qml:226
-msgid "Press a shift button and search again. A Di2 connected to a bike computer or the E-TUBE app is not visible to other devices."
-msgstr "Einen Schalttaster drücken und erneut suchen. Ist die Di2 mit einem Radcomputer oder der App E-TUBE verbunden, sehen andere Geräte sie nicht."
+msgid ""
+"Press a shift button and search again. A Di2 connected to a bike computer or "
+"the E-TUBE app is not visible to other devices."
+msgstr ""
+"Einen Schalttaster drücken und erneut suchen. Ist die Di2 mit einem "
+"Radcomputer oder der App E-TUBE verbunden, sehen andere Geräte sie nicht."
 
 #: tretlager/kde/qml/ShiftingPage.qml:234
 msgid "Shimano Di2 · signal %1 dBm"
@@ -2227,8 +2776,15 @@ msgid "Feel"
 msgstr "Schaltgefühl"
 
 #: tretlager/kde/qml/ShiftingPage.qml:274
-msgid "For every gear Tretlager works out how much force the road would take at your speed and sends the matching gradient to the trainer. So shifting also works on the flat and downhill. Zwift's trainer difficulty still applies."
-msgstr "Für jeden Gang rechnet Tretlager aus, wie viel Kraft die Straße bei deinem Tempo bräuchte, und schickt die passende Steigung an die Rolle. Darum wirkt Schalten auch in der Ebene und bergab. Zwifts Trainer-Schwierigkeit gilt weiterhin."
+msgid ""
+"For every gear Tretlager works out how much force the road would take at "
+"your speed and sends the matching gradient to the trainer. So shifting also "
+"works on the flat and downhill. Zwift's trainer difficulty still applies."
+msgstr ""
+"Für jeden Gang rechnet Tretlager aus, wie viel Kraft die Straße bei deinem "
+"Tempo bräuchte, und schickt die passende Steigung an die Rolle. Darum wirkt "
+"Schalten auch in der Ebene und bergab. Zwifts Trainer-Schwierigkeit gilt "
+"weiterhin."
 
 #: tretlager/kde/qml/ShiftingPage.qml:279
 msgid "Gears"
@@ -2260,7 +2816,9 @@ msgstr "Ritzel auf der Rolle"
 
 #: tretlager/kde/qml/ShiftingPage.qml:300
 msgid "The chain stays here during the ride. Virtual gear %1 equals this gear."
-msgstr "Hier bleibt die Kette während der Fahrt. Der virtuelle Gang %1 entspricht diesem Gang."
+msgstr ""
+"Hier bleibt die Kette während der Fahrt. Der virtuelle Gang %1 entspricht "
+"diesem Gang."
 
 #: tretlager/kde/qml/ShiftingPage.qml:309
 msgid "Weight of rider and bike (kg)"
@@ -2270,73 +2828,100 @@ msgstr "Gewicht von Fahrer und Rad (kg)"
 msgid "As entered in Zwift, plus the bike"
 msgstr "Wie in Zwift eingetragen, plus Rad"
 
-#: tretlager/kde/qml/ShiftingPage.qml:327
+#: tretlager/kde/qml/ShiftingPage.qml:318
+msgid "Shift impulse"
+msgstr "Schaltimpuls"
+
+#: tretlager/kde/qml/ShiftingPage.qml:319
+msgid ""
+"Briefly overdoes each shift so that the trainer reaches the new resistance "
+"sooner. For trainers that ease into a new gradient slowly, such as the KICKR."
+msgstr ""
+"Übertreibt jeden Schaltvorgang kurz, damit der Trainer den neuen Widerstand "
+"schneller erreicht. Für Trainer, die eine neue Steigung langsam anfahren, "
+"etwa den KICKR."
+
+#: tretlager/kde/qml/ShiftingPage.qml:335
 msgid "Display"
 msgstr "Anzeige"
 
-#: tretlager/kde/qml/ShiftingPage.qml:330
+#: tretlager/kde/qml/ShiftingPage.qml:338
 msgid "Show the gear over Zwift"
 msgstr "Gang über Zwift einblenden"
 
-#: tretlager/kde/qml/ShiftingPage.qml:331
+#: tretlager/kde/qml/ShiftingPage.qml:339
 msgid "A small box over the Zwift window during the ride"
 msgstr "Ein kleines Feld über dem Zwift-Fenster während der Fahrt"
 
-#: tretlager/kde/qml/ShiftingPage.qml:332
+#: tretlager/kde/qml/ShiftingPage.qml:340
 msgid "Only on the Plasma desktop"
 msgstr "Nur unter Plasma"
 
-#: tretlager/kde/qml/ShiftingPage.qml:339
+#: tretlager/kde/qml/ShiftingPage.qml:347
 msgid "Position"
 msgstr "Position"
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Left, below the power"
 msgstr "Links unter der Leistung"
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Top right"
 msgstr "Oben rechts"
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Top left"
 msgstr "Oben links"
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Bottom right"
 msgstr "Unten rechts"
 
-#: tretlager/kde/qml/ShiftingPage.qml:341
+#: tretlager/kde/qml/ShiftingPage.qml:349
 msgid "Bottom left"
 msgstr "Unten links"
 
-#: tretlager/kde/qml/ShiftingPage.qml:348
+#: tretlager/kde/qml/ShiftingPage.qml:356
 msgid "Set up the Di2"
 msgstr "Di2 einrichten"
 
-#: tretlager/kde/qml/ShiftingPage.qml:352
+#: tretlager/kde/qml/ShiftingPage.qml:360
 msgid "1. Assign D-Fly channels"
 msgstr "1. D-Fly-Kanäle belegen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:353
-msgid "In Shimano's E-TUBE app, assign the extra buttons on top of the levers to D-Fly channels: left channel 1, right channel 2. The shift paddles keep shifting the real derailleur."
-msgstr "Lege in Shimanos App E-TUBE die Zusatztaster oben an den Griffen auf D-Fly-Kanäle: links Kanal 1, rechts Kanal 2. Die Schaltwippen schalten weiter das echte Schaltwerk."
+#: tretlager/kde/qml/ShiftingPage.qml:361
+msgid ""
+"In Shimano's E-TUBE app, assign the extra buttons on top of the levers to D-"
+"Fly channels: left channel 1, right channel 2. The shift paddles keep "
+"shifting the real derailleur."
+msgstr ""
+"Lege in Shimanos App E-TUBE die Zusatztaster oben an den Griffen auf D-Fly-"
+"Kanäle: links Kanal 1, rechts Kanal 2. Die Schaltwippen schalten weiter das "
+"echte Schaltwerk."
 
-#: tretlager/kde/qml/ShiftingPage.qml:354
+#: tretlager/kde/qml/ShiftingPage.qml:362
 msgid "2. Close E-TUBE and the bike computer"
 msgstr "2. E-TUBE und Radcomputer trennen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:355
-msgid "The derailleur accepts only a few connections. Disconnect E-TUBE and, if needed, the bike computer before searching."
-msgstr "Das Schaltwerk nimmt nur wenige Verbindungen an. Trenne vor der Suche E-TUBE und, falls nötig, den Radcomputer."
+#: tretlager/kde/qml/ShiftingPage.qml:363
+msgid ""
+"The derailleur accepts only a few connections. Disconnect E-TUBE and, if "
+"needed, the bike computer before searching."
+msgstr ""
+"Das Schaltwerk nimmt nur wenige Verbindungen an. Trenne vor der Suche E-TUBE "
+"und, falls nötig, den Radcomputer."
 
-#: tretlager/kde/qml/ShiftingPage.qml:356
+#: tretlager/kde/qml/ShiftingPage.qml:364
 msgid "3. Chain on the middle"
 msgstr "3. Kette in die Mitte"
 
-#: tretlager/kde/qml/ShiftingPage.qml:357
-msgid "Shift the real chain to the gear entered under “Feel” and leave it there during the ride."
-msgstr "Schalte die echte Kette auf den Gang, der unter „Schaltgefühl“ eingetragen ist, und lass sie während der Fahrt dort."
+#: tretlager/kde/qml/ShiftingPage.qml:365
+msgid ""
+"Shift the real chain to the gear entered under “Feel” and leave it there "
+"during the ride."
+msgstr ""
+"Schalte die echte Kette auf den Gang, der unter „Schaltgefühl“ eingetragen "
+"ist, und lass sie während der Fahrt dort."
 
 #: tretlager/kde/qml/VersionLabel.qml:8
 msgid "Version %1 · build %2"
@@ -2366,265 +2951,310 @@ msgstr "Nicht verstanden"
 msgid "Sending failed"
 msgstr "Senden fehlgeschlagen"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:31 tretlager/kde/qml/VoiceOverlay.qml:33
+#: tretlager/kde/qml/VoiceChatPage.qml:32 tretlager/kde/qml/VoiceOverlay.qml:33
 msgid "Listening for “%1”"
 msgstr "Hört auf „%1“"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:32
+#: tretlager/kde/qml/VoiceChatPage.qml:33
 msgid "Speak now – a pause ends the message"
 msgstr "Jetzt sprechen – eine Pause beendet die Nachricht"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:33
-#: tretlager/kde/qml/VoiceChatPage.qml:233
+#: tretlager/kde/qml/VoiceChatPage.qml:34
+#: tretlager/kde/qml/VoiceChatPage.qml:235
 #: tretlager/kde/qml/VoiceOverlay.qml:35
 msgid "Recognising…"
 msgstr "Erkenne …"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:34
+#: tretlager/kde/qml/VoiceChatPage.qml:35
 msgid "Sending in %1 s"
 msgstr "Senden in %1 s"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:35 tretlager/kde/qml/VoiceOverlay.qml:37
+#: tretlager/kde/qml/VoiceChatPage.qml:36 tretlager/kde/qml/VoiceOverlay.qml:37
 msgid "Sending…"
 msgstr "Sende …"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:36
+#: tretlager/kde/qml/VoiceChatPage.qml:37
 msgid "Recognised (test, not sent)"
 msgstr "Erkannt (Test, nicht gesendet)"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:36 tretlager/kde/qml/VoiceOverlay.qml:38
+#: tretlager/kde/qml/VoiceChatPage.qml:37 tretlager/kde/qml/VoiceOverlay.qml:38
 msgid "Sent"
 msgstr "Gesendet"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:39
-#: tretlager/kde/qml/VoiceChatPage.qml:123
+#: tretlager/kde/qml/VoiceChatPage.qml:40
+#: tretlager/kde/qml/VoiceChatPage.qml:124
 msgid "Off"
 msgstr "Aus"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:41
+#: tretlager/kde/qml/VoiceChatPage.qml:42
 msgid "Ready – waiting for the trigger"
 msgstr "Bereit – wartet auf den Auslöser"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:41
+#: tretlager/kde/qml/VoiceChatPage.qml:42
 msgid "Ready – works during a ride"
 msgstr "Bereit – funktioniert während einer Fahrt"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:49
-msgid "Speak a sentence during the ride and Tretlager sends it to the riders nearby. The speech recognition runs on this computer; no audio leaves it."
-msgstr "Während der Fahrt einen Satz sprechen, Tretlager schickt ihn an die Fahrer in der Nähe. Die Spracherkennung läuft auf diesem Rechner, keine Aufnahme verlässt ihn."
+#: tretlager/kde/qml/VoiceChatPage.qml:50
+msgid ""
+"Speak a sentence during the ride and Tretlager sends it to the riders "
+"nearby. The speech recognition runs on this computer; no audio leaves it."
+msgstr ""
+"Während der Fahrt einen Satz sprechen, Tretlager schickt ihn an die Fahrer "
+"in der Nähe. Die Spracherkennung läuft auf diesem Rechner, keine Aufnahme "
+"verlässt ihn."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:55
-msgid "whisper.cpp is missing (whisper-server). The Flatpak of Tretlager brings it along."
-msgstr "whisper.cpp fehlt (whisper-server). Das Flatpak von Tretlager bringt es mit."
-
-#: tretlager/kde/qml/VoiceChatPage.qml:61
-msgid "Messages reach Zwift through the Companion link. Turn on the watch remote and its “Zwift Companion link” – a watch is not needed for it."
-msgstr "Nachrichten erreichen Zwift über die Companion-Verbindung. Dafür die Uhr-Fernbedienung und ihre „Zwift-Companion-Verbindung“ einschalten – eine Uhr braucht es dafür nicht."
+#: tretlager/kde/qml/VoiceChatPage.qml:56
+msgid ""
+"whisper.cpp is missing (whisper-server). The Flatpak of Tretlager brings it "
+"along."
+msgstr ""
+"whisper.cpp fehlt (whisper-server). Das Flatpak von Tretlager bringt es mit."
 
 #: tretlager/kde/qml/VoiceChatPage.qml:62
-#: tretlager/kde/qml/WatchRemotePage.qml:87
-msgid "Not available while the sensors come through the Zwift Companion app: Zwift accepts only one phone per account."
-msgstr "Nicht verfügbar, solange die Sensoren über die Zwift Companion App kommen: Zwift erlaubt nur ein Telefon pro Konto."
+msgid ""
+"Messages reach Zwift through the Companion link. Turn on the watch remote "
+"and its “Zwift Companion link” – a watch is not needed for it."
+msgstr ""
+"Nachrichten erreichen Zwift über die Companion-Verbindung. Dafür die Uhr-"
+"Fernbedienung und ihre „Zwift-Companion-Verbindung“ einschalten – eine Uhr "
+"braucht es dafür nicht."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:76
+#: tretlager/kde/qml/VoiceChatPage.qml:63
+#: tretlager/kde/qml/WatchRemotePage.qml:87
+msgid ""
+"Not available while the sensors come through the Zwift Companion app: Zwift "
+"accepts only one phone per account."
+msgstr ""
+"Nicht verfügbar, solange die Sensoren über die Zwift Companion App kommen: "
+"Zwift erlaubt nur ein Telefon pro Konto."
+
+#: tretlager/kde/qml/VoiceChatPage.qml:77
 msgid "Download failed: %1"
 msgstr "Herunterladen fehlgeschlagen: %1"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:78
+#: tretlager/kde/qml/VoiceChatPage.qml:79
 msgid "Downloading the speech model… %1 of %2"
 msgstr "Lade das Sprachmodell … %1 von %2"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:79
-msgid "The speech recognition needs its models once (%1). After that it works without network."
-msgstr "Die Spracherkennung braucht einmalig ihre Modelle (%1). Danach funktioniert sie ohne Netz."
+#: tretlager/kde/qml/VoiceChatPage.qml:80
+msgid ""
+"The speech recognition needs its models once (%1). After that it works "
+"without network."
+msgstr ""
+"Die Spracherkennung braucht einmalig ihre Modelle (%1). Danach funktioniert "
+"sie ohne Netz."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:96
-msgid "Uses the same undocumented connection as the Zwift Companion app. This contradicts Zwift's terms of service. Messages go to the public chat, like messages from the Companion app."
-msgstr "Nutzt dieselbe undokumentierte Verbindung wie die Zwift-Companion-App. Das widerspricht Zwifts Nutzungsbedingungen. Nachrichten gehen in den öffentlichen Chat, wie Nachrichten aus der Companion-App."
+#: tretlager/kde/qml/VoiceChatPage.qml:97
+msgid ""
+"Uses the same undocumented connection as the Zwift Companion app. This "
+"contradicts Zwift's terms of service. Messages go to the public chat, like "
+"messages from the Companion app."
+msgstr ""
+"Nutzt dieselbe undokumentierte Verbindung wie die Zwift-Companion-App. Das "
+"widerspricht Zwifts Nutzungsbedingungen. Nachrichten gehen in den "
+"öffentlichen Chat, wie Nachrichten aus der Companion-App."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:101
+#: tretlager/kde/qml/VoiceChatPage.qml:102
 msgid "Voice messages to the chat"
 msgstr "Sprachnachrichten in den Chat"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:108
+#: tretlager/kde/qml/VoiceChatPage.qml:109
 msgid "Connection to the game"
 msgstr "Verbindung zum Spiel"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:110
+#: tretlager/kde/qml/VoiceChatPage.qml:111
 #: tretlager/kde/qml/WatchRemotePage.qml:66
 msgid "connected"
 msgstr "verbunden"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:110
+#: tretlager/kde/qml/VoiceChatPage.qml:111
 msgid "waiting for Zwift"
 msgstr "wartet auf Zwift"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:110
+#: tretlager/kde/qml/VoiceChatPage.qml:111
 msgid "Companion link off"
 msgstr "Companion-Verbindung aus"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:115
+#: tretlager/kde/qml/VoiceChatPage.qml:116
 msgid "Trigger"
 msgstr "Auslöser"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:117
-msgid "Press once to start, a pause ends the message. Pressing again during the recording ends it at once, during the countdown it cancels the message."
-msgstr "Einmal drücken startet die Aufnahme, eine Sprechpause beendet sie. Erneut drücken beendet die Aufnahme sofort, während des Countdowns bricht es die Nachricht ab."
+#: tretlager/kde/qml/VoiceChatPage.qml:118
+msgid ""
+"Press once to start, a pause ends the message. Pressing again during the "
+"recording ends it at once, during the countdown it cancels the message."
+msgstr ""
+"Einmal drücken startet die Aufnahme, eine Sprechpause beendet sie. Erneut "
+"drücken beendet die Aufnahme sofort, während des Countdowns bricht es die "
+"Nachricht ab."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:122
+#: tretlager/kde/qml/VoiceChatPage.qml:123
 msgid "Keyboard shortcut"
 msgstr "Tastenkürzel"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:124
+#: tretlager/kde/qml/VoiceChatPage.qml:125
 msgid "Not available: %1"
 msgstr "Nicht verfügbar: %1"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:125
+#: tretlager/kde/qml/VoiceChatPage.qml:126
 msgid "%1 – works while Zwift is in front"
 msgstr "%1 – funktioniert, während Zwift im Vordergrund ist"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:126
-msgid "No key yet – set it in the system settings under Shortcuts"
-msgstr "Noch keine Taste – in den Systemeinstellungen unter Kurzbefehle festlegen"
-
 #: tretlager/kde/qml/VoiceChatPage.qml:127
-msgid "The desktop asks once to confirm the key (Meta+Space)"
-msgstr "Die Arbeitsfläche fragt einmal nach, ob die Taste passt (Meta+Leertaste)"
+msgid "No key yet – set it in the system settings under Shortcuts"
+msgstr ""
+"Noch keine Taste – in den Systemeinstellungen unter Kurzbefehle festlegen"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:134
+#: tretlager/kde/qml/VoiceChatPage.qml:128
+msgid "The desktop asks once to confirm the key (Meta+Space)"
+msgstr ""
+"Die Arbeitsfläche fragt einmal nach, ob die Taste passt (Meta+Leertaste)"
+
+#: tretlager/kde/qml/VoiceChatPage.qml:135
 msgid "Shimano Di2 button"
 msgstr "Shimano-Di2-Taste"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:135
+#: tretlager/kde/qml/VoiceChatPage.qml:136
 msgid "Set a D-Fly channel to “Voice chat message” on the page Shifting"
 msgstr "Auf der Seite Schalten einen D-Fly-Kanal auf „Sprachnachricht“ stellen"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:141
+#: tretlager/kde/qml/VoiceChatPage.qml:143
 #: tretlager/kde/qml/WatchRemotePage.qml:64
 msgid "Watch"
 msgstr "Uhr"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:142
+#: tretlager/kde/qml/VoiceChatPage.qml:144
 msgid "The Wristpilot action “Dictate chat message” starts a message"
 msgstr "Die Wristpilot-Aktion „Chatnachricht diktieren“ startet eine Nachricht"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:147
+#: tretlager/kde/qml/VoiceChatPage.qml:149
 msgid "Wake word"
 msgstr "Kommandowort"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:148
+#: tretlager/kde/qml/VoiceChatPage.qml:150
 msgid "Not available: Vosk is missing"
 msgstr "Nicht verfügbar: Vosk fehlt"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:149
-msgid "Say “%1”, then the message. The microphone stays open during the ride; only this word is recognised until then."
-msgstr "„%1“ sagen, dann die Nachricht. Das Mikrofon bleibt während der Fahrt offen; bis dahin wird nur dieses eine Wort erkannt."
+#: tretlager/kde/qml/VoiceChatPage.qml:151
+msgid ""
+"Say “%1”, then the message. The microphone stays open during the ride; only "
+"this word is recognised until then."
+msgstr ""
+"„%1“ sagen, dann die Nachricht. Das Mikrofon bleibt während der Fahrt offen; "
+"bis dahin wird nur dieses eine Wort erkannt."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:156
+#: tretlager/kde/qml/VoiceChatPage.qml:158
 msgid "Word"
 msgstr "Wort"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:163
+#: tretlager/kde/qml/VoiceChatPage.qml:165
 msgid "Before sending"
 msgstr "Vor dem Senden"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:166
+#: tretlager/kde/qml/VoiceChatPage.qml:168
 msgid "Send after"
 msgstr "Senden nach"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:168
-msgid "Until then the text stands over Zwift. Cancel with the trigger or by saying “stop”."
-msgstr "Bis dahin steht der Text über Zwift. Abbrechen mit dem Auslöser oder mit „Stopp“."
+#: tretlager/kde/qml/VoiceChatPage.qml:170
+msgid ""
+"Until then the text stands over Zwift. Cancel with the trigger or by saying "
+"“stop”."
+msgstr ""
+"Bis dahin steht der Text über Zwift. Abbrechen mit dem Auslöser oder mit "
+"„Stopp“."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:169
+#: tretlager/kde/qml/VoiceChatPage.qml:171
 msgid "Until then the text stands over Zwift. Cancel with the trigger."
 msgstr "Bis dahin steht der Text über Zwift. Abbrechen mit dem Auslöser."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:170
+#: tretlager/kde/qml/VoiceChatPage.qml:172
 msgid "3 seconds"
 msgstr "3 Sekunden"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:170
+#: tretlager/kde/qml/VoiceChatPage.qml:172
 msgid "5 seconds"
 msgstr "5 Sekunden"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:178
+#: tretlager/kde/qml/VoiceChatPage.qml:180
 msgid "Microphone and recognition"
 msgstr "Mikrofon und Erkennung"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:183
+#: tretlager/kde/qml/VoiceChatPage.qml:185
 msgid "Microphone"
 msgstr "Mikrofon"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:184
+#: tretlager/kde/qml/VoiceChatPage.qml:186
 msgid "A headset hears you better than the fan and the trainer"
 msgstr "Ein Headset hört die Stimme besser als Lüfter und Rolle"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:185
+#: tretlager/kde/qml/VoiceChatPage.qml:187
 msgid "System default"
 msgstr "Systemstandard"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:192
+#: tretlager/kde/qml/VoiceChatPage.qml:194
 msgid "Language"
 msgstr "Sprache"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:193
+#: tretlager/kde/qml/VoiceChatPage.qml:195
 msgid "German"
 msgstr "Deutsch"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:193
+#: tretlager/kde/qml/VoiceChatPage.qml:195
 msgid "English"
 msgstr "Englisch"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:193
+#: tretlager/kde/qml/VoiceChatPage.qml:195
 msgid "Detect automatically"
 msgstr "Automatisch erkennen"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:200
+#: tretlager/kde/qml/VoiceChatPage.qml:202
 msgid "Speech model"
 msgstr "Sprachmodell"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:201
+#: tretlager/kde/qml/VoiceChatPage.qml:203
 msgid "More accurate, takes a few seconds per message (488 MB)"
 msgstr "Genauer, braucht einige Sekunden je Nachricht (488 MB)"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:202
+#: tretlager/kde/qml/VoiceChatPage.qml:204
 msgid "Fast, about a second per message (148 MB)"
 msgstr "Schnell, etwa eine Sekunde je Nachricht (148 MB)"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:203
+#: tretlager/kde/qml/VoiceChatPage.qml:205
 msgid "Fast (base)"
 msgstr "Schnell (base)"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:203
+#: tretlager/kde/qml/VoiceChatPage.qml:205
 msgid "Accurate (small)"
 msgstr "Genau (small)"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:210
+#: tretlager/kde/qml/VoiceChatPage.qml:212
 msgid "Try it"
 msgstr "Ausprobieren"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:212
-msgid "Records one sentence and shows what Tretlager understood. Nothing is sent."
-msgstr "Nimmt einen Satz auf und zeigt, was Tretlager verstanden hat. Gesendet wird nichts."
+#: tretlager/kde/qml/VoiceChatPage.qml:214
+msgid ""
+"Records one sentence and shows what Tretlager understood. Nothing is sent."
+msgstr ""
+"Nimmt einen Satz auf und zeigt, was Tretlager verstanden hat. Gesendet wird "
+"nichts."
 
-#: tretlager/kde/qml/VoiceChatPage.qml:217
+#: tretlager/kde/qml/VoiceChatPage.qml:219
 msgid "Listening… press to finish"
 msgstr "Hört zu … zum Beenden drücken"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:217
+#: tretlager/kde/qml/VoiceChatPage.qml:219
 msgid "Speak a test sentence"
 msgstr "Testsatz sprechen"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:236
+#: tretlager/kde/qml/VoiceChatPage.qml:238
 msgid "Understood"
 msgstr "Verstanden"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:240
+#: tretlager/kde/qml/VoiceChatPage.qml:242
 msgid "Last messages"
 msgstr "Letzte Nachrichten"
 
-#: tretlager/kde/qml/VoiceChatPage.qml:245
+#: tretlager/kde/qml/VoiceChatPage.qml:247
 msgid "No messages yet"
 msgstr "Noch keine Nachrichten"
 
@@ -2673,20 +3303,34 @@ msgid "Not an official Zwift app"
 msgstr "Keine offizielle Zwift-App"
 
 #: tretlager/kde/qml/WarningDialog.qml:24
-msgid "Tretlager is a private project. Zwift does not support Linux and has nothing to do with Tretlager; report problems to Tretlager, not to Zwift."
-msgstr "Tretlager ist ein privates Projekt. Zwift unterstützt Linux nicht und hat mit Tretlager nichts zu tun; Probleme an Tretlager melden, nicht an Zwift."
+msgid ""
+"Tretlager is a private project. Zwift does not support Linux and has nothing "
+"to do with Tretlager; report problems to Tretlager, not to Zwift."
+msgstr ""
+"Tretlager ist ein privates Projekt. Zwift unterstützt Linux nicht und hat "
+"mit Tretlager nichts zu tun; Probleme an Tretlager melden, nicht an Zwift."
 
 #: tretlager/kde/qml/WarningDialog.qml:28 tretlager/kde/qml/WelcomePage.qml:52
-msgid "Tretlager does not guarantee that the sensor bridge passes power, cadence and heart rate to Zwift correctly. Do not use the sensor bridge for races or competitions with results."
-msgstr "Tretlager garantiert nicht, dass die Sensor-Bridge Leistung, Trittfrequenz und Puls korrekt an Zwift weitergibt. An Rennen und Wettbewerben mit Wertung daher nicht mit der Sensor-Bridge teilnehmen."
+msgid ""
+"Tretlager does not guarantee that the sensor bridge passes power, cadence "
+"and heart rate to Zwift correctly. Do not use the sensor bridge for races or "
+"competitions with results."
+msgstr ""
+"Tretlager garantiert nicht, dass die Sensor-Bridge Leistung, Trittfrequenz "
+"und Puls korrekt an Zwift weitergibt. An Rennen und Wettbewerben mit Wertung "
+"daher nicht mit der Sensor-Bridge teilnehmen."
 
 #: tretlager/kde/qml/WarningDialog.qml:31
 msgid "Sign-in outside the launcher"
 msgstr "Anmeldung außerhalb des Launchers"
 
 #: tretlager/kde/qml/WarningDialog.qml:32
-msgid "The official sign-in does not work on Linux. Tretlager's own sign-in window contradicts Zwift's terms of service."
-msgstr "Die offizielle Anmeldung funktioniert unter Linux nicht. Das eigene Anmeldefenster widerspricht den Zwift-Nutzungsbedingungen."
+msgid ""
+"The official sign-in does not work on Linux. Tretlager's own sign-in window "
+"contradicts Zwift's terms of service."
+msgstr ""
+"Die offizielle Anmeldung funktioniert unter Linux nicht. Das eigene "
+"Anmeldefenster widerspricht den Zwift-Nutzungsbedingungen."
 
 #: tretlager/kde/qml/WarningDialog.qml:52
 msgid "Warning sign"
@@ -2730,32 +3374,60 @@ msgid "garbled command"
 msgstr "unlesbarer Befehl"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:22
-msgid "Turn at junctions, give a Ride On or fire a power-up from the buttons of your Garmin watch. Tretlager types the matching Zwift keyboard shortcut."
-msgstr "An Abzweigungen abbiegen, ein Ride On geben oder ein Power-up zünden – mit den Tasten deiner Garmin-Uhr. Tretlager tippt dafür das passende Zwift-Tastenkürzel."
+msgid ""
+"Turn at junctions, give a Ride On or fire a power-up from the buttons of "
+"your Garmin watch. Tretlager types the matching Zwift keyboard shortcut."
+msgstr ""
+"An Abzweigungen abbiegen, ein Ride On geben oder ein Power-up zünden – mit "
+"den Tasten deiner Garmin-Uhr. Tretlager tippt dafür das passende Zwift-"
+"Tastenkürzel."
 
 #: tretlager/kde/qml/WatchRemotePage.qml:28
 msgid "Bluetooth: %1"
 msgstr "Bluetooth: %1"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:33
-msgid "Tretlager cannot type into Zwift (%1). The watch still connects, but the commands have no effect."
-msgstr "Tretlager kann nicht in Zwift tippen (%1). Die Uhr verbindet sich trotzdem, die Befehle bewirken aber nichts."
+msgid ""
+"Tretlager cannot type into Zwift (%1). The watch still connects, but the "
+"commands have no effect."
+msgstr ""
+"Tretlager kann nicht in Zwift tippen (%1). Die Uhr verbindet sich trotzdem, "
+"die Befehle bewirken aber nichts."
 
 #: tretlager/kde/qml/WatchRemotePage.qml:39
-msgid "The desktop is holding back Tretlager's key presses. Plasma shows the dialog “Remote Control – python3 is asking to control input devices”: python3 is Tretlager. Click Allow, otherwise the commands do not reach Zwift."
-msgstr "Der Desktop hält Tretlagers Tastendrücke zurück. Plasma zeigt den Dialog „Remote Control – python3 is asking to control input devices“: python3 ist Tretlager. Auf Allow (Zulassen) klicken, sonst kommen die Befehle nicht bei Zwift an."
+msgid ""
+"The desktop is holding back Tretlager's key presses. Plasma shows the dialog "
+"“Remote Control – python3 is asking to control input devices”: python3 is "
+"Tretlager. Click Allow, otherwise the commands do not reach Zwift."
+msgstr ""
+"Der Desktop hält Tretlagers Tastendrücke zurück. Plasma zeigt den Dialog "
+"„Remote Control – python3 is asking to control input devices“: python3 ist "
+"Tretlager. Auf Allow (Zulassen) klicken, sonst kommen die Befehle nicht bei "
+"Zwift an."
 
 #: tretlager/kde/qml/WatchRemotePage.qml:44
-msgid "On the first command Plasma asks “python3 is asking to control input devices” – python3 is Tretlager. Try a button below before the ride and click Allow; with “Always allow” it does not ask again."
-msgstr "Beim ersten Befehl fragt Plasma „python3 is asking to control input devices“ – python3 ist Tretlager. Vor der Fahrt unten einen Knopf ausprobieren und Allow (Zulassen) klicken; mit „Always allow“ fragt Plasma nicht wieder."
+msgid ""
+"On the first command Plasma asks “python3 is asking to control input "
+"devices” – python3 is Tretlager. Try a button below before the ride and "
+"click Allow; with “Always allow” it does not ask again."
+msgstr ""
+"Beim ersten Befehl fragt Plasma „python3 is asking to control input devices“ "
+"– python3 ist Tretlager. Vor der Fahrt unten einen Knopf ausprobieren und "
+"Allow (Zulassen) klicken; mit „Always allow“ fragt Plasma nicht wieder."
 
 #: tretlager/kde/qml/WatchRemotePage.qml:49
 msgid "Remote"
 msgstr "Fernbedienung"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:51
-msgid "The watch connects over Bluetooth LE to this computer, on the same adapter as the sensor bridge. It also works when the sensors come through the Zwift Companion app."
-msgstr "Die Uhr verbindet sich per Bluetooth LE mit diesem Rechner, über denselben Adapter wie die Sensor-Bridge. Das klappt auch, wenn die Sensoren über die Zwift Companion App kommen."
+msgid ""
+"The watch connects over Bluetooth LE to this computer, on the same adapter "
+"as the sensor bridge. It also works when the sensors come through the Zwift "
+"Companion app."
+msgstr ""
+"Die Uhr verbindet sich per Bluetooth LE mit diesem Rechner, über denselben "
+"Adapter wie die Sensor-Bridge. Das klappt auch, wenn die Sensoren über die "
+"Zwift Companion App kommen."
 
 #: tretlager/kde/qml/WatchRemotePage.qml:57
 msgid "Waiting for the watch"
@@ -2791,15 +3463,23 @@ msgstr "Zwift nach vorne holen"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:79
 msgid "Raise the Zwift window before typing if another window has the focus"
-msgstr "Zwift-Fenster vor dem Tippen nach vorne holen, wenn ein anderes Fenster den Fokus hat"
+msgstr ""
+"Zwift-Fenster vor dem Tippen nach vorne holen, wenn ein anderes Fenster den "
+"Fokus hat"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:85
 msgid "Zwift Companion link"
 msgstr "Zwift-Companion-Verbindung"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:88
-msgid "Show junctions and the power-up on the watch and steer without the keyboard – also straight on. Tretlager poses as the Companion app and replaces it on your phone."
-msgstr "Abzweigungen und Power-up auf der Uhr anzeigen und ohne Tastatur steuern – auch geradeaus. Tretlager gibt sich als Companion App aus und ersetzt sie auf dem Smartphone."
+msgid ""
+"Show junctions and the power-up on the watch and steer without the keyboard "
+"– also straight on. Tretlager poses as the Companion app and replaces it on "
+"your phone."
+msgstr ""
+"Abzweigungen und Power-up auf der Uhr anzeigen und ohne Tastatur steuern – "
+"auch geradeaus. Tretlager gibt sich als Companion App aus und ersetzt sie "
+"auf dem Smartphone."
 
 #: tretlager/kde/qml/WatchRemotePage.qml:89
 msgid "Connected to the game – commands go straight to Zwift"
@@ -2818,8 +3498,15 @@ msgid "Waiting for Zwift – the game connects once it runs"
 msgstr "Wartet auf Zwift – das Spiel verbindet sich, sobald es läuft"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:97
-msgid "Uses the same undocumented connection as the Zwift Companion app, with your Zwift sign-in. This contradicts Zwift's terms of service. While it is on, the Companion app on your phone loses its connection to the game."
-msgstr "Nutzt dieselbe undokumentierte Verbindung wie die Zwift Companion App, mit deiner Zwift-Anmeldung. Das widerspricht den Nutzungsbedingungen von Zwift. Solange sie an ist, verliert die Companion App auf dem Smartphone die Verbindung zum Spiel."
+msgid ""
+"Uses the same undocumented connection as the Zwift Companion app, with your "
+"Zwift sign-in. This contradicts Zwift's terms of service. While it is on, "
+"the Companion app on your phone loses its connection to the game."
+msgstr ""
+"Nutzt dieselbe undokumentierte Verbindung wie die Zwift Companion App, mit "
+"deiner Zwift-Anmeldung. Das widerspricht den Nutzungsbedingungen von Zwift. "
+"Solange sie an ist, verliert die Companion App auf dem Smartphone die "
+"Verbindung zum Spiel."
 
 #: tretlager/kde/qml/WatchRemotePage.qml:102
 msgid "OpenBikeControl on the network"
@@ -2830,8 +3517,11 @@ msgid "A trainer app is connected"
 msgstr "Eine Trainings-App ist verbunden"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:104
-msgid "Also offer the watch to trainer apps such as MyWhoosh or TrainingPeaks Virtual"
-msgstr "Die Uhr auch Trainings-Apps wie MyWhoosh oder TrainingPeaks Virtual anbieten"
+msgid ""
+"Also offer the watch to trainer apps such as MyWhoosh or TrainingPeaks "
+"Virtual"
+msgstr ""
+"Die Uhr auch Trainings-Apps wie MyWhoosh oder TrainingPeaks Virtual anbieten"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:110
 msgid "Watch buttons"
@@ -2908,8 +3598,12 @@ msgid "Try without the watch"
 msgstr "Ohne Uhr ausprobieren"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:166
-msgid "Sends the command as if it came from the watch. Zwift has to be running; Tretlager brings it to the front first."
-msgstr "Schickt den Befehl, als käme er von der Uhr. Zwift muss laufen; Tretlager holt es vorher nach vorne."
+msgid ""
+"Sends the command as if it came from the watch. Zwift has to be running; "
+"Tretlager brings it to the front first."
+msgstr ""
+"Schickt den Befehl, als käme er von der Uhr. Zwift muss laufen; Tretlager "
+"holt es vorher nach vorne."
 
 #: tretlager/kde/qml/WatchRemotePage.qml:177
 msgid "Left"
@@ -2936,8 +3630,12 @@ msgid "Install Wristpilot on the watch"
 msgstr "Wristpilot auf die Uhr bringen"
 
 #: tretlager/kde/qml/WatchRemotePage.qml:196
-msgid "Copy wristpilot.prg to the folder GARMIN/APPS on the watch (USB), then start Wristpilot from the apps list. It finds this computer by itself."
-msgstr "wristpilot.prg per USB in den Ordner GARMIN/APPS der Uhr kopieren, dann Wristpilot in der App-Liste starten. Die App findet diesen Rechner selbst."
+msgid ""
+"Copy wristpilot.prg to the folder GARMIN/APPS on the watch (USB), then start "
+"Wristpilot from the apps list. It finds this computer by itself."
+msgstr ""
+"wristpilot.prg per USB in den Ordner GARMIN/APPS der Uhr kopieren, dann "
+"Wristpilot in der App-Liste starten. Die App findet diesen Rechner selbst."
 
 #: tretlager/kde/qml/WelcomePage.qml:9
 msgid "Welcome"
@@ -2948,8 +3646,12 @@ msgid "Zwift on Linux"
 msgstr "Zwift unter Linux"
 
 #: tretlager/kde/qml/WelcomePage.qml:14
-msgid "Tretlager sets up Zwift on this computer and connects your trainer and heart rate strap. The setup guides you through everything in %1 steps."
-msgstr "Tretlager richtet Zwift auf diesem Rechner ein und verbindet Trainer und Pulsgurt. Die Einrichtung führt in %1 Schritten durch alles."
+msgid ""
+"Tretlager sets up Zwift on this computer and connects your trainer and heart "
+"rate strap. The setup guides you through everything in %1 steps."
+msgstr ""
+"Tretlager richtet Zwift auf diesem Rechner ein und verbindet Trainer und "
+"Pulsgurt. Die Einrichtung führt in %1 Schritten durch alles."
 
 #: tretlager/kde/qml/WelcomePage.qml:19
 msgid "Requirements"
@@ -2972,8 +3674,12 @@ msgid "Smart trainer and heart rate strap with Bluetooth"
 msgstr "Smart-Trainer und Pulsgurt mit Bluetooth"
 
 #: tretlager/kde/qml/WelcomePage.qml:29
-msgid "Only needed at step %1. Connected by this computer or by the Zwift Companion app on the phone."
-msgstr "Erst in Schritt %1 nötig. Verbunden von diesem Rechner oder von der Zwift Companion App auf dem Smartphone."
+msgid ""
+"Only needed at step %1. Connected by this computer or by the Zwift Companion "
+"app on the phone."
+msgstr ""
+"Erst in Schritt %1 nötig. Verbunden von diesem Rechner oder von der Zwift "
+"Companion App auf dem Smartphone."
 
 #: tretlager/kde/qml/WelcomePage.qml:36
 msgid "Important"
@@ -2984,8 +3690,14 @@ msgid "Not an official Zwift program"
 msgstr "Kein offizielles Zwift-Programm"
 
 #: tretlager/kde/qml/WelcomePage.qml:40
-msgid "Zwift does not support Linux. Tretlager uses Wine and downloads Zwift from the official source without modifying it. Signing in outside the launcher contradicts Zwift's terms of service. Use at your own risk."
-msgstr "Zwift unterstützt Linux nicht. Tretlager nutzt Wine und lädt Zwift von der offiziellen Quelle, ohne Zwift zu verändern. Die Anmeldung über den Browser widerspricht den Zwift-Nutzungsbedingungen. Benutzung auf eigene Gefahr."
+msgid ""
+"Zwift does not support Linux. Tretlager uses Wine and downloads Zwift from "
+"the official source without modifying it. Signing in outside the launcher "
+"contradicts Zwift's terms of service. Use at your own risk."
+msgstr ""
+"Zwift unterstützt Linux nicht. Tretlager nutzt Wine und lädt Zwift von der "
+"offiziellen Quelle, ohne Zwift zu verändern. Die Anmeldung über den Browser "
+"widerspricht den Zwift-Nutzungsbedingungen. Benutzung auf eigene Gefahr."
 
 #: tretlager/kde/qml/WelcomePage.qml:63
 msgid "About Tretlager and licenses"
@@ -3028,8 +3740,14 @@ msgid "Steps"
 msgstr "Schritte"
 
 #: tretlager/kde/qml/ZwiftPage.qml:41
-msgid "You may close the window; at the next start Tretlager continues where it left off. The Microsoft components (.NET, WebView2, fonts) are subject to Microsoft's license terms."
-msgstr "Das Fenster darf geschlossen werden; beim nächsten Start macht Tretlager an derselben Stelle weiter. Die Komponenten von Microsoft (.NET, WebView2, Schriften) unterliegen den Lizenzbedingungen von Microsoft."
+msgid ""
+"You may close the window; at the next start Tretlager continues where it "
+"left off. The Microsoft components (.NET, WebView2, fonts) are subject to "
+"Microsoft's license terms."
+msgstr ""
+"Das Fenster darf geschlossen werden; beim nächsten Start macht Tretlager an "
+"derselben Stelle weiter. Die Komponenten von Microsoft (.NET, WebView2, "
+"Schriften) unterliegen den Lizenzbedingungen von Microsoft."
 
 #: tretlager/kde/qml/ZwiftPage.qml:107
 msgid "Cancel"
@@ -3041,23 +3759,54 @@ msgstr "Abbrechen"
 #~ msgid "Corner"
 #~ msgstr "Ecke"
 
-#~ msgid "As soon as the Companion app reports that it is connected, Zwift's pairing screen searches for sensors through the phone. Select the trainer and heart rate strap there under their own names."
-#~ msgstr "Sobald die Companion App meldet, dass sie verbunden ist, sucht der Kopplungsbildschirm von Zwift die Sensoren über das Smartphone. Trainer und Pulsgurt dort unter ihren eigenen Namen auswählen."
+#~ msgid ""
+#~ "As soon as the Companion app reports that it is connected, Zwift's "
+#~ "pairing screen searches for sensors through the phone. Select the trainer "
+#~ "and heart rate strap there under their own names."
+#~ msgstr ""
+#~ "Sobald die Companion App meldet, dass sie verbunden ist, sucht der "
+#~ "Kopplungsbildschirm von Zwift die Sensoren über das Smartphone. Trainer "
+#~ "und Pulsgurt dort unter ihren eigenen Namen auswählen."
 
-#~ msgid "Sign in with the same Zwift account as here and allow Bluetooth. Leave the app open during the ride."
-#~ msgstr "Mit demselben Zwift-Konto wie hier anmelden und Bluetooth erlauben. Die App während der Fahrt geöffnet lassen."
+#~ msgid ""
+#~ "Sign in with the same Zwift account as here and allow Bluetooth. Leave "
+#~ "the app open during the ride."
+#~ msgstr ""
+#~ "Mit demselben Zwift-Konto wie hier anmelden und Bluetooth erlauben. Die "
+#~ "App während der Fahrt geöffnet lassen."
 
-#~ msgid "Zwift reports both as unavailable on this computer. That is normal; the devices come through the phone."
-#~ msgstr "Zwift meldet beides auf diesem Rechner als nicht verfügbar. Das ist normal; die Geräte kommen über das Smartphone."
+#~ msgid ""
+#~ "Zwift reports both as unavailable on this computer. That is normal; the "
+#~ "devices come through the phone."
+#~ msgstr ""
+#~ "Zwift meldet beides auf diesem Rechner als nicht verfügbar. Das ist "
+#~ "normal; die Geräte kommen über das Smartphone."
 
-#~ msgid "Phone and computer must be on the same local network, without VPN and not on a guest network. A firewall on this computer must allow connections from the phone."
-#~ msgstr "Smartphone und Rechner müssen im selben lokalen Netz sein, ohne VPN und nicht im Gastnetz. Eine Firewall auf diesem Rechner muss Verbindungen vom Smartphone zulassen."
+#~ msgid ""
+#~ "Phone and computer must be on the same local network, without VPN and not "
+#~ "on a guest network. A firewall on this computer must allow connections "
+#~ "from the phone."
+#~ msgstr ""
+#~ "Smartphone und Rechner müssen im selben lokalen Netz sein, ohne VPN und "
+#~ "nicht im Gastnetz. Eine Firewall auf diesem Rechner muss Verbindungen vom "
+#~ "Smartphone zulassen."
 
-#~ msgid "On Zwift's pairing screen the sensors appear through the Companion app. Select the trainer and heart rate strap there under their own names."
-#~ msgstr "Im Kopplungsbildschirm von Zwift erscheinen die Sensoren über die Companion App. Trainer und Pulsgurt dort unter ihren eigenen Namen auswählen."
+#~ msgid ""
+#~ "On Zwift's pairing screen the sensors appear through the Companion app. "
+#~ "Select the trainer and heart rate strap there under their own names."
+#~ msgstr ""
+#~ "Im Kopplungsbildschirm von Zwift erscheinen die Sensoren über die "
+#~ "Companion App. Trainer und Pulsgurt dort unter ihren eigenen Namen "
+#~ "auswählen."
 
-#~ msgid "Pedal briefly and put on the strap, close other apps that hold the sensors, then restart the Companion app. It only finds Zwift once Zwift is running."
-#~ msgstr "Kurz in die Pedale treten und den Gurt anlegen, andere Apps schließen, die die Sensoren belegen, dann die Companion App neu starten. Sie findet Zwift erst, wenn Zwift läuft."
+#~ msgid ""
+#~ "Pedal briefly and put on the strap, close other apps that hold the "
+#~ "sensors, then restart the Companion app. It only finds Zwift once Zwift "
+#~ "is running."
+#~ msgstr ""
+#~ "Kurz in die Pedale treten und den Gurt anlegen, andere Apps schließen, "
+#~ "die die Sensoren belegen, dann die Companion App neu starten. Sie findet "
+#~ "Zwift erst, wenn Zwift läuft."
 
 #~ msgid "At your own risk"
 #~ msgstr "Auf eigene Gefahr"
@@ -3065,25 +3814,69 @@ msgstr "Abbrechen"
 #~ msgid "Not for races"
 #~ msgstr "Nicht für Rennen"
 
-#~ msgid "There is no guarantee that the sensor bridge passes power, cadence and heart rate to Zwift completely and correctly; transmission errors and dropouts are possible. Do not use Tretlager for races or competitions with results."
-#~ msgstr "Es gibt keine Garantie, dass die Sensor-Bridge Leistung, Trittfrequenz und Puls vollständig und korrekt an Zwift weitergibt; Übertragungsfehler und Aussetzer sind möglich. An Rennen und Wettbewerben mit Wertung daher nicht mit Tretlager teilnehmen."
+#~ msgid ""
+#~ "There is no guarantee that the sensor bridge passes power, cadence and "
+#~ "heart rate to Zwift completely and correctly; transmission errors and "
+#~ "dropouts are possible. Do not use Tretlager for races or competitions "
+#~ "with results."
+#~ msgstr ""
+#~ "Es gibt keine Garantie, dass die Sensor-Bridge Leistung, Trittfrequenz "
+#~ "und Puls vollständig und korrekt an Zwift weitergibt; Übertragungsfehler "
+#~ "und Aussetzer sind möglich. An Rennen und Wettbewerben mit Wertung daher "
+#~ "nicht mit Tretlager teilnehmen."
 
-#~ msgid "Before starting, Tretlager checks the sensor bridge and renews the Zwift session. After a Tretlager update it adapts the Zwift environment, and it installs a new Zwift version through the Zwift launcher. Zwift runs on the most powerful graphics card and at the screen's resolution."
-#~ msgstr "Vor dem Start prüft Tretlager die Sensor-Bridge und erneuert die Zwift-Sitzung. Nach einem Tretlager-Update passt es die Zwift-Umgebung an, und eine neue Zwift-Version spielt es über den Zwift-Launcher ein. Zwift läuft auf der leistungsstärksten Grafikkarte und in der Auflösung des Bildschirms."
+#~ msgid ""
+#~ "Before starting, Tretlager checks the sensor bridge and renews the Zwift "
+#~ "session. After a Tretlager update it adapts the Zwift environment, and it "
+#~ "installs a new Zwift version through the Zwift launcher. Zwift runs on "
+#~ "the most powerful graphics card and at the screen's resolution."
+#~ msgstr ""
+#~ "Vor dem Start prüft Tretlager die Sensor-Bridge und erneuert die Zwift-"
+#~ "Sitzung. Nach einem Tretlager-Update passt es die Zwift-Umgebung an, und "
+#~ "eine neue Zwift-Version spielt es über den Zwift-Launcher ein. Zwift "
+#~ "läuft auf der leistungsstärksten Grafikkarte und in der Auflösung des "
+#~ "Bildschirms."
 
-#~ msgid "Zwift cannot use Bluetooth on Linux. The sensor bridge connects to the trainer and heart rate strap and offers them to Zwift as Wahoo devices with “Direct Connect”; the Zwift Companion app is not needed."
-#~ msgstr "Zwift kann unter Linux kein Bluetooth nutzen. Die Sensor-Bridge verbindet sich mit Trainer und Pulsgurt und bietet sie Zwift als Wahoo-Geräte mit „Direct Connect“ an; die Zwift Companion App ist dafür nicht nötig."
+#~ msgid ""
+#~ "Zwift cannot use Bluetooth on Linux. The sensor bridge connects to the "
+#~ "trainer and heart rate strap and offers them to Zwift as Wahoo devices "
+#~ "with “Direct Connect”; the Zwift Companion app is not needed."
+#~ msgstr ""
+#~ "Zwift kann unter Linux kein Bluetooth nutzen. Die Sensor-Bridge verbindet "
+#~ "sich mit Trainer und Pulsgurt und bietet sie Zwift als Wahoo-Geräte mit "
+#~ "„Direct Connect“ an; die Zwift Companion App ist dafür nicht nötig."
 
-#~ msgid "Tretlager does not guarantee that the sensor bridge passes power, cadence and heart rate to Zwift correctly. Do not use Tretlager for races or competitions with results."
-#~ msgstr "Tretlager garantiert nicht, dass die Sensor-Bridge Leistung, Trittfrequenz und Puls korrekt an Zwift weitergibt. An Rennen und Wettbewerben mit Wertung daher nicht mit Tretlager teilnehmen."
+#~ msgid ""
+#~ "Tretlager does not guarantee that the sensor bridge passes power, cadence "
+#~ "and heart rate to Zwift correctly. Do not use Tretlager for races or "
+#~ "competitions with results."
+#~ msgstr ""
+#~ "Tretlager garantiert nicht, dass die Sensor-Bridge Leistung, "
+#~ "Trittfrequenz und Puls korrekt an Zwift weitergibt. An Rennen und "
+#~ "Wettbewerben mit Wertung daher nicht mit Tretlager teilnehmen."
 
 #~ msgid "Only needed at step %1"
 #~ msgstr "Erst bei Schritt %1 nötig"
 
 #, python-brace-format
-#~ msgid "The Garmin HRM-Pro does not connect to this computer's Bluetooth chip ({chip}). It is found, but the connection never completes; range and battery are not the cause. Remedy: plug in a USB Bluetooth dongle and select it as the Bluetooth adapter under Sensors (tested: TP-Link UB500), or use another heart rate strap such as a Wahoo TICKR."
-#~ msgstr "Der Garmin HRM-Pro verbindet sich nicht mit dem Bluetooth-Chip dieses Rechners ({chip}). Er wird zwar gefunden, die Verbindung kommt aber nie zustande; an Reichweite oder Batterie liegt das nicht. Abhilfe: einen USB-Bluetooth-Stick anschließen und unter Sensoren als Bluetooth-Adapter wählen (getestet: TP-Link UB500) oder einen anderen Pulsgurt nutzen, etwa einen Wahoo TICKR."
+#~ msgid ""
+#~ "The Garmin HRM-Pro does not connect to this computer's Bluetooth chip "
+#~ "({chip}). It is found, but the connection never completes; range and "
+#~ "battery are not the cause. Remedy: plug in a USB Bluetooth dongle and "
+#~ "select it as the Bluetooth adapter under Sensors (tested: TP-Link UB500), "
+#~ "or use another heart rate strap such as a Wahoo TICKR."
+#~ msgstr ""
+#~ "Der Garmin HRM-Pro verbindet sich nicht mit dem Bluetooth-Chip dieses "
+#~ "Rechners ({chip}). Er wird zwar gefunden, die Verbindung kommt aber nie "
+#~ "zustande; an Reichweite oder Batterie liegt das nicht. Abhilfe: einen USB-"
+#~ "Bluetooth-Stick anschließen und unter Sensoren als Bluetooth-Adapter "
+#~ "wählen (getestet: TP-Link UB500) oder einen anderen Pulsgurt nutzen, etwa "
+#~ "einen Wahoo TICKR."
 
 #, python-brace-format
-#~ msgid "Does not connect to this Bluetooth chip ({chip}). Remedy: USB Bluetooth dongle"
-#~ msgstr "Verbindet sich nicht mit diesem Bluetooth-Chip ({chip}). Abhilfe: USB-Bluetooth-Stick"
+#~ msgid ""
+#~ "Does not connect to this Bluetooth chip ({chip}). Remedy: USB Bluetooth "
+#~ "dongle"
+#~ msgstr ""
+#~ "Verbindet sich nicht mit diesem Bluetooth-Chip ({chip}). Abhilfe: USB-"
+#~ "Bluetooth-Stick"

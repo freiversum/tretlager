@@ -97,6 +97,9 @@ Pulsgurt.
   stärker, auch in der Ebene.
 - **Workouts**: Im ERG-Modus gibt Zwift die Leistung selbst vor. Das Schalten ruht, bis Zwift die
   Rolle wieder nach der Strecke steuert.
+- **Schaltimpuls**: Manche Trainer, darunter der KICKR, fahren eine neue Steigung über etwa zwei
+  Sekunden an. Mit *Schaltimpuls* übertreibt Tretlager jeden Schaltvorgang eine Sekunde lang, so
+  kommt der neue Widerstand schneller an.
 - **Ganganzeige**: Zwift zeigt den virtuellen Gang nicht. Unter Plasma blendet Tretlager ihn
   während der Fahrt über dem Zwift-Fenster ein, links unter Zwifts Leistungsanzeige. Andere
   Positionen: Seite *Schalten*, *Anzeige*.

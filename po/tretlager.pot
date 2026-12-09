@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:56+0100\n"
+"POT-Creation-Date: 2026-12-09 13:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2607,52 +2607,52 @@ msgstr ""
 msgid "Listen"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:400
+#: tretlager/kde/qml/ShiftingPage.qml:403
 msgid "Harder"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:401
+#: tretlager/kde/qml/ShiftingPage.qml:404
 msgid "Easier"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:402
+#: tretlager/kde/qml/ShiftingPage.qml:405
 msgid "Three harder"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:403
+#: tretlager/kde/qml/ShiftingPage.qml:406
 msgid "Three easier"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:408
+#: tretlager/kde/qml/ShiftingPage.qml:412
 msgid "Set up the Di2"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:412
+#: tretlager/kde/qml/ShiftingPage.qml:416
 msgid "1. Assign D-Fly channels"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:413
+#: tretlager/kde/qml/ShiftingPage.qml:417
 msgid ""
 "In Shimano's E-TUBE app, assign the extra buttons on top of the levers to D-"
 "Fly channels: left channel 1, right channel 2. The shift paddles keep "
 "shifting the real derailleur."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:414
+#: tretlager/kde/qml/ShiftingPage.qml:418
 msgid "2. Close E-TUBE and the bike computer"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:415
+#: tretlager/kde/qml/ShiftingPage.qml:419
 msgid ""
 "The derailleur accepts only a few connections. Disconnect E-TUBE and, if "
 "needed, the bike computer before searching."
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:416
+#: tretlager/kde/qml/ShiftingPage.qml:420
 msgid "3. Chain on the middle"
 msgstr ""
 
-#: tretlager/kde/qml/ShiftingPage.qml:417
+#: tretlager/kde/qml/ShiftingPage.qml:421
 msgid ""
 "Shift the real chain to the gear entered under “Feel” and leave it there "
 "during the ride."

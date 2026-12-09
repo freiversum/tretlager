@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tretlager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:56+0100\n"
+"POT-Creation-Date: 2026-12-09 13:57+0100\n"
 "PO-Revision-Date: 2026-10-31 17:00+0100\n"
 "Last-Translator: Christoph Langner <mail@christoph-langner.de>\n"
 "Language-Team: German\n"
@@ -2891,7 +2891,8 @@ msgstr "Geräusch beim Schalten"
 
 #: tretlager/kde/qml/ShiftingPage.qml:361
 msgid "A derailleur sound on the active audio output, also during the ride"
-msgstr "Ein Schaltwerk-Geräusch über das aktive Audiogerät, auch während der Fahrt"
+msgstr ""
+"Ein Schaltwerk-Geräusch über das aktive Audiogerät, auch während der Fahrt"
 
 #: tretlager/kde/qml/ShiftingPage.qml:362
 msgid "Not available: Qt Multimedia is missing"
@@ -2906,31 +2907,31 @@ msgstr "Lautstärke"
 msgid "Listen"
 msgstr "Anhören"
 
-#: tretlager/kde/qml/ShiftingPage.qml:400
+#: tretlager/kde/qml/ShiftingPage.qml:403
 msgid "Harder"
 msgstr "Schwerer"
 
-#: tretlager/kde/qml/ShiftingPage.qml:401
+#: tretlager/kde/qml/ShiftingPage.qml:404
 msgid "Easier"
 msgstr "Leichter"
 
-#: tretlager/kde/qml/ShiftingPage.qml:402
+#: tretlager/kde/qml/ShiftingPage.qml:405
 msgid "Three harder"
 msgstr "Drei schwerer"
 
-#: tretlager/kde/qml/ShiftingPage.qml:403
+#: tretlager/kde/qml/ShiftingPage.qml:406
 msgid "Three easier"
 msgstr "Drei leichter"
 
-#: tretlager/kde/qml/ShiftingPage.qml:408
+#: tretlager/kde/qml/ShiftingPage.qml:412
 msgid "Set up the Di2"
 msgstr "Di2 einrichten"
 
-#: tretlager/kde/qml/ShiftingPage.qml:412
+#: tretlager/kde/qml/ShiftingPage.qml:416
 msgid "1. Assign D-Fly channels"
 msgstr "1. D-Fly-Kanäle belegen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:413
+#: tretlager/kde/qml/ShiftingPage.qml:417
 msgid ""
 "In Shimano's E-TUBE app, assign the extra buttons on top of the levers to D-"
 "Fly channels: left channel 1, right channel 2. The shift paddles keep "
@@ -2940,11 +2941,11 @@ msgstr ""
 "Kanäle: links Kanal 1, rechts Kanal 2. Die Schaltwippen schalten weiter das "
 "echte Schaltwerk."
 
-#: tretlager/kde/qml/ShiftingPage.qml:414
+#: tretlager/kde/qml/ShiftingPage.qml:418
 msgid "2. Close E-TUBE and the bike computer"
 msgstr "2. E-TUBE und Radcomputer trennen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:415
+#: tretlager/kde/qml/ShiftingPage.qml:419
 msgid ""
 "The derailleur accepts only a few connections. Disconnect E-TUBE and, if "
 "needed, the bike computer before searching."
@@ -2952,11 +2953,11 @@ msgstr ""
 "Das Schaltwerk nimmt nur wenige Verbindungen an. Trenne vor der Suche E-TUBE "
 "und, falls nötig, den Radcomputer."
 
-#: tretlager/kde/qml/ShiftingPage.qml:416
+#: tretlager/kde/qml/ShiftingPage.qml:420
 msgid "3. Chain on the middle"
 msgstr "3. Kette in die Mitte"
 
-#: tretlager/kde/qml/ShiftingPage.qml:417
+#: tretlager/kde/qml/ShiftingPage.qml:421
 msgid ""
 "Shift the real chain to the gear entered under “Feel” and leave it there "
 "during the ride."

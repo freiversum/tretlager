@@ -391,16 +391,20 @@ ColumnsPage {
             FormCard.AbstractFormDelegate {
                 enabled: sp.sh.soundAvailable === true
                 background: null
-                contentItem: RowLayout {
+                contentItem: ColumnLayout {
                     spacing: Kirigami.Units.smallSpacing
                     Controls.Label {
                         text: i18n("Listen")
                         Layout.fillWidth: true
                     }
-                    Controls.Button { text: i18n("Harder"); onClicked: backend.playShiftSound("up-1") }
-                    Controls.Button { text: i18n("Easier"); onClicked: backend.playShiftSound("down-1") }
-                    Controls.Button { text: i18n("Three harder"); onClicked: backend.playShiftSound("up-3") }
-                    Controls.Button { text: i18n("Three easier"); onClicked: backend.playShiftSound("down-3") }
+                    Flow {
+                        Layout.fillWidth: true
+                        spacing: Kirigami.Units.smallSpacing
+                        Controls.Button { text: i18n("Harder"); onClicked: backend.playShiftSound("up-1") }
+                        Controls.Button { text: i18n("Easier"); onClicked: backend.playShiftSound("down-1") }
+                        Controls.Button { text: i18n("Three harder"); onClicked: backend.playShiftSound("up-3") }
+                        Controls.Button { text: i18n("Three easier"); onClicked: backend.playShiftSound("down-3") }
+                    }
                 }
             }
         },

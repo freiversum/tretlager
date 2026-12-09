@@ -250,6 +250,9 @@ class ShiftHooks:
     def presses(self, device: "BridgedDevice", presses: list[tuple[int, str]]) -> None:
         pass
 
+    def trainer_data(self, device: "BridgedDevice", values: dict) -> None:
+        pass
+
 
 class BridgedDevice:
     """Connects a BLE device and mirrors its standard services over DIRCON.
@@ -594,6 +597,7 @@ class BridgedDevice:
                 self.values_at = time.monotonic()
             except Exception:
                 return
+            self.hooks.trainer_data(self, decoded)
             if char_uuid == gatt.INDOOR_BIKE_DATA and "speed_kmh" in decoded:
                 self.hooks.speed(self, decoded["speed_kmh"])
 

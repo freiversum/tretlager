@@ -65,7 +65,7 @@ def collect_files(prefix: Path | None = None, state_dir: Path | None = None,
     """Name in the ZIP → file on disk (only files that exist)."""
     state_dir = state_dir or paths.STATE
     files: dict[str, Path] = {}
-    for name in ("tretlager.log", "tretlager.log.1", "bridge.log", "bridge.log.1", "zwift-wine.log",
+    for name in ("tretlager.log", "tretlager.log.1", "bridge.log", "bridge.log.1", "shift-trace.log", "zwift-wine.log",
                  "zwift-wine.old.log", "state.json"):
         files[f"tretlager/{name}"] = state_dir / name
     if bridge_config is None:

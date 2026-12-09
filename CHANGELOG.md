@@ -17,6 +17,9 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   Zwift's power panel (where Zwift's HUD leaves room) or in a chosen corner, placed and kept on top by a KWin script; it follows the bridge's new `GearChanged`
   D-Bus signal without polling.
 - Bridge D-Bus methods `Shift` and `SetShifting`, shifting state in the status JSON.
+- `shift-trace.log` next to `bridge.log`: for every shift press the milliseconds until the bridge
+  sends the new gradient, until the trainer acknowledges it, and the trainer's power, cadence
+  and speed for six seconds afterwards. Part of the diagnostics report.
 - *Voice chat*: speak a sentence during the ride and it goes to the riders nearby. whisper.cpp
   recognises it on the computer (model `base` or `small`, downloaded once with pinned checksums),
   the text stands over the Zwift window for 3 or 5 seconds and is then sent over the Companion link

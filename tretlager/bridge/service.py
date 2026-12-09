@@ -26,6 +26,8 @@ from . import device
 from .device import BridgedDevice, ShiftHooks, connect_lock
 from .mdns import Announcer
 from .shifting import Shifter, ShiftingConfig
+from .shifttrace import ShiftTrace
+from ..core import paths
 
 log = logging.getLogger(__name__)
 
@@ -46,6 +48,8 @@ class _Hooks(ShiftHooks):
         out = shifter.rewrite(data)
         if out is not data:
             shifter.sent_at = time.monotonic()
+            self.bridge.trace.event(f"Zwift grade {shifter.sim[1] / 100:g} %, sent {shifter.sent_grade:.2f} %"
+                                    if shifter.sim and shifter.sent_grade is not None else "Zwift write rewritten")
         if (shifter.erg, shifter.sim is None) != before:
             self.bridge.gear_changed()
         return out
@@ -57,9 +61,14 @@ class _Hooks(ShiftHooks):
         if self.bridge.shifter.needs_resend(time.monotonic()):
             self.bridge.send_grade()
 
+    def trainer_data(self, dev: BridgedDevice, values: dict) -> None:
+        if dev.cfg.role == "trainer":
+            self.bridge.trace.sample(values)
+
     def presses(self, dev: BridgedDevice, presses: list) -> None:
         for channel, kind in presses:
             log.info("shifter: channel %d %s press", channel, kind)
+            self.bridge.trace.press(channel, kind)
             if self.bridge.shifter.command(channel) == "dictate":
                 self.bridge.ButtonPressed("dictate")   # voice chat in the interface, also without shifting
                 continue
@@ -84,6 +93,7 @@ class Bridge(ServiceInterface):
         self.others: list[dict] = []  # other devices connected through the adapter (headphones)
         self.shifter = Shifter(ShiftingConfig.from_dict(self.config.shifting))
         self.hooks = _Hooks(self)
+        self.trace = ShiftTrace(paths.STATE / "shift-trace.log")
         self._send_wanted = asyncio.Event()
         self._sender: asyncio.Task | None = None
 
@@ -164,6 +174,7 @@ class Bridge(ServiceInterface):
     def shift(self, delta: int) -> None:
         if self.shifter.shift(delta):
             log.info("gear %d of %d", self.shifter.gear, self.shifter.gears)
+            self.trace.event(f"gear {self.shifter.gear}" + ("" if self.shifter.active else " (not sent: shifting idle or ERG)"))
             if self.shifter.active:
                 self.send_grade()
         self.gear_changed()
@@ -190,7 +201,10 @@ class Bridge(ServiceInterface):
                 return
             data = self.shifter.encode()
             self.shifter.sent_at = time.monotonic()
-            if await trainer.write_own(gatt.FTMS_CONTROL_POINT, data):
+            self.trace.event(f"sent grade {self.shifter.sent_grade:.2f} %")
+            answer = await trainer.write_own(gatt.FTMS_CONTROL_POINT, data)
+            self.trace.event("trainer ack" if answer else "no ack from trainer")
+            if answer:
                 log.debug("grade %.2f %% for gear %d sent", self.shifter.sent_grade, self.shifter.gear)
 
     def _status_json(self) -> str:

@@ -342,6 +342,7 @@ Implementation in milestones (core Python `tretlager/core`, UI PySide6 + Kirigam
       presses on channels 1/2 (±1/±3), KICKR takes the rewritten grades, Zwift sees none of the bridge's own answers
 - [x] Gear display: default position on the left below Zwift's power panel (top right covered the minimap)
 - [ ] Feel in high gears on a real ride (speed > 0; so far only checked at standstill)
+- [ ] Shifting feels slow (Christoph, 2026-12-09): measure with `shift-trace.log` (press → sent → ack → power), then decide (e.g. a short overshoot if the KICKR smooths grade changes)
 - [ ] Gear display also shows on Zwift's home screen: hide it outside a ride?
 - [ ] Other button sources (keyboard, watch, Zwift Click)
 - [x] Research Zwift's own virtual shifting through the bridge (docs/zwift-native-shifting.md, 2026-12-07): blocked, Zwift wants the controller over Bluetooth

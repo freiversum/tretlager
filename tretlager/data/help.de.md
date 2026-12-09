@@ -100,6 +100,9 @@ Pulsgurt.
 - **Schaltimpuls**: Manche Trainer, darunter der KICKR, fahren eine neue Steigung über etwa zwei
   Sekunden an. Mit *Schaltimpuls* übertreibt Tretlager jeden Schaltvorgang eine Sekunde lang, so
   kommt der neue Widerstand schneller an.
+- **Schaltgeräusch**: Bei jedem Schaltvorgang spielt Tretlager ein kurzes Schaltwerk-Geräusch über
+  das aktive Audiogerät: Schwerer klingt anders als leichter, ein langer Druck spielt drei
+  Schaltvorgänge. Ausschalten und Lautstärke auf der Seite *Schalten*.
 - **Ganganzeige**: Zwift zeigt den virtuellen Gang nicht. Unter Plasma blendet Tretlager ihn
   während der Fahrt über dem Zwift-Fenster ein, links unter Zwifts Leistungsanzeige. Andere
   Positionen: Seite *Schalten*, *Anzeige*.

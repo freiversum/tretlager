@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tretlager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:26+0100\n"
+"POT-Creation-Date: 2026-12-09 13:56+0100\n"
 "PO-Revision-Date: 2026-10-31 17:00+0100\n"
 "Last-Translator: Christoph Langner <mail@christoph-langner.de>\n"
 "Language-Team: German\n"
@@ -151,7 +151,7 @@ msgstr "Zwift starten"
 msgid "Adjusting the window"
 msgstr "Fenster anpassen"
 
-#: tretlager/core/launch.py:235 tretlager/kde/app.py:983
+#: tretlager/core/launch.py:235 tretlager/kde/app.py:1003
 msgid "Zwift is running"
 msgstr "Zwift läuft"
 
@@ -785,41 +785,41 @@ msgstr ""
 "Die Programmbibliotheken passen nicht zur installierten KDE-Laufzeit. Bitte "
 "Tretlager aktualisieren (flatpak update). Details im Protokoll."
 
-#: tretlager/kde/app.py:144
+#: tretlager/kde/app.py:145
 msgid "Requesting permission…"
 msgstr "Berechtigung anfragen …"
 
-#: tretlager/kde/app.py:164
+#: tretlager/kde/app.py:165
 #, python-brace-format
 msgid "Done: {wine}"
 msgstr "Fertig: {wine}"
 
-#: tretlager/kde/app.py:166
+#: tretlager/kde/app.py:167
 msgid "Unknown error"
 msgstr "Unbekannter Fehler"
 
-#: tretlager/kde/app.py:170
+#: tretlager/kde/app.py:171
 #, python-brace-format
 msgid "Helper exited with code {code}"
 msgstr "Helfer beendet mit Code {code}"
 
-#: tretlager/kde/app.py:427
+#: tretlager/kde/app.py:428
 msgid "Voice chat message to Zwift"
 msgstr "Sprachnachricht an Zwift"
 
-#: tretlager/kde/app.py:785
+#: tretlager/kde/app.py:805
 msgid "Power source changed: AC"
 msgstr "Stromversorgung gewechselt: Netz"
 
-#: tretlager/kde/app.py:785
+#: tretlager/kde/app.py:805
 msgid "Power source changed: battery"
 msgstr "Stromversorgung gewechselt: Akku"
 
-#: tretlager/kde/app.py:787
+#: tretlager/kde/app.py:807
 msgid "Power source changed"
 msgstr "Stromversorgung gewechselt"
 
-#: tretlager/kde/app.py:788
+#: tretlager/kde/app.py:808
 msgid ""
 "Switching between AC and battery can upset the NVIDIA driver. If Zwift "
 "hangs, close it with Alt+F4 and restart it with the power adapter connected."
@@ -827,7 +827,7 @@ msgstr ""
 "Der Wechsel zwischen Netz und Akku kann den NVIDIA-Treiber stören. Hängt "
 "Zwift, Zwift mit Alt+F4 beenden und mit angeschlossenem Netzteil neu starten."
 
-#: tretlager/kde/app.py:817
+#: tretlager/kde/app.py:837
 msgid ""
 "GNU General Public License, version 3 or later: https://www.gnu.org/licenses/"
 "gpl-3.0.html"
@@ -835,81 +835,81 @@ msgstr ""
 "GNU General Public License, Version 3 oder später: https://www.gnu.org/"
 "licenses/gpl-3.0.html"
 
-#: tretlager/kde/app.py:834
+#: tretlager/kde/app.py:854
 msgid "Sensor bridge restarted after an update"
 msgstr "Sensor-Bridge nach Update neu gestartet"
 
-#: tretlager/kde/app.py:876
+#: tretlager/kde/app.py:896
 msgid "Zwift ride"
 msgstr "Zwift-Fahrt"
 
-#: tretlager/kde/app.py:914
+#: tretlager/kde/app.py:934
 msgid "Zwift has not saved anything there yet"
 msgstr "Zwift hat dort noch nichts gespeichert"
 
-#: tretlager/kde/app.py:935
+#: tretlager/kde/app.py:955
 msgid "valid"
 msgstr "gültig"
 
-#: tretlager/kde/app.py:935
+#: tretlager/kde/app.py:955
 msgid "renewed at start"
 msgstr "wird beim Start erneuert"
 
-#: tretlager/kde/app.py:936
+#: tretlager/kde/app.py:956
 msgid "expired – please sign in again"
 msgstr "abgelaufen – bitte neu anmelden"
 
-#: tretlager/kde/app.py:937
+#: tretlager/kde/app.py:957
 msgid "not signed in"
 msgstr "nicht angemeldet"
 
-#: tretlager/kde/app.py:940
+#: tretlager/kde/app.py:960
 #, python-brace-format
 msgid ", renewal for {n} more day"
 msgid_plural ", renewal for {n} more days"
 msgstr[0] ", Erneuerung noch {n} Tag"
 msgstr[1] ", Erneuerung noch {n} Tage"
 
-#: tretlager/kde/app.py:959
+#: tretlager/kde/app.py:979
 msgid "Preparing the start"
 msgstr "Start vorbereiten"
 
-#: tretlager/kde/app.py:980
+#: tretlager/kde/app.py:1000
 #, python-brace-format
 msgid "Unexpected error ({name})"
 msgstr "Unerwarteter Fehler ({name})"
 
-#: tretlager/kde/app.py:1002
+#: tretlager/kde/app.py:1022
 #, python-brace-format
 msgid "{version} kept as the proven Wine version"
 msgstr "{version} als bewährte Wine-Version aufbewahrt"
 
-#: tretlager/kde/app.py:1005
+#: tretlager/kde/app.py:1025
 msgid "Zwift closed"
 msgstr "Zwift beendet"
 
-#: tretlager/kde/app.py:1024
+#: tretlager/kde/app.py:1044
 msgid "Could not handle Zwift's photos and clips"
 msgstr "Zwifts Fotos und Clips konnten nicht verarbeitet werden"
 
-#: tretlager/kde/app.py:1030
+#: tretlager/kde/app.py:1050
 #, python-brace-format
 msgid ""
 "Moved {photos} photos and {clips} clips to your Pictures and Videos folders"
 msgstr ""
 "{photos} Fotos und {clips} Clips in die Ordner Bilder und Videos verschoben"
 
-#: tretlager/kde/app.py:1031
+#: tretlager/kde/app.py:1051
 #, python-brace-format
 msgid "Moved {photos} photos and {clips} clips to the trash"
 msgstr "{photos} Fotos und {clips} Clips in den Papierkorb verschoben"
 
-#: tretlager/kde/app.py:1039
+#: tretlager/kde/app.py:1059
 #, python-brace-format
 msgid "NVIDIA driver reported {errors}"
 msgstr "NVIDIA-Treiber meldete {errors}"
 
-#: tretlager/kde/app.py:1099
+#: tretlager/kde/app.py:1119
 #, python-brace-format
 msgid "Could not save the error report ({name})."
 msgstr "Der Fehlerbericht konnte nicht gespeichert werden ({name})."
@@ -1350,17 +1350,17 @@ msgid "Found, reading the sensor…"
 msgstr "Gefunden, Sensor wird ausgelesen …"
 
 #: tretlager/kde/qml/DeviceDelegate.qml:45
-#: tretlager/kde/qml/ShiftingPage.qml:35
+#: tretlager/kde/qml/ShiftingPage.qml:36
 msgid "Disconnected, trying again"
 msgstr "Getrennt, neuer Versuch folgt"
 
 #: tretlager/kde/qml/DeviceDelegate.qml:46
-#: tretlager/kde/qml/ShiftingPage.qml:33
+#: tretlager/kde/qml/ShiftingPage.qml:34
 msgid "Unreachable"
 msgstr "Nicht erreichbar"
 
 #: tretlager/kde/qml/DeviceDelegate.qml:47
-#: tretlager/kde/qml/ShiftingPage.qml:32
+#: tretlager/kde/qml/ShiftingPage.qml:33
 msgid "Paused"
 msgstr "Pausiert"
 
@@ -1406,12 +1406,12 @@ msgid "In Zwift: %1"
 msgstr "In Zwift: %1"
 
 #: tretlager/kde/qml/DeviceDelegate.qml:201
-#: tretlager/kde/qml/ShiftingPage.qml:195
+#: tretlager/kde/qml/ShiftingPage.qml:196
 msgid "Resume"
 msgstr "Fortsetzen"
 
 #: tretlager/kde/qml/DeviceDelegate.qml:201
-#: tretlager/kde/qml/ShiftingPage.qml:195
+#: tretlager/kde/qml/ShiftingPage.qml:196
 msgid "Pause"
 msgstr "Pausieren"
 
@@ -1519,7 +1519,7 @@ msgstr "Zur Übersicht"
 msgid "Gear"
 msgstr "Gang"
 
-#: tretlager/kde/qml/GearOverlay.qml:56 tretlager/kde/qml/ShiftingPage.qml:155
+#: tretlager/kde/qml/GearOverlay.qml:56 tretlager/kde/qml/ShiftingPage.qml:156
 msgid "ERG"
 msgstr "ERG"
 
@@ -2096,7 +2096,7 @@ msgid "Tretlager"
 msgstr "Tretlager"
 
 #: tretlager/kde/qml/Main.qml:66 tretlager/kde/qml/ShiftingPage.qml:12
-#: tretlager/kde/qml/ShiftingPage.qml:68
+#: tretlager/kde/qml/ShiftingPage.qml:69
 msgid "Shifting"
 msgstr "Schalten"
 
@@ -2375,7 +2375,7 @@ msgstr ""
 "Pedale treten, damit der Trainer aufwacht; ein Pulsgurt sendet nur mit "
 "Hautkontakt."
 
-#: tretlager/kde/qml/SensorsPage.qml:114 tretlager/kde/qml/ShiftingPage.qml:215
+#: tretlager/kde/qml/SensorsPage.qml:114 tretlager/kde/qml/ShiftingPage.qml:216
 msgid "Searching…"
 msgstr "Suche läuft …"
 
@@ -2383,7 +2383,7 @@ msgstr "Suche läuft …"
 msgid "Search for sensors"
 msgstr "Nach Sensoren suchen"
 
-#: tretlager/kde/qml/SensorsPage.qml:115 tretlager/kde/qml/ShiftingPage.qml:216
+#: tretlager/kde/qml/SensorsPage.qml:115 tretlager/kde/qml/ShiftingPage.qml:217
 msgid "Turn on the sensor bridge for this."
 msgstr "Dazu die Sensor-Bridge einschalten."
 
@@ -2399,11 +2399,11 @@ msgstr "Trainer aufwecken, Gurt anlegen und erneut suchen."
 msgid "%1 · signal %2"
 msgstr "%1 · Signal %2"
 
-#: tretlager/kde/qml/SensorsPage.qml:142 tretlager/kde/qml/ShiftingPage.qml:237
+#: tretlager/kde/qml/SensorsPage.qml:142 tretlager/kde/qml/ShiftingPage.qml:238
 msgid "Paired"
 msgstr "Gekoppelt"
 
-#: tretlager/kde/qml/SensorsPage.qml:142 tretlager/kde/qml/ShiftingPage.qml:237
+#: tretlager/kde/qml/SensorsPage.qml:142 tretlager/kde/qml/ShiftingPage.qml:238
 msgid "Add"
 msgstr "Hinzufügen"
 
@@ -2602,27 +2602,27 @@ msgstr ""
 msgid "Skip"
 msgstr "Überspringen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:24
+#: tretlager/kde/qml/ShiftingPage.qml:25
 msgid "%1 %"
 msgstr "%1 %"
 
-#: tretlager/kde/qml/ShiftingPage.qml:29
+#: tretlager/kde/qml/ShiftingPage.qml:30
 msgid "Connected – press a button to try"
 msgstr "Verbunden – zum Ausprobieren einen Taster drücken"
 
-#: tretlager/kde/qml/ShiftingPage.qml:30
+#: tretlager/kde/qml/ShiftingPage.qml:31
 msgid "Searching – press a button so the derailleur wakes up"
 msgstr "Suche läuft – einen Taster drücken, damit das Schaltwerk aufwacht"
 
-#: tretlager/kde/qml/ShiftingPage.qml:31
+#: tretlager/kde/qml/ShiftingPage.qml:32
 msgid "Found, connecting…"
 msgstr "Gefunden, verbinde …"
 
-#: tretlager/kde/qml/ShiftingPage.qml:42 tretlager/kde/qml/ShiftingPage.qml:71
+#: tretlager/kde/qml/ShiftingPage.qml:43 tretlager/kde/qml/ShiftingPage.qml:72
 msgid "Virtual shifting"
 msgstr "Virtuelles Schalten"
 
-#: tretlager/kde/qml/ShiftingPage.qml:43
+#: tretlager/kde/qml/ShiftingPage.qml:44
 msgid ""
 "Leave the chain on one gear. The buttons of your Shimano Di2 shift virtual "
 "gears, and Tretlager has the trainer brake as hard as the road in that gear "
@@ -2632,7 +2632,7 @@ msgstr ""
 "virtuelle Gänge, und Tretlager lässt die Rolle so stark bremsen, wie es die "
 "Straße in diesem Gang täte. Zwift selbst merkt davon nichts."
 
-#: tretlager/kde/qml/ShiftingPage.qml:49
+#: tretlager/kde/qml/ShiftingPage.qml:50
 msgid ""
 "Virtual shifting needs Tretlager's sensor bridge. The sensors currently come "
 "through the Zwift Companion app (Sensors page)."
@@ -2640,11 +2640,11 @@ msgstr ""
 "Virtuelles Schalten braucht die Sensor-Brücke von Tretlager. Die Sensoren "
 "kommen gerade über die Zwift-Companion-App (Seite „Sensoren“)."
 
-#: tretlager/kde/qml/ShiftingPage.qml:54
+#: tretlager/kde/qml/ShiftingPage.qml:55
 msgid "Turn on the sensor bridge on the Sensors page."
 msgstr "Schalte die Sensor-Brücke auf der Seite „Sensoren“ ein."
 
-#: tretlager/kde/qml/ShiftingPage.qml:59
+#: tretlager/kde/qml/ShiftingPage.qml:60
 msgid ""
 "No smart trainer is paired. Shifting only changes the resistance of a "
 "trainer with FTMS."
@@ -2652,7 +2652,7 @@ msgstr ""
 "Es ist kein Smart-Trainer gekoppelt. Schalten ändert nur den Widerstand "
 "einer Rolle mit FTMS."
 
-#: tretlager/kde/qml/ShiftingPage.qml:64
+#: tretlager/kde/qml/ShiftingPage.qml:65
 msgid ""
 "Zwift sets a target power right now (workout or ERG mode). Shifting rests "
 "until Zwift drives the trainer with the road again."
@@ -2660,48 +2660,48 @@ msgstr ""
 "Zwift gibt gerade eine Zielleistung vor (Workout oder ERG-Modus). Das "
 "Schalten ruht, bis Zwift die Rolle wieder nach der Strecke steuert."
 
-#: tretlager/kde/qml/ShiftingPage.qml:72
+#: tretlager/kde/qml/ShiftingPage.qml:73
 msgid "The buttons shift virtual gears; the chain stays on %1 × %2."
 msgstr "Die Taster schalten virtuelle Gänge, die Kette bleibt auf %1 × %2."
 
-#: tretlager/kde/qml/ShiftingPage.qml:73
+#: tretlager/kde/qml/ShiftingPage.qml:74
 msgid "Off – the trainer gets Zwift's gradient unchanged"
 msgstr "Aus – die Rolle bekommt Zwifts Steigung unverändert"
 
-#: tretlager/kde/qml/ShiftingPage.qml:90 tretlager/kde/qml/ShiftingPage.qml:91
+#: tretlager/kde/qml/ShiftingPage.qml:91 tretlager/kde/qml/ShiftingPage.qml:92
 msgid "Easier gear"
 msgstr "Leichterer Gang"
 
-#: tretlager/kde/qml/ShiftingPage.qml:106
+#: tretlager/kde/qml/ShiftingPage.qml:107
 msgid "of %1 · %2"
 msgstr "von %1 · %2"
 
-#: tretlager/kde/qml/ShiftingPage.qml:115
 #: tretlager/kde/qml/ShiftingPage.qml:116
+#: tretlager/kde/qml/ShiftingPage.qml:117
 msgid "Harder gear"
 msgstr "Schwererer Gang"
 
-#: tretlager/kde/qml/ShiftingPage.qml:154
+#: tretlager/kde/qml/ShiftingPage.qml:155
 msgid "Gradient from Zwift"
 msgstr "Steigung von Zwift"
 
-#: tretlager/kde/qml/ShiftingPage.qml:155
+#: tretlager/kde/qml/ShiftingPage.qml:156
 msgid "to the trainer"
 msgstr "an die Rolle"
 
-#: tretlager/kde/qml/ShiftingPage.qml:156
+#: tretlager/kde/qml/ShiftingPage.qml:157
 msgid "%1 km/h"
 msgstr "%1 km/h"
 
-#: tretlager/kde/qml/ShiftingPage.qml:156
+#: tretlager/kde/qml/ShiftingPage.qml:157
 msgid "speed of the trainer"
 msgstr "Tempo laut Rolle"
 
-#: tretlager/kde/qml/ShiftingPage.qml:171
+#: tretlager/kde/qml/ShiftingPage.qml:172
 msgid "Shift buttons"
 msgstr "Schalttaster"
 
-#: tretlager/kde/qml/ShiftingPage.qml:173
+#: tretlager/kde/qml/ShiftingPage.qml:174
 msgid ""
 "Tretlager reads the buttons of a wireless Shimano Di2 (12-speed, e.g. 105, "
 "Ultegra, Dura-Ace) through the rear derailleur. The buttons must be assigned "
@@ -2711,27 +2711,27 @@ msgstr ""
 "Ultegra, Dura-Ace) über das Schaltwerk. Die Taster müssen in Shimanos App E-"
 "TUBE auf D-Fly-Kanäle gelegt sein."
 
-#: tretlager/kde/qml/ShiftingPage.qml:191
+#: tretlager/kde/qml/ShiftingPage.qml:192
 msgid "last: channel %1"
 msgstr "zuletzt: Kanal %1"
 
-#: tretlager/kde/qml/ShiftingPage.qml:203
+#: tretlager/kde/qml/ShiftingPage.qml:204
 msgid "Remove"
 msgstr "Entfernen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:215
+#: tretlager/kde/qml/ShiftingPage.qml:216
 msgid "Search for Di2"
 msgstr "Di2 suchen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:216
+#: tretlager/kde/qml/ShiftingPage.qml:217
 msgid "Press a shift button first so the derailleur wakes up."
 msgstr "Vorher einen Schalttaster drücken, damit das Schaltwerk aufwacht."
 
-#: tretlager/kde/qml/ShiftingPage.qml:225
+#: tretlager/kde/qml/ShiftingPage.qml:226
 msgid "No Di2 found"
 msgstr "Keine Di2 gefunden"
 
-#: tretlager/kde/qml/ShiftingPage.qml:226
+#: tretlager/kde/qml/ShiftingPage.qml:227
 msgid ""
 "Press a shift button and search again. A Di2 connected to a bike computer or "
 "the E-TUBE app is not visible to other devices."
@@ -2739,43 +2739,43 @@ msgstr ""
 "Einen Schalttaster drücken und erneut suchen. Ist die Di2 mit einem "
 "Radcomputer oder der App E-TUBE verbunden, sehen andere Geräte sie nicht."
 
-#: tretlager/kde/qml/ShiftingPage.qml:234
+#: tretlager/kde/qml/ShiftingPage.qml:235
 msgid "Shimano Di2 · signal %1 dBm"
 msgstr "Shimano Di2 · Signal %1 dBm"
 
-#: tretlager/kde/qml/ShiftingPage.qml:246
+#: tretlager/kde/qml/ShiftingPage.qml:247
 msgid "Button assignment"
 msgstr "Tastenbelegung"
 
-#: tretlager/kde/qml/ShiftingPage.qml:259
+#: tretlager/kde/qml/ShiftingPage.qml:260
 msgid "D-Fly channel %1"
 msgstr "D-Fly-Kanal %1"
 
-#: tretlager/kde/qml/ShiftingPage.qml:260
+#: tretlager/kde/qml/ShiftingPage.qml:261
 msgid "Hold: three gears at once"
 msgstr "Gedrückt halten: drei Gänge auf einmal"
 
-#: tretlager/kde/qml/ShiftingPage.qml:261
+#: tretlager/kde/qml/ShiftingPage.qml:262
 msgid "One gear easier"
 msgstr "Einen Gang leichter"
 
-#: tretlager/kde/qml/ShiftingPage.qml:261
+#: tretlager/kde/qml/ShiftingPage.qml:262
 msgid "One gear harder"
 msgstr "Einen Gang schwerer"
 
-#: tretlager/kde/qml/ShiftingPage.qml:261
+#: tretlager/kde/qml/ShiftingPage.qml:262
 msgid "Voice chat message"
 msgstr "Sprachnachricht"
 
-#: tretlager/kde/qml/ShiftingPage.qml:261
+#: tretlager/kde/qml/ShiftingPage.qml:262
 msgid "Nothing"
 msgstr "Nichts"
 
-#: tretlager/kde/qml/ShiftingPage.qml:272
+#: tretlager/kde/qml/ShiftingPage.qml:273
 msgid "Feel"
 msgstr "Schaltgefühl"
 
-#: tretlager/kde/qml/ShiftingPage.qml:274
+#: tretlager/kde/qml/ShiftingPage.qml:275
 msgid ""
 "For every gear Tretlager works out how much force the road would take at "
 "your speed and sends the matching gradient to the trainer. So shifting also "
@@ -2786,53 +2786,53 @@ msgstr ""
 "Schalten auch in der Ebene und bergab. Zwifts Trainer-Schwierigkeit gilt "
 "weiterhin."
 
-#: tretlager/kde/qml/ShiftingPage.qml:279
+#: tretlager/kde/qml/ShiftingPage.qml:280
 msgid "Gears"
 msgstr "Gänge"
 
-#: tretlager/kde/qml/ShiftingPage.qml:280
+#: tretlager/kde/qml/ShiftingPage.qml:281
 msgid "24 gears, spaced like a road cassette"
 msgstr "24 Gänge, abgestuft wie eine Straßenkassette"
 
-#: tretlager/kde/qml/ShiftingPage.qml:282
+#: tretlager/kde/qml/ShiftingPage.qml:283
 msgid "Standard (0.75–5.49)"
 msgstr "Standard (0,75–5,49)"
 
-#: tretlager/kde/qml/ShiftingPage.qml:282
+#: tretlager/kde/qml/ShiftingPage.qml:283
 msgid "Compact (1.00–4.00)"
 msgstr "Kompakt (1,00–4,00)"
 
-#: tretlager/kde/qml/ShiftingPage.qml:282
+#: tretlager/kde/qml/ShiftingPage.qml:283
 msgid "Wide (0.50–6.50)"
 msgstr "Weit (0,50–6,50)"
 
-#: tretlager/kde/qml/ShiftingPage.qml:290
+#: tretlager/kde/qml/ShiftingPage.qml:291
 msgid "Chainring on the trainer"
 msgstr "Kettenblatt auf der Rolle"
 
-#: tretlager/kde/qml/ShiftingPage.qml:299
+#: tretlager/kde/qml/ShiftingPage.qml:300
 msgid "Sprocket on the trainer"
 msgstr "Ritzel auf der Rolle"
 
-#: tretlager/kde/qml/ShiftingPage.qml:300
+#: tretlager/kde/qml/ShiftingPage.qml:301
 msgid "The chain stays here during the ride. Virtual gear %1 equals this gear."
 msgstr ""
 "Hier bleibt die Kette während der Fahrt. Der virtuelle Gang %1 entspricht "
 "diesem Gang."
 
-#: tretlager/kde/qml/ShiftingPage.qml:309
+#: tretlager/kde/qml/ShiftingPage.qml:310
 msgid "Weight of rider and bike (kg)"
 msgstr "Gewicht von Fahrer und Rad (kg)"
 
-#: tretlager/kde/qml/ShiftingPage.qml:310
+#: tretlager/kde/qml/ShiftingPage.qml:311
 msgid "As entered in Zwift, plus the bike"
 msgstr "Wie in Zwift eingetragen, plus Rad"
 
-#: tretlager/kde/qml/ShiftingPage.qml:318
+#: tretlager/kde/qml/ShiftingPage.qml:319
 msgid "Shift impulse"
 msgstr "Schaltimpuls"
 
-#: tretlager/kde/qml/ShiftingPage.qml:319
+#: tretlager/kde/qml/ShiftingPage.qml:320
 msgid ""
 "Briefly overdoes each shift so that the trainer reaches the new resistance "
 "sooner. For trainers that ease into a new gradient slowly, such as the KICKR."
@@ -2841,55 +2841,96 @@ msgstr ""
 "schneller erreicht. Für Trainer, die eine neue Steigung langsam anfahren, "
 "etwa den KICKR."
 
-#: tretlager/kde/qml/ShiftingPage.qml:335
+#: tretlager/kde/qml/ShiftingPage.qml:336
 msgid "Display"
 msgstr "Anzeige"
 
-#: tretlager/kde/qml/ShiftingPage.qml:338
+#: tretlager/kde/qml/ShiftingPage.qml:339
 msgid "Show the gear over Zwift"
 msgstr "Gang über Zwift einblenden"
 
-#: tretlager/kde/qml/ShiftingPage.qml:339
+#: tretlager/kde/qml/ShiftingPage.qml:340
 msgid "A small box over the Zwift window during the ride"
 msgstr "Ein kleines Feld über dem Zwift-Fenster während der Fahrt"
 
-#: tretlager/kde/qml/ShiftingPage.qml:340
+#: tretlager/kde/qml/ShiftingPage.qml:341
 msgid "Only on the Plasma desktop"
 msgstr "Nur unter Plasma"
 
-#: tretlager/kde/qml/ShiftingPage.qml:347
+#: tretlager/kde/qml/ShiftingPage.qml:348
 msgid "Position"
 msgstr "Position"
 
-#: tretlager/kde/qml/ShiftingPage.qml:349
+#: tretlager/kde/qml/ShiftingPage.qml:350
 msgid "Left, below the power"
 msgstr "Links unter der Leistung"
 
-#: tretlager/kde/qml/ShiftingPage.qml:349
+#: tretlager/kde/qml/ShiftingPage.qml:350
 msgid "Top right"
 msgstr "Oben rechts"
 
-#: tretlager/kde/qml/ShiftingPage.qml:349
+#: tretlager/kde/qml/ShiftingPage.qml:350
 msgid "Top left"
 msgstr "Oben links"
 
-#: tretlager/kde/qml/ShiftingPage.qml:349
+#: tretlager/kde/qml/ShiftingPage.qml:350
 msgid "Bottom right"
 msgstr "Unten rechts"
 
-#: tretlager/kde/qml/ShiftingPage.qml:349
+#: tretlager/kde/qml/ShiftingPage.qml:350
 msgid "Bottom left"
 msgstr "Unten links"
 
-#: tretlager/kde/qml/ShiftingPage.qml:356
+#: tretlager/kde/qml/ShiftingPage.qml:357
+msgid "Shift sound"
+msgstr "Schaltgeräusch"
+
+#: tretlager/kde/qml/ShiftingPage.qml:360
+msgid "Sound when shifting"
+msgstr "Geräusch beim Schalten"
+
+#: tretlager/kde/qml/ShiftingPage.qml:361
+msgid "A derailleur sound on the active audio output, also during the ride"
+msgstr "Ein Schaltwerk-Geräusch über das aktive Audiogerät, auch während der Fahrt"
+
+#: tretlager/kde/qml/ShiftingPage.qml:362
+msgid "Not available: Qt Multimedia is missing"
+msgstr "Nicht verfügbar: Qt Multimedia fehlt"
+
+#: tretlager/kde/qml/ShiftingPage.qml:374
+#: tretlager/kde/qml/ShiftingPage.qml:386
+msgid "Volume"
+msgstr "Lautstärke"
+
+#: tretlager/kde/qml/ShiftingPage.qml:397
+msgid "Listen"
+msgstr "Anhören"
+
+#: tretlager/kde/qml/ShiftingPage.qml:400
+msgid "Harder"
+msgstr "Schwerer"
+
+#: tretlager/kde/qml/ShiftingPage.qml:401
+msgid "Easier"
+msgstr "Leichter"
+
+#: tretlager/kde/qml/ShiftingPage.qml:402
+msgid "Three harder"
+msgstr "Drei schwerer"
+
+#: tretlager/kde/qml/ShiftingPage.qml:403
+msgid "Three easier"
+msgstr "Drei leichter"
+
+#: tretlager/kde/qml/ShiftingPage.qml:408
 msgid "Set up the Di2"
 msgstr "Di2 einrichten"
 
-#: tretlager/kde/qml/ShiftingPage.qml:360
+#: tretlager/kde/qml/ShiftingPage.qml:412
 msgid "1. Assign D-Fly channels"
 msgstr "1. D-Fly-Kanäle belegen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:361
+#: tretlager/kde/qml/ShiftingPage.qml:413
 msgid ""
 "In Shimano's E-TUBE app, assign the extra buttons on top of the levers to D-"
 "Fly channels: left channel 1, right channel 2. The shift paddles keep "
@@ -2899,11 +2940,11 @@ msgstr ""
 "Kanäle: links Kanal 1, rechts Kanal 2. Die Schaltwippen schalten weiter das "
 "echte Schaltwerk."
 
-#: tretlager/kde/qml/ShiftingPage.qml:362
+#: tretlager/kde/qml/ShiftingPage.qml:414
 msgid "2. Close E-TUBE and the bike computer"
 msgstr "2. E-TUBE und Radcomputer trennen"
 
-#: tretlager/kde/qml/ShiftingPage.qml:363
+#: tretlager/kde/qml/ShiftingPage.qml:415
 msgid ""
 "The derailleur accepts only a few connections. Disconnect E-TUBE and, if "
 "needed, the bike computer before searching."
@@ -2911,11 +2952,11 @@ msgstr ""
 "Das Schaltwerk nimmt nur wenige Verbindungen an. Trenne vor der Suche E-TUBE "
 "und, falls nötig, den Radcomputer."
 
-#: tretlager/kde/qml/ShiftingPage.qml:364
+#: tretlager/kde/qml/ShiftingPage.qml:416
 msgid "3. Chain on the middle"
 msgstr "3. Kette in die Mitte"
 
-#: tretlager/kde/qml/ShiftingPage.qml:365
+#: tretlager/kde/qml/ShiftingPage.qml:417
 msgid ""
 "Shift the real chain to the gear entered under “Feel” and leave it there "
 "during the ride."

@@ -15,6 +15,7 @@ ColumnsPage {
     readonly property var sh: backend.shifting
     readonly property var cfg: sh.config || ({})
     readonly property var display: sh.display || ({})
+    readonly property var sound: sh.sound || ({})
     readonly property bool on: sh.enabled === true
     readonly property bool bridge: se.running && !se.companion
     readonly property var foundShifters: se.found.filter(function (d) { return d.role === "shifter" })
@@ -350,6 +351,57 @@ ColumnsPage {
                 currentIndex: Math.max(0, corners.indexOf(sp.display.corner || "left"))
                 enabled: sp.sh.overlayAvailable === true && sp.display.overlay === true
                 onActivated: function (i) { backend.setGearDisplay("corner", corners[i]) }
+            }
+        },
+
+        FormCard.FormHeader { title: i18n("Shift sound") },
+        FormCard.FormCard {
+            FormCard.FormSwitchDelegate {
+                text: i18n("Sound when shifting")
+                description: sp.sh.soundAvailable ? i18n("A derailleur sound on the active audio output, also during the ride")
+                                                    : i18n("Not available: Qt Multimedia is missing")
+                checked: sp.sound.enabled === true
+                enabled: sp.sh.soundAvailable === true
+                onToggled: backend.setShiftSound("enabled", checked)
+            }
+            FormCard.FormDelegateSeparator {}
+            FormCard.AbstractFormDelegate {
+                enabled: sp.sh.soundAvailable === true && sp.sound.enabled === true
+                background: null
+                contentItem: RowLayout {
+                    spacing: Kirigami.Units.largeSpacing
+                    Controls.Label {
+                        text: i18n("Volume")
+                        Layout.fillWidth: true
+                    }
+                    Controls.Slider {
+                        id: volume
+                        from: 0; to: 100; stepSize: 5
+                        value: sp.sound.volume === undefined ? 60 : sp.sound.volume
+                        Layout.preferredWidth: Kirigami.Units.gridUnit * 10
+                        onPressedChanged: if (!pressed) {
+                            backend.setShiftSound("volume", value)
+                            backend.playShiftSound("up-1")
+                        }
+                        Accessible.name: i18n("Volume")
+                    }
+                }
+            }
+            FormCard.FormDelegateSeparator {}
+            FormCard.AbstractFormDelegate {
+                enabled: sp.sh.soundAvailable === true
+                background: null
+                contentItem: RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    Controls.Label {
+                        text: i18n("Listen")
+                        Layout.fillWidth: true
+                    }
+                    Controls.Button { text: i18n("Harder"); onClicked: backend.playShiftSound("up-1") }
+                    Controls.Button { text: i18n("Easier"); onClicked: backend.playShiftSound("down-1") }
+                    Controls.Button { text: i18n("Three harder"); onClicked: backend.playShiftSound("up-3") }
+                    Controls.Button { text: i18n("Three easier"); onClicked: backend.playShiftSound("down-3") }
+                }
             }
         },
 

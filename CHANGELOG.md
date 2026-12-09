@@ -17,6 +17,11 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   Zwift's power panel (where Zwift's HUD leaves room) or in a chosen corner, placed and kept on top by a KWin script; it follows the bridge's new `GearChanged`
   D-Bus signal without polling.
 - Bridge D-Bus methods `Shift` and `SetShifting`, shifting state in the status JSON.
+- Shift sound (Shifting page, on by default, volume adjustable): a short derailleur sound on every
+  virtual shift, played by the interface on the default audio output as soon as the bridge
+  reports the new gear. Harder and easier gears sound different, a long press plays a multi-shift.
+  The sounds are synthesised, modelled on a recording of a Di2 rear derailleur (two clicks with
+  the motor running between them, a light chain rattle); generator in `tools/shift-sounds/`.
 - *Shift impulse* (Shifting page, off by default): on a shift the bridge first sends the gradient
   step doubled for one second, then the right gradient, because the KICKR eases into a new
   gradient over about two seconds (measured with the shift trace).

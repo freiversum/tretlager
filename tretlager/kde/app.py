@@ -16,8 +16,9 @@ from PySide6.QtQml import QQmlApplicationEngine
 
 from .. import APP_ID, BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH, __version__, build_id
 from . import desktopstyle, zwiftwindow
+from .shiftplayer import ShiftPlayer
 from .i18n import LocalizedContext
-from ..core import applog, awake, bridgectl, btcompat, debug, display, gearoverlay, gnomealive, helpdoc, instance, launch, login, media, power, prepare, report, setup, state, systemcheck, voicechat, watchremote, wine
+from ..core import applog, awake, bridgectl, btcompat, debug, display, gearoverlay, shiftsound, gnomealive, helpdoc, instance, launch, login, media, power, prepare, report, setup, state, systemcheck, voicechat, watchremote, wine
 from ..i18n import LANGUAGE, _, ngettext
 
 # Embedded sign-in (as in the official launcher): needs QtWebEngine. Without the module,
@@ -686,6 +687,7 @@ class Backend(QObject):
     def _init_shifting(self) -> None:
         self._shifting: dict = {}  # "shifting" from the bridge status
         self._overlay_shown = False
+        self._shift_player = ShiftPlayer(self)
         self._shiftingEvent.connect(self._on_shifting)
         # The bridge reports every shift at once; the gear display over Zwift must not wait for the
         # next poll (every 15 s during a ride). Any sender: the bridge's unique name changes on restart.
@@ -696,11 +698,18 @@ class Backend(QObject):
     @Slot(str)
     def onGearChanged(self, status: str) -> None:
         try:
-            self._on_shifting(json.loads(status))
+            st = json.loads(status)
         except ValueError:
-            pass
+            return
+        # Only here, not on the slow poll: a sound seconds after the shift would only confuse.
+        clip = shiftsound.clip_for(self._shifting, st)
+        if clip and shiftsound.settings()["enabled"]:
+            self._shift_player.play(clip)
+        self._on_shifting(st)
 
     def _on_shifting(self, st: dict) -> None:
+        if st.get("enabled") and shiftsound.settings()["enabled"]:
+            self._shift_player.preload()  # once; the first shift must not wait for loading
         if st != self._shifting:
             self._shifting = st
             self.shiftingChanged.emit()
@@ -709,7 +718,8 @@ class Backend(QObject):
     @Property("QVariantMap", notify=shiftingChanged)
     def shifting(self) -> dict:
         return dict(self._shifting, display=gearoverlay.settings(), overlayAvailable=gearoverlay.available(),
-                    overlay=self._overlay_shown)
+                    overlay=self._overlay_shown, sound=shiftsound.settings(),
+                    soundAvailable=self._shift_player.available())
 
     def _overlay_wanted(self) -> bool:
         return (bool(self._shifting.get("enabled")) and gearoverlay.settings()["overlay"]
@@ -752,6 +762,16 @@ class Backend(QObject):
             threading.Thread(target=lambda: gearoverlay.show(value, applog.warning), daemon=True).start()
         self.shiftingChanged.emit()
         self._update_overlay()
+
+    @Slot(str, "QVariant")
+    def setShiftSound(self, name: str, value) -> None:
+        shiftsound.set_option(name, value)
+        self.shiftingChanged.emit()
+
+    @Slot(str)
+    def playShiftSound(self, clip: str) -> None:
+        """Preview on the Shifting page."""
+        self._shift_player.play(clip)
 
     # --- Main window: start Zwift ---
 

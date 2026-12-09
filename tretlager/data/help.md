@@ -95,6 +95,9 @@ rate strap.
 - **Shift impulse**: Some trainers, the KICKR among them, ease into a new gradient over about two
   seconds. With *Shift impulse* on, Tretlager overdoes each shift for one second, so the new
   resistance arrives sooner.
+- **Shift sound**: On every shift Tretlager plays a short derailleur sound on the active audio
+  output: a harder gear sounds different from an easier one, a long press plays three shifts.
+  Switch it off or set its volume on the *Shifting* page.
 - **Gear display**: Zwift does not show the virtual gear. On the Plasma desktop Tretlager shows it
   over the Zwift window during the ride, on the left below Zwift's power panel. Other positions:
   *Shifting* page, *Display*.

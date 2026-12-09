@@ -56,28 +56,15 @@ def wine_tasks(env: dict) -> dict[str, int]:
     return out
 
 
-def process_started(name: str, proc: Path = Path("/proc")) -> float | None:
-    """Start time (epoch seconds) of the oldest running process with this Windows program name,
-    or None. For a Zwift that runs already when Tretlager starts (window restarted mid-ride)."""
-    try:
-        btime = next(int(line.split()[1]) for line in (proc / "stat").read_text().splitlines()
-                     if line.startswith("btime "))
-    except (OSError, StopIteration, ValueError):
-        return None
-    hz = os.sysconf("SC_CLK_TCK")
-    found = None
-    for pid in _pids(name, proc):
-        try:
-            # field 22 (starttime), counted after the ")" that ends the command name
-            ticks = int((proc / pid / "stat").read_text().rsplit(")", 1)[1].split()[19])
-        except (OSError, IndexError, ValueError):
-            continue
-        t = btime + ticks / hz
-        found = t if found is None else min(found, t)
-    return found
+def process_running(name: str, proc: Path = Path("/proc")) -> bool:
+    """Is a Windows program with this name running? Cheaper and more robust than `wine tasklist`,
+    which would have to start a Wine program every few seconds and blocks if wineserver hangs.
 
-
-def _pids(name: str, proc: Path):
+    argv[0] is what counts: Wine puts the Windows path there (`C:\\…\\ZwiftApp.exe`). The process
+    name (comm) is useless – Zwift names its main thread "main", and comm is truncated to
+    15 characters (measured on tinytin, 2026-10-30). Only read up to the first null byte: the
+    remaining arguments contain the Zwift token.
+    """
     want = name.lower()
     for entry in proc.iterdir():
         if not entry.name.isdigit():
@@ -88,19 +75,8 @@ def _pids(name: str, proc: Path):
         except OSError:
             continue  # process has exited in the meantime
         if re.split(r"[\\/]", argv0)[-1].lower() == want:
-            yield entry.name
-
-
-def process_running(name: str, proc: Path = Path("/proc")) -> bool:
-    """Is a Windows program with this name running? Cheaper and more robust than `wine tasklist`,
-    which would have to start a Wine program every few seconds and blocks if wineserver hangs.
-
-    argv[0] is what counts: Wine puts the Windows path there (`C:\\…\\ZwiftApp.exe`). The process
-    name (comm) is useless – Zwift names its main thread "main", and comm is truncated to
-    15 characters (measured on tinytin, 2026-10-30). Only read up to the first null byte: the
-    remaining arguments contain the Zwift token.
-    """
-    return next(_pids(name, proc), None) is not None
+            return True
+    return False
 
 
 ZWIFT_WINDOW = """(w) => (w.resourceClass || "").toLowerCase() === "zwiftapp.exe" && w.normalWindow"""

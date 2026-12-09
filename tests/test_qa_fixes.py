@@ -49,22 +49,6 @@ def test_process_running(tmp_path):
     assert not launch.process_running("ZwiftLauncher.exe", tmp_path)  # appears only in the token argument
 
 
-def test_process_started(tmp_path):
-    """Start time of a Zwift that runs already (Tretlager restarted mid-ride)."""
-    import os
-    hz = os.sysconf("SC_CLK_TCK")
-    (tmp_path / "stat").write_text("cpu  1 2 3\nbtime 1765000000\nprocesses 9\n")
-    for pid, argv, ticks in (("42", b"C:\\Zwift\\ZwiftApp.exe", 500 * hz), ("44", b"C:\\Zwift\\ZwiftApp.exe", 900 * hz),
-                             ("43", b"C:\\windows\\system32\\services.exe", 10 * hz)):
-        (tmp_path / pid).mkdir()
-        (tmp_path / pid / "cmdline").write_bytes(argv + b"\0")
-        # the command name may contain spaces and ")" – fields are counted after the last ")"
-        fields = ["S"] + ["0"] * 18 + [str(ticks)] + ["0"] * 10
-        (tmp_path / pid / "stat").write_text(f"{pid} (main (x) y) " + " ".join(fields) + "\n")
-    assert launch.process_started("ZwiftApp.exe", tmp_path) == 1765000000 + 500
-    assert launch.process_started("ZwiftLauncher.exe", tmp_path) is None
-
-
 # --- L-01: offline does not mean "sign in again" ---
 
 class FakeKeyring:

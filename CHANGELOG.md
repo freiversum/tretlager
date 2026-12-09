@@ -17,9 +17,6 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   Zwift's power panel (where Zwift's HUD leaves room) or in a chosen corner, placed and kept on top by a KWin script; it follows the bridge's new `GearChanged`
   D-Bus signal without polling.
 - Bridge D-Bus methods `Shift` and `SetShifting`, shifting state in the status JSON.
-- A Zwift that is already running when Tretlager starts (window restarted mid-ride) is
-  followed like one Tretlager started: gear display, voice chat, keeping the screen on and the
-  cleanup after the ride work again; before, they stayed off until the next start.
 - Shift sound (Shifting page, on by default, volume adjustable): a short derailleur sound on every
   virtual shift, played by the interface on the default audio output as soon as the bridge
   reports the new gear. Harder and easier gears sound different, a long press plays a multi-shift.

@@ -48,7 +48,7 @@ class _Hooks(ShiftHooks):
         out = shifter.rewrite(data)
         if out is not data:
             shifter.sent_at = time.monotonic()
-            self.bridge.trace.event(f"Zwift grade {shifter.sim[1] / 100:g} %, sent {shifter.sent_grade:.2f} %"
+            self.bridge.trace.event(f"Zwift grade {shifter.sim[1]:g} %, sent {shifter.sent_grade:.2f} %"
                                     if shifter.sim and shifter.sent_grade is not None else "Zwift write rewritten")
         if (shifter.erg, shifter.sim is None) != before:
             self.bridge.gear_changed()

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwei Bildschirme Mockup</title>
+<style>
+  :root {
+    --bg: #eff0f1; --card: #fcfcfc; --text: #232629; --muted: #707d8a; --line: #dcdfe2;
+    --accent: #3daee9; --accent-soft: #d6eefb; --warn: #f67400; --warn-soft: #fde9d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+  header { padding: 18px 24px 8px; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); max-width: 820px; }
+  .switcher { display: flex; gap: 6px; padding: 12px 24px 0; flex-wrap: wrap; align-items: center; }
+  .switcher .cap { color: var(--muted); font-size: 12.5px; margin-right: 4px; min-width: 64px; }
+  .switcher button { border: 1px solid var(--line); background: var(--card); color: var(--text);
+                     padding: 6px 12px; border-radius: 4px; cursor: pointer; font: inherit; }
+  .switcher button.on { border-color: var(--accent); background: var(--accent-soft); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; padding: 16px 24px 32px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .window { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .titlebar { background: #dee0e2; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+  .page { padding: 16px 20px 24px; }
+  .page h2 { font-size: 20px; font-weight: 400; margin: 0 0 14px; }
+  .fhead { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 4px 6px; }
+  .fcard { background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 48px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row .txt { flex: 1; min-width: 0; }
+  .row .lbl { display: block; }
+  .row .desc { display: block; color: var(--muted); font-size: 12.5px; }
+  .row .val { color: var(--muted); }
+  .row.new { background: linear-gradient(90deg, var(--accent-soft), transparent 60%); }
+  select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  .sw { width: 36px; height: 20px; border-radius: 10px; background: #bdc3c7; position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .sw.on { background: var(--accent); }
+  .sw.on::after { left: 18px; }
+  .status { margin: 14px 4px 0; padding: 8px 12px; border-radius: 4px; background: var(--card);
+            border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .status b { color: var(--text); font-weight: 600; }
+  aside { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; align-self: start; }
+  aside h3 { font-size: 14px; margin: 0 0 6px; }
+  aside h3 + p { margin-top: 0; }
+  aside p, aside li { font-size: 13px; }
+  aside ul { padding-left: 18px; margin: 6px 0 12px; }
+  /* Monitor sketch */
+  .desk { margin-top: 22px; }
+  .desk .fhead { margin-top: 0; }
+  .screens { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; padding: 4px; }
+  .mon { position: relative; background: #31363b; border: 6px solid #232629; border-radius: 6px; }
+  .mon .cap { position: absolute; bottom: -22px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--muted); }
+  .mon.ext { width: 300px; height: 188px; }
+  .mon.lap { width: 240px; height: 150px; }
+  .panel { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #4d5459; }
+  .zw { position: absolute; background: linear-gradient(160deg, #fc6719, #f7a21b); color: #fff; font-size: 11px;
+        display: flex; flex-direction: column; overflow: hidden; }
+  .zw .tb { background: #dee0e2; color: var(--muted); font-size: 10px; padding: 1px 6px; flex: none; }
+  .zw .in { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 600; letter-spacing: .3px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Zwift bei zwei Bildschirmen</h1>
+  <p>Mit zwei Bildschirmen startet Tretlager Zwift in einem eigenen Wine-Desktop, damit Klicks ankommen. Oben die Zwift-Karte der Übersicht (neue Zeilen hervorgehoben), unten das Fenster während der Fahrt. Beispiel: Notebook-Display plus externer Monitor, Zwift zuletzt auf dem Monitor.</p>
+</header>
+<div class="switcher" id="swv">
+  <span class="cap">Bedienung</span>
+  <button data-v="a" class="on">A · Ganz automatisch</button>
+  <button data-v="b">B · Automatisch mit Auswahl</button>
+  <button data-v="c">C · B plus Bildschirmwahl</button>
+</div>
+<div class="switcher" id="sww">
+  <span class="cap">Fenster</span>
+  <button data-w="full" class="on">Vollbild</button>
+  <button data-w="max">Maximiert</button>
+</div>
+<main>
+  <div>
+    <div class="window">
+      <div class="titlebar">Tretlager – Übersicht</div>
+      <div class="page">
+        <h2>Übersicht</h2>
+        <div class="fhead">Zwift</div>
+        <div class="fcard" id="card"></div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+    <div class="desk">
+      <div class="fhead">Während der Fahrt</div>
+      <div class="screens" id="screens"></div>
+    </div>
+  </div>
+  <aside id="info"></aside>
+</main>
+<script>
+const base = `
+  <div class="row"><span class="txt"><span class="lbl">Version</span></span><span class="val">1.126.0</span></div>
+  <div class="row"><span class="txt"><span class="lbl">Bildschirm während der Fahrt anlassen</span>
+    <span class="desc">Der Bildschirm wird nicht gedimmt, abgeschaltet oder gesperrt, solange Zwift läuft.</span></span><span class="sw on"></span></div>`;
+const modeDesc = {
+  auto: "Bei zwei oder mehr Bildschirmen läuft Zwift in einem eigenen Wine-Desktop, sonst direkt.",
+  desk: "Zwift läuft immer in einem eigenen Wine-Desktop.",
+  direct: "Zwift läuft immer direkt. Bei zwei Bildschirmen kommen Mausklicks dann womöglich nicht an."
+};
+const variants = {
+  a: {
+    rows: () => "",
+    status: (w) => `Zwei Bildschirme erkannt: <b>Zwift läuft auf „HDMI-A-1“ in einem eigenen Wine-Desktop</b> (3360 × ${w === "full" ? "2100" : "2016"}).`,
+    info: `<h3>A · Ganz automatisch</h3><p>Keine neue Einstellung. Tretlager entscheidet beim Start; nur die Statuszeile und das Protokoll sagen, was passiert.</p>
+      <ul><li>Nichts zu verstehen oder falsch einzustellen</li><li>Kein Ausweg, falls der Wine-Desktop auf einem Rechner Ärger macht</li><li>Bildschirm: der, auf den du Zwift zuletzt gezogen hast</li></ul>`
+  },
+  b: {
+    rows: (s) => `
+      <div class="row new"><span class="txt"><span class="lbl">Zwift-Fenster</span>
+        <span class="desc">${modeDesc[s.mode]}</span></span>
+        <select data-k="mode"><option value="auto">Automatisch</option><option value="desk">Eigener Wine-Desktop</option><option value="direct">Direkt</option></select></div>`,
+    status: (w) => `Zwei Bildschirme erkannt: <b>Zwift läuft auf „HDMI-A-1“ in einem eigenen Wine-Desktop</b>.`,
+    info: `<h3>B · Automatisch mit Auswahl</h3><p>Eine Zeile mit drei Werten, Standard „Automatisch“.</p>
+      <ul><li>Ausweg, falls der Wine-Desktop stört (z. B. bei einem Bildschirm, der nur zum Anschauen angesteckt ist)</li><li>„Direkt“ ist der heutige Stand, mit Hinweis auf die Klicks</li><li>Bildschirm wie bei A: der zuletzt benutzte</li></ul>`
+  },
+  c: {
+    rows: (s) => `
+      <div class="row new"><span class="txt"><span class="lbl">Zwift-Fenster</span>
+        <span class="desc">${modeDesc[s.mode]}</span></span>
+        <select data-k="mode"><option value="auto">Automatisch</option><option value="desk">Eigener Wine-Desktop</option><option value="direct">Direkt</option></select></div>
+      <div class="row new"><span class="txt"><span class="lbl">Bildschirm für Zwift</span>
+        <span class="desc">Die Größe des Wine-Desktops richtet sich nach diesem Bildschirm.</span></span>
+        <select data-k="out"><option value="last">Zuletzt benutzt (HDMI-A-1)</option><option value="hdmi">HDMI-A-1 · 1680 × 1050</option><option value="edp">Notebook (eDP-1) · 1440 × 900</option></select></div>`,
+    status: (w) => `Zwei Bildschirme erkannt: <b>Zwift läuft auf „HDMI-A-1“ in einem eigenen Wine-Desktop</b>.`,
+    info: `<h3>C · B plus Bildschirmwahl</h3><p>Zusätzlich lässt sich der Bildschirm vor dem Start festlegen.</p>
+      <ul><li>Klar, wo Zwift erscheint, ohne es erst hinzuziehen</li><li>Die Zeile erscheint nur bei zwei oder mehr Bildschirmen</li><li>Zwei neue Zeilen statt einer; „Zuletzt benutzt“ deckt den Alltag schon ab</li></ul>`
+  }
+};
+const windows = {
+  full: `<h3>Fenster: Vollbild</h3><p>Der Wine-Desktop füllt den Bildschirm ganz, ohne Titelleiste und ohne Plasma-Leiste.</p>
+    <ul><li>Wie Zwift unter Windows</li><li>Desktop-Größe = Bildschirmgröße, einfach zu berechnen</li><li>Raus nur mit Alt+Tab oder der Meta-Taste</li></ul>`,
+  max: `<h3>Fenster: Maximiert</h3><p>Titelleiste und Plasma-Leiste bleiben sichtbar, so wie heute.</p>
+    <ul><li>Wie bisher, Fenster bleibt verschiebbar</li><li>Tretlager muss die Desktop-Größe vor dem Start aus Arbeitsfläche minus Titelleiste berechnen</li><li>Zieht man das Fenster auf den anderen Bildschirm, passt die Größe erst beim nächsten Start</li></ul>`
+};
+const state = { v: "a", w: "full", mode: "auto", out: "last" };
+function screens() {
+  const onExt = state.out !== "edp";
+  const zw = (full) => full
+    ? `<div class="zw" style="inset:0"><div class="in">Zwift</div></div>`
+    : `<div class="zw" style="left:0;right:0;top:0;bottom:12px"><div class="tb">Tretlager – Wine-Desktop</div><div class="in">Zwift</div></div>`;
+  const full = state.w === "full";
+  return `
+    <div class="mon ext">${onExt ? zw(full) : ""}${onExt && full ? "" : '<div class="panel"></div>'}<span class="cap">Externer Monitor</span></div>
+    <div class="mon lap">${!onExt ? zw(full) : ""}${!onExt && full ? "" : '<div class="panel"></div>'}<span class="cap">Notebook</span></div>`;
+}
+function render() {
+  const v = variants[state.v];
+  document.getElementById("card").innerHTML = base + v.rows(state);
+  document.querySelectorAll("#card select").forEach((el) => {
+    el.value = state[el.dataset.k];
+    el.onchange = () => { state[el.dataset.k] = el.value; render(); };
+  });
+  const direct = state.mode === "direct" && state.v !== "a";
+  document.getElementById("status").innerHTML = direct
+    ? "Zwei Bildschirme erkannt: <b>Zwift läuft direkt</b>. Kommen Mausklicks nicht an, „Automatisch“ wählen."
+    : v.status(state.w).replace("HDMI-A-1", state.out === "edp" ? "eDP-1" : "HDMI-A-1");
+  document.getElementById("screens").innerHTML = screens();
+  document.getElementById("info").innerHTML = v.info + windows[state.w];
+}
+document.querySelectorAll("#swv button").forEach((b) => b.onclick = () => {
+  state.v = b.dataset.v; document.querySelectorAll("#swv button").forEach((x) => x.classList.toggle("on", x === b)); render();
+});
+document.querySelectorAll("#sww button").forEach((b) => b.onclick = () => {
+  state.w = b.dataset.w; document.querySelectorAll("#sww button").forEach((x) => x.classList.toggle("on", x === b)); render();
+});
+render();
+</script>
+</body>
+</html>

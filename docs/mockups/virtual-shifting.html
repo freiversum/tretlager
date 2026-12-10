@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtuelles Schalten – Mockup</title>
+<style>
+  :root {
+    --bg: #eff0f1; --card: #fcfcfc; --text: #232629; --muted: #707d8a; --line: #dcdfe2;
+    --accent: #3daee9; --accent-soft: #d6eefb; --warn: #f67400; --warn-soft: #fde9d6;
+    --ok: #27ae60;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+  header { padding: 18px 24px 8px; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); max-width: 820px; }
+  .switcher { display: flex; gap: 6px; padding: 12px 24px 4px; flex-wrap: wrap; align-items: center; }
+  .switcher .cap { color: var(--muted); font-size: 12.5px; margin-right: 4px; min-width: 92px; }
+  .switcher button { border: 1px solid var(--line); background: var(--card); color: var(--text);
+                     padding: 6px 12px; border-radius: 4px; cursor: pointer; font: inherit; }
+  .switcher button.on { border-color: var(--accent); background: var(--accent-soft); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; padding: 12px 24px 32px; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+  .window { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .titlebar { background: #dee0e2; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+  .app { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 560px; }
+  .side { background: #e3e5e7; border-right: 1px solid var(--line); padding: 10px 6px; }
+  .side div { padding: 7px 10px; border-radius: 4px; color: var(--text); }
+  .side div.on { background: var(--accent); color: #fff; }
+  .side div.new::after { content: "neu"; font-size: 10px; margin-left: 6px; padding: 0 5px; border-radius: 3px;
+                         background: var(--accent-soft); color: #1d6a91; }
+  .side div.on.new::after { background: #fff; }
+  .page { padding: 16px 20px 24px; }
+  .page h2 { font-size: 20px; font-weight: 400; margin: 0 0 14px; }
+  .fhead { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 4px 6px; }
+  .fcard { background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 48px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row .txt { flex: 1; min-width: 0; }
+  .row .lbl { display: block; }
+  .row .desc { display: block; color: var(--muted); font-size: 12.5px; }
+  .row .val { color: var(--muted); }
+  .row.dim { opacity: .45; }
+  .row.new { background: linear-gradient(90deg, var(--accent-soft), transparent 60%); }
+  .ico { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: #1d6a91;
+         display: grid; place-items: center; font-size: 13px; flex: none; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 6px; }
+  select, input[type=number] { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  input[type=number] { width: 72px; }
+  input[type=range] { width: 160px; }
+  .sw { width: 36px; height: 20px; border-radius: 10px; background: #bdc3c7; position: relative; flex: none; cursor: pointer; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .sw.on { background: var(--accent); }
+  .sw.on::after { left: 18px; }
+  .btn { border: 1px solid var(--line); background: #fff; padding: 4px 10px; border-radius: 4px; font: inherit; cursor: pointer; }
+  .btn.big { font-size: 18px; width: 40px; height: 36px; padding: 0; }
+  .note { margin: 8px 4px 0; padding: 8px 12px; border-radius: 4px; background: var(--warn-soft); color: #7a3a00; font-size: 12.5px; }
+  .info { margin: 8px 4px 0; padding: 8px 12px; border-radius: 4px; background: var(--accent-soft); color: #1d4f6b; font-size: 12.5px; }
+  /* Live-Gang */
+  .gearbox { display: flex; align-items: center; gap: 18px; padding: 16px 14px; }
+  .gearnum { font-size: 44px; font-weight: 300; line-height: 1; min-width: 92px; text-align: center; }
+  .gearnum small { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .ladder { flex: 1; display: flex; align-items: flex-end; gap: 3px; height: 56px; }
+  .ladder span { flex: 1; background: #cfd4d8; border-radius: 2px 2px 0 0; }
+  .ladder span.cur { background: var(--accent); }
+  .live { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .live div { padding: 8px 14px; }
+  .live div + div { border-left: 1px solid var(--line); }
+  .live b { display: block; font-size: 17px; font-weight: 400; }
+  .live span { color: var(--muted); font-size: 12px; }
+  /* Zwift-Vorschau */
+  .zwift { margin-top: 18px; border-radius: 6px; overflow: hidden; position: relative; height: 170px;
+           background: linear-gradient(#8fc4e8 0, #cfe6f3 45%, #7da35a 46%, #5c8540 100%); border: 1px solid var(--line); }
+  .zwift .road { position: absolute; left: 40%; right: 40%; bottom: 0; height: 54%; background: #6b6b6b;
+                 clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+  .zwift .hud { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.55);
+                color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 12px; }
+  .zwift .lbl { position: absolute; bottom: 6px; left: 8px; color: #fff; font-size: 11px; text-shadow: 0 1px 2px #000; }
+  .osd { position: absolute; background: rgba(20,22,24,.78); color: #fff; border-radius: 6px; padding: 6px 12px;
+         font-size: 13px; display: flex; gap: 10px; align-items: baseline; }
+  .osd b { font-size: 26px; font-weight: 400; }
+  .osd.tr { top: 40px; right: 12px; }
+  .osd.bl { bottom: 26px; left: 12px; }
+  .osd.flash { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 15px; }
+  .osd.flash b { font-size: 40px; }
+  aside { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; align-self: start; }
+  aside h3 { font-size: 14px; margin: 0 0 6px; }
+  aside p, aside li { color: var(--text); font-size: 13px; }
+  aside ul { padding-left: 18px; margin: 6px 0; }
+  aside ol { padding-left: 20px; margin: 6px 0; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Virtuelles Schalten über die Di2-Taster</h1>
+  <p>Die Kette bleibt auf einem mittleren Ritzel. Ein Druck auf einen Di2-Taster (D-Fly-Kanal) schaltet einen virtuellen Gang;
+     die Sensor-Brücke rechnet die Steigung, die Zwift an die Rolle schickt, für diesen Gang um. Zwift selbst merkt davon nichts.
+     Oben die Varianten für die Oberfläche, darunter die für das Schaltgefühl und die Ganganzeige. Mit „−“/„+“ lässt sich schalten.</p>
+</header>
+<div class="switcher" id="swUi"><span class="cap">Oberfläche</span>
+  <button data-v="a" class="on">A · Eigene Seite „Schalten“</button>
+  <button data-v="b">B · In der Sensorseite</button>
+  <button data-v="c">C · Minimal</button>
+</div>
+<div class="switcher" id="swMode"><span class="cap">Schaltgefühl</span>
+  <button data-v="ratio" class="on">1 · Übersetzung (wie echtes Rad)</button>
+  <button data-v="offset">2 · Steigung versetzen</button>
+</div>
+<div class="switcher" id="swOsd"><span class="cap">Ganganzeige</span>
+  <button data-v="tr" class="on">I · Dauernd im Zwift-Fenster</button>
+  <button data-v="flash">II · Nur beim Schalten kurz</button>
+  <button data-v="none">III · Nur in Tretlager</button>
+</div>
+<main>
+  <div class="window">
+    <div class="titlebar" id="title">Tretlager – Schalten</div>
+    <div class="app">
+      <div class="side" id="side"></div>
+      <div class="page" id="page"></div>
+    </div>
+  </div>
+  <aside id="info"></aside>
+</main>
+<script>
+// Übersetzungen wie BikeControls Voreinstellung (24 Gänge, 0,75 … 5,49), Bezug Gang 12 = 2,40
+const RATIOS = [0.75,0.87,0.99,1.11,1.23,1.38,1.53,1.68,1.86,2.04,2.22,2.40,2.61,2.82,3.03,3.24,3.49,3.74,3.99,4.24,4.54,4.84,5.14,5.49];
+const state = { ui: "a", mode: "ratio", osd: "tr", gear: 12, on: true, gears: 24, real: "50 × 17", step: 1.0, zgrade: 2.0, speed: 31.5 };
+
+function nf(x, d = 1) { return x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+// Steigung, die an die Rolle geht (vereinfachte Rechnung nur für die Vorschau)
+function trainerGrade() {
+  const g = state.zgrade;
+  if (state.mode === "offset") return g + (state.gear - 12) * state.step;
+  const k = RATIOS[state.gear - 1] / 2.40, v = state.speed / 3.6, m = 85, crr = 0.004, cw = 0.51;
+  const F = (gr, vv) => m * 9.81 * (Math.sin(Math.atan(gr / 100)) + crr * Math.cos(Math.atan(gr / 100))) + cw * vv * vv;
+  const target = k * F(g, v * k);
+  // nach Steigung auflösen (Bisektion)
+  let lo = -20, hi = 40;
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (F(mid, v) < target) lo = mid; else hi = mid; }
+  return Math.max(-10, Math.min(20, lo));
+}
+
+function ladder() {
+  const n = state.gears;
+  return `<div class="ladder">${RATIOS.slice(0, n).map((r, i) =>
+    `<span class="${i + 1 === state.gear ? "cur" : ""}" style="height:${12 + r / 5.49 * 88}%"></span>`).join("")}</div>`;
+}
+
+function gearCard(compact) {
+  const tg = trainerGrade();
+  return `<div class="fcard">
+    <div class="gearbox">
+      <button class="btn big" data-shift="-1">−</button>
+      <div class="gearnum">${state.gear}<small>von ${state.gears} · ${nf(RATIOS[state.gear - 1], 2)}</small></div>
+      <button class="btn big" data-shift="1">+</button>
+      ${compact ? "" : ladder()}
+    </div>
+    <div class="live">
+      <div><b>${nf(state.zgrade)} %</b><span>Steigung von Zwift</span></div>
+      <div><b>${nf(tg)} %</b><span>an die Rolle</span></div>
+      <div><b>${nf(state.speed)} km/h</b><span>Tempo laut Rolle</span></div>
+    </div>
+  </div>`;
+}
+
+function di2Row(asDevice) {
+  return `<div class="row ${asDevice ? "new" : ""}"><span class="ico">⚙</span><span class="txt">
+      <span class="lbl">${asDevice ? "Shimano Di2 (RD-R8150)" : "Shimano Di2"}</span>
+      <span class="desc"><span class="dot"></span>${asDevice ? "Schaltung · " : ""}verbunden · D-Fly-Kanäle 1–4 · Akku 82 %</span></span>
+      ${asDevice ? '<span class="sw on"></span>' : '<button class="btn">Ändern …</button>'}</div>`;
+}
+
+function buttonRows() {
+  const opts = (sel) => ["Einen Gang leichter", "Einen Gang schwerer", "Drei Gänge leichter", "Drei Gänge schwerer", "Nichts"]
+    .map(o => `<option ${o === sel ? "selected" : ""}>${o}</option>`).join("");
+  return `
+    <div class="row"><span class="txt"><span class="lbl">Kanal 1 (links)</span><span class="desc">Langer Druck: drei Gänge</span></span><select>${opts("Einen Gang leichter")}</select></div>
+    <div class="row"><span class="txt"><span class="lbl">Kanal 2 (rechts)</span><span class="desc">Langer Druck: drei Gänge</span></span><select>${opts("Einen Gang schwerer")}</select></div>
+    <div class="row"><span class="txt"><span class="lbl">Kanal 3</span></span><select>${opts("Nichts")}</select></div>
+    <div class="row"><span class="txt"><span class="lbl">Kanal 4</span></span><select>${opts("Nichts")}</select></div>`;
+}
+
+function feelRows() {
+  return state.mode === "ratio" ? `
+    <div class="row"><span class="txt"><span class="lbl">Gänge</span><span class="desc">Abstufung wie bei einer Straßen-Kassette</span></span>
+      <select><option>24 · Standard (0,75–5,49)</option><option>Kompakt (1,00–4,00)</option><option>Weit (0,50–6,50)</option></select></div>
+    <div class="row"><span class="txt"><span class="lbl">Echter Gang auf der Rolle</span><span class="desc">Hier bleibt die Kette während der Fahrt. Entspricht dem mittleren virtuellen Gang.</span></span>
+      <select><option>50 × 17</option><option>34 × 14</option><option>Andere …</option></select></div>
+    <div class="row"><span class="txt"><span class="lbl">Gewicht Fahrer und Rad</span><span class="desc">Für die Rechnung, wie bei Zwift eingetragen</span></span>
+      <input type="number" value="85"> kg</div>`
+  : `
+    <div class="row"><span class="txt"><span class="lbl">Gänge</span></span><input type="number" value="${state.gears}"></div>
+    <div class="row"><span class="txt"><span class="lbl">Steigung je Gang</span><span class="desc">Gang 12 fährt die Steigung von Zwift, jeder Gang darüber legt ${nf(state.step)} % drauf.</span></span>
+      <input type="range" min="0.5" max="2" step="0.25" value="${state.step}" data-k="step"> <span class="val">${nf(state.step, 2)} %</span></div>`;
+}
+
+function osdRows() {
+  const label = { tr: "Dauernd oben rechts", flash: "Beim Schalten kurz in der Mitte", none: "Aus" }[state.osd];
+  return `<div class="row"><span class="txt"><span class="lbl">Gang im Zwift-Fenster zeigen</span>
+      <span class="desc">${label}</span></span><span class="sw ${state.osd !== "none" ? "on" : ""}"></span></div>
+    <div class="row"><span class="txt"><span class="lbl">Gang auf der Uhr zeigen</span><span class="desc">Mit Uhr-Fernbedienung; die Uhr vibriert kurz beim Schalten</span></span><span class="sw"></span></div>`;
+}
+
+function zwiftPreview() {
+  const g = `${state.gear}<span>/ ${state.gears}</span>`;
+  let osd = "";
+  if (state.osd === "tr") osd = `<div class="osd tr">Gang <b>${state.gear}</b><span class="muted">/ ${state.gears}</span></div>`;
+  if (state.osd === "flash") osd = `<div class="osd flash">Gang <b>${state.gear}</b></div>`;
+  return `<div class="fhead">So sieht es im Zwift-Fenster aus</div>
+    <div class="zwift"><div class="road"></div><div class="hud">250 W · 92 rpm · ${nf(state.zgrade)} %</div>${osd}
+      <div class="lbl">${state.osd === "none" ? "Keine Einblendung: Zwift zeigt den virtuellen Gang nicht von selbst." : "Einblendung von Tretlager über dem Zwift-Fenster"}</div></div>`;
+}
+
+const SIDE = { a: ["Übersicht", "Sensoren", "Schalten", "Uhr-Fernbedienung", "Zwift", "Hilfe"],
+               b: ["Übersicht", "Sensoren", "Uhr-Fernbedienung", "Zwift", "Hilfe"],
+               c: ["Übersicht", "Sensoren", "Uhr-Fernbedienung", "Zwift", "Hilfe"] };
+const ACTIVE = { a: "Schalten", b: "Sensoren", c: "Sensoren" };
+
+function page() {
+  const sw = `<div class="row"><span class="txt"><span class="lbl">Virtuelles Schalten</span>
+      <span class="desc">Die Di2-Taster schalten virtuelle Gänge; die Kette bleibt auf ${state.real}.</span></span>
+      <span class="sw ${state.on ? "on" : ""}" data-t="on"></span></div>`;
+  if (state.ui === "a") return `<h2>Schalten</h2>
+    <div class="fcard">${sw}</div>
+    <div class="fhead">Gang</div>${gearCard(false)}
+    <div class="info">ERG-Modus (Workout, Training mit Zielleistung): Schalten ruht, Zwift gibt die Leistung vor.</div>
+    <div class="fhead">Schalthebel</div><div class="fcard">${di2Row(false)}${buttonRows()}</div>
+    <div class="fhead">Schaltgefühl</div><div class="fcard">${feelRows()}</div>
+    <div class="fhead">Anzeige</div><div class="fcard">${osdRows()}</div>
+    ${zwiftPreview()}`;
+  if (state.ui === "b") return `<h2>Sensoren</h2>
+    <div class="fhead">Geräte</div>
+    <div class="fcard">
+      <div class="row"><span class="ico">⟳</span><span class="txt"><span class="lbl">KICKR CORE 5A2B</span><span class="desc"><span class="dot"></span>Smart-Trainer · verbunden · Zwift verbunden</span></span><span class="sw on"></span></div>
+      <div class="row"><span class="ico">♥</span><span class="txt"><span class="lbl">TICKR 8C11</span><span class="desc"><span class="dot"></span>Pulsgurt · verbunden</span></span><span class="sw on"></span></div>
+      ${di2Row(true)}
+    </div>
+    <div class="fhead">Virtuelles Schalten</div>
+    <div class="fcard">${sw}</div>
+    <div style="margin-top:8px">${gearCard(true)}</div>
+    <div class="fhead">Einstellungen</div>
+    <div class="fcard">
+      <div class="row"><span class="txt"><span class="lbl">Taster, Gänge und Anzeige</span><span class="desc">Kanal 1 leichter, Kanal 2 schwerer · 24 Gänge · Gang im Zwift-Fenster</span></span><button class="btn">Anpassen …</button></div>
+    </div>
+    ${zwiftPreview()}`;
+  return `<h2>Sensoren</h2>
+    <div class="fhead">Geräte</div>
+    <div class="fcard">
+      <div class="row"><span class="ico">⟳</span><span class="txt"><span class="lbl">KICKR CORE 5A2B</span><span class="desc"><span class="dot"></span>Smart-Trainer · verbunden</span></span><span class="sw on"></span></div>
+      ${di2Row(true)}
+      <div class="row new"><span class="txt"><span class="lbl">Virtuelles Schalten</span>
+        <span class="desc">Kanal 1 leichter, Kanal 2 schwerer · 24 Gänge · jetzt Gang ${state.gear}</span></span>
+        <span class="sw ${state.on ? "on" : ""}" data-t="on"></span></div>
+      <div class="row new"><span class="txt"><span class="lbl">Schaltgefühl</span></span>
+        <select><option>Leicht</option><option selected>Mittel</option><option>Hart</option></select></div>
+    </div>
+    <div class="info">Alles andere legt Tretlager selbst fest (24 Gänge, Gang beim Schalten kurz einblenden).</div>
+    ${zwiftPreview()}`;
+}
+
+const INFO = {
+  a: `<h3>A · Eigene Seite „Schalten“</h3><p>Neuer Eintrag in der Seitenleiste neben „Uhr-Fernbedienung“; die Di2 wird dort gesucht und gekoppelt, nicht unter „Sensoren“.</p>
+      <ul><li>Platz für Gang, Live-Werte, Tastenbelegung und Gefühl auf einer Seite</li><li>Passt zum Muster der Uhr-Fernbedienung</li><li>Eine Seite mehr</li></ul>`,
+  b: `<h3>B · In der Sensorseite</h3><p>Die Di2 ist ein Gerät wie Rolle und Pulsgurt (Rolle „Schaltung“), darunter eine Karte „Virtuelles Schalten“; Feineinstellungen in einem Dialog.</p>
+      <ul><li>Ein Ort für alles, was die Brücke verbindet</li><li>Sensorseite wird länger, auch im Assistenten</li></ul>`,
+  c: `<h3>C · Minimal</h3><p>Nur ein Schalter und eine Stufe für das Gefühl. Gänge, Belegung und Anzeige sind fest.</p>
+      <ul><li>Am wenigsten zu erklären</li><li>Wer andere Taster belegen will, kann es nicht</li></ul>`
+};
+const MODEINFO = {
+  ratio: `<h3 style="margin-top:14px">1 · Übersetzung</h3><p>Die Brücke rechnet aus, welche Kraft der virtuelle Gang bei Zwifts Steigung und dem aktuellen Tempo bräuchte, und schickt die passende Steigung an die Rolle. Schalten wirkt auch in der Ebene und bergab, wie bei BikeControl „Recommended“.</p>`,
+  offset: `<h3 style="margin-top:14px">2 · Steigung versetzen</h3><p>Jeder Gang addiert einen festen Wert auf Zwifts Steigung (wie die Gänge in qdomyos-zwift). Einfach und vorhersehbar, fühlt sich aber bei hohem Tempo zu leicht an.</p>`
+};
+
+function render() {
+  document.getElementById("title").textContent = "Tretlager – " + ACTIVE[state.ui];
+  document.getElementById("side").innerHTML = SIDE[state.ui].map(s =>
+    `<div class="${s === ACTIVE[state.ui] ? "on" : ""} ${s === "Schalten" ? "new" : ""}">${s}</div>`).join("");
+  document.getElementById("page").innerHTML = page();
+  document.getElementById("info").innerHTML = INFO[state.ui] + MODEINFO[state.mode] + `
+    <h3 style="margin-top:14px">Offene Entscheidungen</h3>
+    <ol><li>Oberfläche A, B oder C</li>
+    <li>Schaltgefühl 1 oder 2 (oder beide wählbar)</li>
+    <li>Ganganzeige I, II oder III; Uhr als Zusatz?</li>
+    <li>Welche Di2-Taster: die Zusatztaster oben an den Griffen (Schaltung bleibt echt) oder die Schaltwippen selbst (in E-TUBE auf D-Fly umgelegt, das Rad schaltet dann draußen nicht mehr, bis man es zurückstellt)</li>
+    <li>Voreinstellung im Assistenten: aus, oder anbieten, sobald eine Di2 gefunden wird</li>
+    <li>Andere Taster als Di2 (Tastatur, Uhr, Zwift Click) gleich mit vorsehen?</li></ol>`;
+  document.querySelectorAll("[data-shift]").forEach(b => b.onclick = () => {
+    state.gear = Math.max(1, Math.min(state.gears, state.gear + Number(b.dataset.shift))); render(); });
+  document.querySelectorAll("[data-t]").forEach(el => el.onclick = () => { state[el.dataset.t] = !state[el.dataset.t]; render(); });
+  document.querySelectorAll("input[data-k]").forEach(el => el.oninput = () => { state[el.dataset.k] = Number(el.value); render(); });
+}
+function bind(id, key) {
+  document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => {
+    document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b));
+    state[key] = b.dataset.v; render(); });
+}
+bind("swUi", "ui"); bind("swMode", "mode"); bind("swOsd", "osd");
+document.addEventListener("keydown", e => {
+  if (e.key === "+" || e.key === "ArrowUp") { state.gear = Math.min(state.gears, state.gear + 1); render(); }
+  if (e.key === "-" || e.key === "ArrowDown") { state.gear = Math.max(1, state.gear - 1); render(); }
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwift-Bilder Mockup</title>
+<style>
+  :root {
+    --bg: #eff0f1; --card: #fcfcfc; --text: #232629; --muted: #707d8a; --line: #dcdfe2;
+    --accent: #3daee9; --accent-soft: #d6eefb; --warn: #f67400; --warn-soft: #fde9d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+  header { padding: 18px 24px 8px; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); max-width: 760px; }
+  .switcher { display: flex; gap: 6px; padding: 12px 24px; flex-wrap: wrap; }
+  .switcher button { border: 1px solid var(--line); background: var(--card); color: var(--text);
+                     padding: 6px 12px; border-radius: 4px; cursor: pointer; font: inherit; }
+  .switcher button.on { border-color: var(--accent); background: var(--accent-soft); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; padding: 8px 24px 32px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .window { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .titlebar { background: #dee0e2; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+  .page { padding: 16px 20px 24px; }
+  .page h2 { font-size: 20px; font-weight: 400; margin: 0 0 14px; }
+  .fhead { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 4px 6px; }
+  .fcard { background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 48px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row .txt { flex: 1; min-width: 0; }
+  .row .lbl { display: block; }
+  .row .desc { display: block; color: var(--muted); font-size: 12.5px; }
+  .row .val { color: var(--muted); }
+  .row.dim { opacity: .45; }
+  .row.new { background: linear-gradient(90deg, var(--accent-soft), transparent 60%); }
+  select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  .sw { width: 36px; height: 20px; border-radius: 10px; background: #bdc3c7; position: relative; flex: none; cursor: pointer; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .sw.on { background: var(--accent); }
+  .sw.on::after { left: 18px; }
+  .btn { border: 1px solid var(--line); background: #fff; padding: 4px 10px; border-radius: 4px; font: inherit; cursor: pointer; }
+  .note { margin: 8px 4px 0; padding: 8px 12px; border-radius: 4px; background: var(--warn-soft); color: #7a3a00; font-size: 12.5px; }
+  aside { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; align-self: start; }
+  aside h3 { font-size: 14px; margin: 0 0 6px; }
+  aside p, aside li { color: var(--text); font-size: 13px; }
+  aside ul { padding-left: 18px; margin: 6px 0; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: var(--accent-soft); color: #1d6a91; margin-left: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Zwift-Bilder und Clips nach der Fahrt</h1>
+  <p>Übersicht → Karte „Zwift“. Neu ist die hervorgehobene Zeile. Die Aktion läuft, sobald Zwift beendet ist (dann sind Fotos und Clips schon zu Zwift/Strava hochgeladen).</p>
+</header>
+<div class="switcher" id="sw">
+  <button data-v="a" class="on">A · Eine Auswahl</button>
+  <button data-v="b">B · Bilder und Clips getrennt</button>
+  <button data-v="c">C · Zwei Schalter</button>
+</div>
+<main>
+  <div class="window">
+    <div class="titlebar">Tretlager – Übersicht</div>
+    <div class="page">
+      <h2>Übersicht</h2>
+      <div class="fhead">Zwift</div>
+      <div class="fcard" id="card"></div>
+      <div id="extra"></div>
+    </div>
+  </div>
+  <aside id="info"></aside>
+</main>
+<script>
+const base = `
+  <div class="row"><span class="txt"><span class="lbl">Version</span></span><span class="val">1.126.0</span></div>
+  <div class="row"><span class="txt"><span class="lbl">Wine</span></span><span class="val">wine-11.20 (patches 17)</span></div>
+  <div class="row"><span class="txt"><span class="lbl">Bildschirm während der Fahrt anlassen</span>
+    <span class="desc">Der Bildschirm wird nicht gedimmt, abgeschaltet oder gesperrt, solange Zwift läuft.</span></span><span class="sw on"></span></div>`;
+const variants = {
+  a: {
+    rows: (s) => `
+      <div class="row new"><span class="txt"><span class="lbl">Fotos und Clips nach der Fahrt</span>
+        <span class="desc">${ {keep: "Bleiben in Zwifts eigenem Ordner in der Wine-Umgebung.",
+                              move: "Landen in ~/Bilder/Zwift und ~/Videos/Zwift.",
+                              del: "Zwift hat sie schon zu Zwift bzw. Strava hochgeladen. Sie kommen in den Papierkorb."}[s.a] }</span></span>
+        <select data-k="a"><option value="keep">Bei Zwift lassen</option><option value="move">In Bilder und Videos ablegen</option><option value="del">Löschen</option></select></div>
+      <div class="row ${s.a === "del" ? "dim" : ""}"><span class="txt"><span class="lbl">Ordner öffnen</span></span><button class="btn">Bilder</button><button class="btn">Videos</button></div>`,
+    info: `<h3>A · Eine Auswahl</h3><p>Ein Auswahlfeld mit drei Möglichkeiten für Fotos und Clips zusammen.</p>
+      <ul><li>Am einfachsten zu verstehen</li><li>Fotos behalten und Clips löschen geht nicht</li><li>„Ordner öffnen“ zeigt je nach Wahl den Zwift- oder den XDG-Ordner</li></ul>`
+  },
+  b: {
+    rows: (s) => `
+      <div class="row new"><span class="txt"><span class="lbl">Fotos nach der Fahrt</span>
+        <span class="desc">${ s.p === "del" ? "Zwift hat sie schon hochgeladen. Sie kommen in den Papierkorb." : s.p === "move" ? "~/Bilder/Zwift" : "In Zwifts Ordner in der Wine-Umgebung" }</span></span>
+        <select data-k="p"><option value="keep">Bei Zwift lassen</option><option value="move">In Bilder ablegen</option><option value="del">Löschen</option></select></div>
+      <div class="row new"><span class="txt"><span class="lbl">Clips nach der Fahrt</span>
+        <span class="desc">${ s.v === "del" ? "Clips (F9) werden nicht hochgeladen. Sie kommen in den Papierkorb." : s.v === "move" ? "~/Videos/Zwift" : "In Zwifts Ordner in der Wine-Umgebung" }</span></span>
+        <select data-k="v"><option value="keep">Bei Zwift lassen</option><option value="move">In Videos ablegen</option><option value="del">Löschen</option></select></div>`,
+    info: `<h3>B · Getrennt</h3><p>Je ein Auswahlfeld für Fotos und für Clips.</p>
+      <ul><li>Typischer Fall: Fotos löschen (sind ohnehin auf Strava), Clips behalten</li><li>Clips lädt Zwift nach meinem Stand nicht automatisch hoch, darum ist der Hinweis dort deutlicher</li><li>Zwei Zeilen statt einer</li></ul>`
+  },
+  c: {
+    rows: (s) => `
+      <div class="row new ${s.d ? "dim" : ""}"><span class="txt"><span class="lbl">Fotos und Clips in Bilder und Videos ablegen</span>
+        <span class="desc">Nach der Fahrt nach ~/Bilder/Zwift und ~/Videos/Zwift verschieben.</span></span><span class="sw ${s.m ? "on" : ""}" data-t="m"></span></div>
+      <div class="row new"><span class="txt"><span class="lbl">Fotos und Clips nach der Fahrt löschen</span>
+        <span class="desc">Für alle, die ihre Fotos nur auf Zwift oder Strava brauchen. Sie kommen in den Papierkorb.</span></span><span class="sw ${s.d ? "on" : ""}" data-t="d"></span></div>`,
+    info: `<h3>C · Zwei Schalter</h3><p>Schalter wie bei „Bildschirm anlassen“; ist „Löschen“ an, ist „Ablegen“ ausgegraut.</p>
+      <ul><li>Passt zum übrigen Stil der Karte</li><li>Zwei Schalter, die sich gegenseitig ausschließen, sind etwas umständlich</li></ul>`
+  }
+};
+const state = { v: "a", a: "move", p: "del", m: true, d: false };
+state.v2 = "keep";
+function render() {
+  const v = variants[state.v];
+  const s = { a: state.a, p: state.p, v: state.v2, m: state.m, d: state.d };
+  document.getElementById("card").innerHTML = base + v.rows(s);
+  document.getElementById("info").innerHTML = v.info + `
+    <h3 style="margin-top:14px">Offene Entscheidungen</h3>
+    <ul><li>Variante A, B oder C</li>
+    <li>Löschen = Papierkorb (wiederherstellbar) oder endgültig</li>
+    <li>Ablegen = verschieben nach jeder Fahrt oder Zwifts Ordner direkt dorthin verlinken</li>
+    <li>Fotos gibt es doppelt (mit und ohne Einblendungen, „_clean“): beide behalten?</li>
+    <li>Voreinstellung: wie bisher bei Zwift lassen oder ablegen</li></ul>`;
+  document.querySelectorAll("select").forEach(el => {
+    const k = el.dataset.k; el.value = k === "v" ? state.v2 : state[k];
+    el.onchange = () => { if (k === "v") state.v2 = el.value; else state[k] = el.value; render(); };
+  });
+  document.querySelectorAll("[data-t]").forEach(el => el.onclick = () => {
+    const t = el.dataset.t; state[t] = !state[t]; if (state.d) state.m = false; render(); });
+  document.getElementById("extra").innerHTML = (state.v === "a" && state.a === "del") || (state.v === "c" && state.d)
+    ? `<div class="note">Löschen betrifft nur Dateien, die während dieser Fahrt entstanden sind.</div>` : "";
+}
+document.querySelectorAll("#sw button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#sw button").forEach(x => x.classList.toggle("on", x === b));
+  state.v = b.dataset.v; render(); });
+render();
+</script>
+</body>
+</html>

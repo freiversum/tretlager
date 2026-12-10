@@ -360,6 +360,16 @@ Implementation in milestones (core Python `tretlager/core`, UI PySide6 + Kirigam
       wallet dialog can sit behind the Tretlager window (tinytin, 2026-12-07): after a few seconds
       say "Unlock the keyring" and raise the dialog if possible
 
+- [ ] Mouse clicks do not reach Zwift when its monitor is not at the X11 origin (tinytin,
+      2026-12-10: HDMI 1680×1050 scale 1 above the panel, panel scale 2 → XWayland puts eDP at
+      +276+2100; the clicks reach XWayland with correct root coordinates, Zwift ignores them;
+      eDP moved to 0,0 → clicks work at once, without a restart). Keyboard is not affected.
+      Wine has UseXRandR=N (setup.py) and logs "Changing DISPLAY2 display settings returned -2".
+      Open: find out whether "primary not at origin" or "any offset" is the trigger, then a
+      notice before the start (Plasma: kscreen positions) or a fix in Wine's monitor handling
+- [ ] Zwift's window has a fixed size (min = max, here 2870×1739), so KWin cannot maximise it;
+      check where Zwift takes the size from with two monitors
+
 ## Voice chat
 - [x] Plan and mockup with variants (docs/mockups/voice-chat.html); decided 2026-12-08: triggers by button, wake word optional (C), countdown
 - [x] whisper.cpp + Vosk wake word, model downloads, shortcut portal, Di2 and watch action, box over Zwift (docs/voice-chat.md)

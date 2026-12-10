@@ -44,6 +44,9 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   (flatpak-builder rebuilds every module after a changed one).
 
 ### Fixed
+- Watch remote: after Tretlager was restarted the watch stayed connected to the old Bluetooth
+  service and its actions never reached Zwift ("no connection"). Quitting now disconnects the
+  watch, so it finds the new service by itself (Wristpilot core).
 - Zwift did not connect to the trainer and heart rate strap when the Wristpilot steering device
   (Sterzo) was announced at the same time: Zwift took tinytin's Wi-Fi address for all devices
   instead of the announced 127.0.0.1 and hit a bridge that listened on loopback only ("Connection

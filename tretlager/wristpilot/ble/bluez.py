@@ -60,10 +60,12 @@ class _Characteristic(ServiceInterface):
 
     @method()
     def ReadValue(self, options: "a{sv}") -> "ay":  # noqa: N802
+        self.owner._seen(options)
         return self.value
 
     @method()
     async def WriteValue(self, value: "ay", options: "a{sv}"):  # noqa: N802
+        self.owner._seen(options)
         if self.uuid == protocol.COMMAND_UUID:
             await self.owner._written(bytes(value))
 
@@ -137,6 +139,7 @@ class BluezPeripheral(Peripheral):
                       SERVICE_PATH + "/char2": self.info_char}
         self.advertised = False
         self.registered = False
+        self.clients: set[str] = set()   # BlueZ device paths of watches that used the service
 
     async def _bluez(self, path, interface, member, signature="", body=None):
         reply = await self.bus.call(Message(destination=BLUEZ, path=path, interface=interface,
@@ -184,6 +187,25 @@ class BluezPeripheral(Peripheral):
         if reply:
             self.status.set(reply)
 
+    def _seen(self, options: dict) -> None:
+        dev = options.get("device")
+        path = dev.value if isinstance(dev, Variant) else dev
+        if path:
+            self.clients.add(str(path))
+
+    async def _disconnect_clients(self) -> None:
+        """Drop the link to every watch that used the service. The watch is not bonded, so BlueZ
+        sends it no "Service Changed": after a restart it kept the old link and wrote into a GATT
+        application that no longer existed (tinytin, 2026-12-10). Disconnected, it scans again
+        and finds the new one. Only these devices: headphones on the same adapter stay."""
+        for path in sorted(self.clients):
+            try:
+                await self._bluez(path, "org.bluez.Device1", "Disconnect")
+                log.info("disconnected the watch (%s) so it finds the service again", path.rsplit("/", 1)[-1])
+            except Exception as e:
+                log.debug("Disconnect %s: %s", path, e)
+        self.clients.clear()
+
     def _subscription(self, on: bool) -> None:
         self.subscribed = on
         log.info("watch %s notifications", "subscribed to" if on else "unsubscribed from")
@@ -194,6 +216,7 @@ class BluezPeripheral(Peripheral):
     async def stop(self) -> None:
         if not self.bus:
             return
+        await self._disconnect_clients()
         for registered, iface, member, path in (
                 (self.advertised, "org.bluez.LEAdvertisingManager1", "UnregisterAdvertisement", ADV_PATH),
                 (self.registered, "org.bluez.GattManager1", "UnregisterApplication", APP_PATH)):

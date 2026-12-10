@@ -12,7 +12,7 @@ import ctypes
 import ctypes.util
 
 from ..keys import Key
-from . import ZWIFT_PROCESS, KeySink, SinkError, WindowState
+from . import ZWIFT_DESKTOP_TITLE, ZWIFT_PROCESS, KeySink, SinkError, WindowState
 
 XA_WINDOW = 33
 CLIENT_MESSAGE = 33
@@ -60,6 +60,7 @@ class X11:
         x.XFree.argtypes = [ctypes.c_void_p]
         x.XFlush.argtypes = [ctypes.c_void_p]
         x.XCloseDisplay.argtypes = [ctypes.c_void_p]
+        x.XFetchName.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.POINTER(ctypes.c_void_p)]
         x.XKeysymToKeycode.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
         x.XKeysymToKeycode.restype = ctypes.c_ubyte
         t.XTestFakeKeyEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_int, ctypes.c_ulong]
@@ -102,8 +103,17 @@ class X11:
                 self.x.XFree(p)
         return names
 
-    def find(self, wm_class: str) -> list[int]:
-        return [w for w in self._windows_prop(self.root, b"_NET_CLIENT_LIST") if wm_class in self.wm_class(w)]
+    def name(self, win: int) -> str:
+        raw = ctypes.c_void_p()
+        if not win or not self.x.XFetchName(self.dpy, win, ctypes.byref(raw)) or not raw.value:
+            return ""
+        out = ctypes.string_at(raw.value).decode(errors="replace")
+        self.x.XFree(raw)
+        return out
+
+    def find(self, wm_class: str, title: str | None = None) -> list[int]:
+        return [w for w in self._windows_prop(self.root, b"_NET_CLIENT_LIST")
+                if wm_class in self.wm_class(w) and (title is None or self.name(w) == title)]
 
     def active(self) -> int:
         wins = self._windows_prop(self.root, b"_NET_ACTIVE_WINDOW")
@@ -134,16 +144,26 @@ class X11:
 class XTestSink(KeySink):
     name = "xtest"
 
-    def __init__(self, display: str | None = None, wm_class: str = ZWIFT_PROCESS) -> None:
+    def __init__(self, display: str | None = None, wm_class: str = ZWIFT_PROCESS,
+                 desktop_title: str | None = ZWIFT_DESKTOP_TITLE) -> None:
         self.x11 = X11(display)
         self.wm_class = wm_class
+        self.desktop_title = desktop_title
+
+    def _windows(self) -> list[int]:
+        """Zwift's window; with two monitors Tretlager runs Zwift in a Wine virtual desktop, whose
+        window (WM_CLASS explorer.exe) is then the one the window manager knows."""
+        wins = self.x11.find(self.wm_class)
+        if not wins and self.desktop_title:
+            wins = self.x11.find("explorer.exe", self.desktop_title)
+        return wins
 
     def window(self) -> WindowState:
-        wins = self.x11.find(self.wm_class)
+        wins = self._windows()
         return WindowState(running=bool(wins), focused=self.x11.active() in wins if wins else False)
 
     def activate(self) -> bool:
-        wins = self.x11.find(self.wm_class)
+        wins = self._windows()
         if not wins:
             return False
         self.x11.activate(wins[0])

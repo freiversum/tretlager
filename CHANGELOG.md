@@ -44,6 +44,18 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   (flatpak-builder rebuilds every module after a changed one).
 
 ### Fixed
+- Mouse clicks did not reach Zwift with two or more monitors (the keyboard worked). Tretlager
+  keeps Zwift from changing the resolution (`UseXRandR=N`); without XRandR, Wine read a wrong
+  monitor list (on tinytin both monitors as `0,0 1680x1050`), and clicks only arrived while the
+  Zwift window happened to lie inside that one rectangle. With two or more monitors Zwift now
+  runs in its own Wine virtual desktop of the size of its monitor (the remembered one, else the
+  primary). A small helper (`ZwiftFill.exe`) removes Zwift's Windows caption inside it and lets
+  Zwift fill it. Under Plasma the desktop lies borderless over the whole monitor, above the panel,
+  and stays on top only while it is active, so Alt+Tab works and the gear display stays visible
+  (real fullscreen would hide it). Under GNOME it goes fullscreen. New choice *Zwift window* in
+  the overview: Automatic (default), Own Wine desktop, Directly (as before). The watch remote
+  also finds Zwift inside the desktop (Wristpilot core). Plan and tests in
+  `docs/virtual-desktop.md`.
 - Watch remote: after Tretlager was restarted the watch stayed connected to the old Bluetooth
   service and its actions never reached Zwift ("no connection"). Quitting now disconnects the
   watch, so it finds the new service by itself (Wristpilot core).

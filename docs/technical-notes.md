@@ -89,7 +89,7 @@ Under GNOME Tretlager shows the Breeze style but follows GNOME's light/dark mode
 | Sensor never connects (Garmin HRM-Pro on Intel AX201) | Known chip incompatibility; plug in a USB Bluetooth stick and choose it as the adapter under *Sensors*. If it still hangs afterwards: `systemctl restart bluetooth` (root) or reboot. |
 | Zwift finds no sensors | The bridge must be running (*Sensors*), Avahi must be running; in Zwift pair “Wahoo KICKR …” or “Wahoo HRM …”. |
 | “No keyring available” | Start and unlock KWallet or GNOME Keyring. |
-| Keyboard works in Zwift, mouse clicks do not (second monitor) | The monitor showing Zwift must start at the top left of the desktop layout (X11 position 0,0). With mixed scaling (external monitor 1, panel 2) it can sit far off the origin in XWayland; arrange it at the top left in *System Settings » Display*, no Zwift restart needed (tinytin, 2026-12-10). |
+| Keyboard works in Zwift, mouse clicks do not (second monitor) | Overview → *Zwift window* on *Automatic* (or *Own Wine desktop*): Zwift then runs in a Wine virtual desktop and clicks arrive on every monitor. Background in `docs/virtual-desktop.md`. |
 | Zwift hangs after switching between power supply and battery | NVIDIA driver (Xid); quit Zwift with Alt+F4 and restart it on the power supply. |
 
 ## Known limitations

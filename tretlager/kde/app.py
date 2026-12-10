@@ -18,7 +18,7 @@ from .. import APP_ID, BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH, __version__, build_i
 from . import desktopstyle, zwiftwindow
 from .shiftplayer import ShiftPlayer
 from .i18n import LocalizedContext
-from ..core import applog, awake, bridgectl, btcompat, debug, display, gearoverlay, shiftsound, gnomealive, helpdoc, instance, launch, login, media, power, prepare, report, setup, state, systemcheck, voicechat, watchremote, wine
+from ..core import applog, awake, bridgectl, btcompat, debug, display, gearoverlay, shiftsound, gnomealive, helpdoc, instance, launch, login, media, power, prepare, report, setup, state, systemcheck, voicechat, watchremote, wine, winedesktop
 from ..i18n import LANGUAGE, _, ngettext
 
 # Embedded sign-in (as in the official launcher): needs QtWebEngine. Without the module,
@@ -905,6 +905,25 @@ class Backend(QObject):
         applog.info("Keep screen on %s", "on" if on else "off")
         self.keepScreenOnChanged.emit()
         self._update_awake()
+
+    # --- Zwift window with two or more monitors (core/winedesktop.py) ---
+
+    windowModeChanged = Signal()
+
+    @Property(str, notify=windowModeChanged)
+    def windowMode(self) -> str:
+        return winedesktop.mode()
+
+    @Slot(str)
+    def setWindowMode(self, value: str) -> None:
+        winedesktop.set_mode(value)
+        applog.info("Zwift window: %s", winedesktop.mode())
+        self.windowModeChanged.emit()
+
+    @Property(int, constant=True)
+    def monitorCount(self) -> int:
+        """Monitors at Tretlager's start; the row explains what "Automatic" does now."""
+        return len(winedesktop.monitors())
 
     # --- Zwift's photos and clips after the ride ---
 

@@ -366,8 +366,9 @@ Implementation in milestones (core Python `tretlager/core`, UI PySide6 + Kirigam
       eDP moved to 0,0 → clicks work at once, without a restart). Keyboard is not affected.
       Wine has UseXRandR=N (setup.py) and logs "Changing DISPLAY2 display settings returned -2".
       Cause found: with UseXRandR=N Wine lists both monitors as 0,0 1680x1050; UseXRandR=Y
-      crashed Zwift; a Wine virtual desktop fixes it on both monitors. Plan: docs/virtual-desktop.md,
-      mockup docs/mockups/two-monitors.html, waiting for decisions D1–D3
+      crashed Zwift; a Wine virtual desktop fixes it on both monitors. Built 2026-12-10
+      (docs/virtual-desktop.md); open: the checks listed there in the Flatpak (GNOME, clips,
+      watch remote, one monitor)
 - [ ] Zwift's window has a fixed size (min = max, here 2870×1739), so KWin cannot maximise it;
       check where Zwift takes the size from with two monitors
 

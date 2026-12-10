@@ -29,9 +29,11 @@ _ERROR_HANDLER = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p
 _ignore_errors = _ERROR_HANDLER(lambda _d, _e: 0)  # the default handler would end the process
 
 
-def maximize(wm_class: str) -> bool:
-    """Maximise the first normal window whose WM_CLASS (name or class) equals `wm_class`
-    (case-insensitive). False if there is no X display, no such window or the call failed."""
+def maximize(wm_class: str, title: str | None = None, fullscreen: bool = False) -> bool:
+    """Maximise every window whose WM_CLASS (name or class) equals `wm_class` (case-insensitive)
+    and, if given, whose WM_NAME equals `title`; `fullscreen` asks for fullscreen instead (the
+    Wine desktop with two monitors, core/winedesktop.py). False if there is no X display, no such
+    window or the call failed."""
     name = ctypes.util.find_library("X11")
     if not name:
         return False
@@ -50,6 +52,7 @@ def maximize(wm_class: str) -> bool:
         ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_void_p)]
     x.XSendEvent.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.c_int, ctypes.c_long, ctypes.c_void_p]
     x.XFree.argtypes = [ctypes.c_void_p]
+    x.XFetchName.argtypes = [ctypes.c_void_p, ctypes.c_ulong, ctypes.POINTER(ctypes.c_void_p)]
     x.XSetErrorHandler(_ignore_errors)
     dpy = x.XOpenDisplay(None)
     if not dpy:
@@ -78,9 +81,20 @@ def maximize(wm_class: str) -> bool:
                 x.XFree(hint.res_class)
             if wanted not in names:
                 continue
+            if title is not None:
+                raw = ctypes.c_void_p()
+                name = ""
+                if x.XFetchName(dpy, win, ctypes.byref(raw)) and raw.value:
+                    name = ctypes.string_at(raw.value).decode(errors="replace")
+                    x.XFree(raw)
+                if name != title:
+                    continue
             ev = _ClientMessage(type=CLIENT_MESSAGE, send_event=1, window=win, format=32,
                                 message_type=atom(b"_NET_WM_STATE"))
-            ev.data[:] = [1, atom(b"_NET_WM_STATE_MAXIMIZED_VERT"), atom(b"_NET_WM_STATE_MAXIMIZED_HORZ"), 1, 0]
+            if fullscreen:
+                ev.data[:] = [1, atom(b"_NET_WM_STATE_FULLSCREEN"), 0, 1, 0]
+            else:
+                ev.data[:] = [1, atom(b"_NET_WM_STATE_MAXIMIZED_VERT"), atom(b"_NET_WM_STATE_MAXIMIZED_HORZ"), 1, 0]
             buf = (ctypes.c_long * 24)()  # XEvent is a union of 24 longs
             ctypes.memmove(buf, ctypes.byref(ev), ctypes.sizeof(ev))
             x.XSendEvent(dpy, root, 0, SUBSTRUCTURE_NOTIFY_REDIRECT, buf)

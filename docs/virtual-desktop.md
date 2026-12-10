@@ -1,6 +1,24 @@
 # Zwift in a Wine virtual desktop with two or more monitors
 
-Status: plan, 2026-12-10. Mockup: `docs/mockups/two-monitors.html`. Nothing is built yet.
+Status: built 2026-12-10 (Christoph chose variant B with fullscreen, as V2: borderless over the
+whole monitor instead of real fullscreen, see below). Mockup: `docs/mockups/two-monitors.html`.
+
+## As built
+
+- `core/winedesktop.py`: monitors via RandR, choice (`window.mode`: auto, desktop, direct),
+  registry on every start and after the ride (also removed before a Zwift update).
+- `data/ZwiftFill.cs`: inside the desktop Wine draws Zwift's Windows caption, and Zwift keeps its
+  own size. The helper removes caption and frame and sizes the window to the desktop.
+  `FULLSCREEN=1` in Zwift's prefs.xml is no way out: Zwift then picks a 16:9 mode (2560×1440 on
+  tinytin) and shrinks the desktop to it, the resolution change `UseXRandR=N` is there to prevent.
+- KWin (`launch.COVER_OUTPUT`, `WATCH_SCRIPT`): the desktop window lies borderless over its whole
+  monitor, keep-above only while active, Tretlager's overlays are raised above it. Real
+  fullscreen hid the gear display: KWin puts an active fullscreen window above every keep-above
+  window. KWin 6.7 has no workspace-wide stacking signal; the script follows the windows' own
+  `stackingOrderChanged`.
+- GNOME: `x11window.maximize(..., title=…, fullscreen=True)`; no overlays there.
+- The X11 window title of a named desktop is "Zwift - Wine Desktop" (Wine 11.20). Wine starts the
+  desktop window fullscreen by itself when its size equals the monitor; the KWin script turns that off.
 
 ## Problem
 
@@ -54,15 +72,15 @@ window, whatever the layout. With one monitor nothing changes.
 7. **Report**: one line in the log ("Two monitors: Zwift runs in its own Wine desktop on HDMI-A-1,
    3360×2100"), and a line in `core/report.py`.
 
-## Open decisions (Christoph)
+## Decisions (Christoph, 2026-12-10)
 
-- **D1 Control**: fully automatic (mockup A), automatic with a choice in the Zwift card (B), or
+- **D1 Control: B.** Options were: fully automatic (mockup A), automatic with a choice in the Zwift card (B), or
   B plus a choice of monitor before the start (C).
-- **D2 Window**: fullscreen on the target monitor (no title bar or panel, desktop size = monitor
+- **D2 Window: fullscreen, built as V2** (borderless over the monitor, see "As built"). Options were: fullscreen on the target monitor (no title bar or panel, desktop size = monitor
   size; leaving it needs Alt+Tab or the Meta key), or maximised (title bar and panel stay; the
   desktop size has to match the work area minus the title bar, which Tretlager must compute
   before the start).
-- **D3 Moving during the ride**: the desktop has a fixed size. Moved to a monitor of a different
+- **D3 Moving during the ride: accepted** (the size fits again on the next start). the desktop has a fixed size. Moved to a monitor of a different
   size, Zwift does not fill it until the next start. Accept that, or resize the desktop live?
   The test showed that a maximised desktop window did not make Zwift bigger; whether Wine 11
   resizes the virtual desktop with the window still needs checking.

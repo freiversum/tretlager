@@ -183,6 +183,10 @@ Anmeldeseite von Zwift deshalb in einem eigenen Fenster. **Zwift erlaubt das nic
   außer wenn Kopfhörer oder andere Geräte verbunden sind.
 - [system-suspend-inhibited] **Bildschirm wird während der Fahrt dunkel oder sperrt**: Im
   Hauptfenster *Bildschirm während der Fahrt anlassen* einschalten. Das gilt nur, solange Zwift läuft.
+- [video-display] **Mausklicks kommen in Zwift nicht an (zwei oder mehr Bildschirme)**: In der
+  Übersicht *Zwift-Fenster* auf *Automatisch* lassen. Dann läuft Zwift in einem eigenen Wine-Desktop,
+  der den ganzen Bildschirm füllt, und Klicks kommen auf jedem Bildschirm an. Alt+Tab wechselt wie
+  gewohnt zu anderen Programmen.
 - [network-wireless-disconnected] **Verbindung bricht oft ab**: Rechner näher an den Trainer
   stellen oder einen USB-Bluetooth-Stick mit Verlängerung neben den Trainer legen.
 - [network-bluetooth] **Zwift findet die Sensoren nicht**: Unter *Sensoren* prüfen, ob die Bridge

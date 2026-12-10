@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:57+0100\n"
+"POT-Creation-Date: 2026-12-10 16:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -121,141 +121,155 @@ msgstr ""
 msgid "unknown chip"
 msgstr ""
 
-#: tretlager/core/launch.py:183
+#: tretlager/core/launch.py:227
 msgid "Could not load the KWin script"
 msgstr ""
 
-#: tretlager/core/launch.py:218
+#: tretlager/core/launch.py:264
 msgid "Checking the sensor bridge"
 msgstr ""
 
-#: tretlager/core/launch.py:221
+#: tretlager/core/launch.py:267
 msgid "Checking the sign-in"
 msgstr ""
 
-#: tretlager/core/launch.py:229
+#: tretlager/core/launch.py:276
 #, python-brace-format
 msgid "Wine DPI adjusted to the screen: {dpi}"
 msgstr ""
 
-#: tretlager/core/launch.py:230
+#: tretlager/core/launch.py:277
 msgid "Start Zwift"
 msgstr ""
 
-#: tretlager/core/launch.py:233
+#: tretlager/core/launch.py:280
 msgid "Adjusting the window"
 msgstr ""
 
-#: tretlager/core/launch.py:235 tretlager/kde/app.py:1003
+#: tretlager/core/launch.py:282 tretlager/kde/app.py:1022
 msgid "Zwift is running"
 msgstr ""
 
-#: tretlager/core/launch.py:242
+#: tretlager/core/launch.py:289
 msgid ""
 "Sensors come through the Zwift Companion app, the sensor bridge stays off"
 msgstr ""
 
-#: tretlager/core/launch.py:245
+#: tretlager/core/launch.py:292
 msgid "Sensor bridge not installed, starting without sensors"
 msgstr ""
 
-#: tretlager/core/launch.py:249
+#: tretlager/core/launch.py:296
 msgid "Sensor bridge started"
 msgstr ""
 
-#: tretlager/core/launch.py:256
+#: tretlager/core/launch.py:303
 msgid "Zwift set to search for sensors through the Companion app"
 msgstr ""
 
-#: tretlager/core/launch.py:257
+#: tretlager/core/launch.py:304
 msgid "Zwift set back to its own Bluetooth search"
 msgstr ""
 
-#: tretlager/core/launch.py:259
+#: tretlager/core/launch.py:306
 #, python-brace-format
 msgid "Could not adjust Zwift's sensor setting: {error}"
 msgstr ""
 
-#: tretlager/core/launch.py:271
+#: tretlager/core/launch.py:318
 msgid "New Wine with Tretlager: back to the bundled version"
 msgstr ""
 
-#: tretlager/core/launch.py:277 tretlager/core/launch.py:278
+#: tretlager/core/launch.py:324 tretlager/core/launch.py:325
 #, python-brace-format
 msgid "Completing setup: {step}"
 msgstr ""
 
-#: tretlager/core/launch.py:282
+#: tretlager/core/launch.py:329
 msgid "Check setup"
 msgstr ""
 
-#: tretlager/core/launch.py:284
+#: tretlager/core/launch.py:331
 msgid "The setup could not be checked."
 msgstr ""
 
-#: tretlager/core/launch.py:291
+#: tretlager/core/launch.py:338
 #, python-brace-format
 msgid "Could not check for updates: {error}"
 msgstr ""
 
-#: tretlager/core/launch.py:298
+#: tretlager/core/launch.py:345
 #, python-brace-format
 msgid "Updating Zwift ({old} → {new})"
 msgstr ""
 
-#: tretlager/core/launch.py:302
+#: tretlager/core/launch.py:349
 #, python-brace-format
 msgid "Zwift update: {gb} GB to download"
 msgstr ""
 
-#: tretlager/core/launch.py:315
+#: tretlager/core/launch.py:362
 #, python-brace-format
 msgid "{title}: {done} of {total} GB"
 msgstr ""
 
-#: tretlager/core/launch.py:319
+#: tretlager/core/launch.py:366
 #, python-brace-format
 msgid "{title}, for {n} minute"
 msgid_plural "{title}, for {n} minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tretlager/core/launch.py:322
+#: tretlager/core/launch.py:369
 #, python-brace-format
 msgid "Zwift updated to {version}"
 msgstr ""
 
-#: tretlager/core/launch.py:325
+#: tretlager/core/launch.py:372
 msgid ""
 "The Zwift update did not finish. Tretlager continues it on the next start."
 msgstr ""
 
-#: tretlager/core/launch.py:342
+#: tretlager/core/launch.py:389
 msgid "Could not compile the start helper."
 msgstr ""
 
-#: tretlager/core/launch.py:354
+#: tretlager/core/launch.py:397
+#, python-brace-format
+msgid ""
+"Several monitors: Zwift runs in its own Wine desktop on {monitor} ({size})"
+msgstr ""
+
+#: tretlager/core/launch.py:416
+msgid "Could not compile the window helper; Zwift keeps its frame"
+msgstr ""
+
+#: tretlager/core/launch.py:421
+msgid "Zwift's window was not found in the Wine desktop"
+msgstr ""
+
+#: tretlager/core/launch.py:432
 msgid "GNOME: \"not responding\" check switched off while Zwift runs"
 msgstr ""
 
-#: tretlager/core/launch.py:379
+#: tretlager/core/launch.py:458
 msgid "The Zwift launcher does not start."
 msgstr ""
 
-#: tretlager/core/launch.py:396
+#: tretlager/core/launch.py:475
 #, python-brace-format
 msgid "Could not start Zwift (RunFromProcess, code {code})."
 msgstr ""
 
-#: tretlager/core/launch.py:399
+#: tretlager/core/launch.py:478
 msgid "Could not start Zwift (timed out)."
 msgstr ""
 
-#: tretlager/core/launch.py:416
+#: tretlager/core/launch.py:500 tretlager/core/launch.py:503
 msgid "Could not maximise the Zwift window"
 msgstr ""
 
-#: tretlager/core/launch.py:433
+#: tretlager/core/launch.py:522
 msgid "Sensor bridge stopped"
 msgstr ""
 
@@ -796,72 +810,72 @@ msgstr ""
 msgid "Zwift ride"
 msgstr ""
 
-#: tretlager/kde/app.py:934
+#: tretlager/kde/app.py:953
 msgid "Zwift has not saved anything there yet"
 msgstr ""
 
-#: tretlager/kde/app.py:955
+#: tretlager/kde/app.py:974
 msgid "valid"
 msgstr ""
 
-#: tretlager/kde/app.py:955
+#: tretlager/kde/app.py:974
 msgid "renewed at start"
 msgstr ""
 
-#: tretlager/kde/app.py:956
+#: tretlager/kde/app.py:975
 msgid "expired – please sign in again"
 msgstr ""
 
-#: tretlager/kde/app.py:957
+#: tretlager/kde/app.py:976
 msgid "not signed in"
 msgstr ""
 
-#: tretlager/kde/app.py:960
+#: tretlager/kde/app.py:979
 #, python-brace-format
 msgid ", renewal for {n} more day"
 msgid_plural ", renewal for {n} more days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: tretlager/kde/app.py:979
+#: tretlager/kde/app.py:998
 msgid "Preparing the start"
 msgstr ""
 
-#: tretlager/kde/app.py:1000
+#: tretlager/kde/app.py:1019
 #, python-brace-format
 msgid "Unexpected error ({name})"
 msgstr ""
 
-#: tretlager/kde/app.py:1022
+#: tretlager/kde/app.py:1041
 #, python-brace-format
 msgid "{version} kept as the proven Wine version"
 msgstr ""
 
-#: tretlager/kde/app.py:1025
+#: tretlager/kde/app.py:1044
 msgid "Zwift closed"
 msgstr ""
 
-#: tretlager/kde/app.py:1044
+#: tretlager/kde/app.py:1063
 msgid "Could not handle Zwift's photos and clips"
 msgstr ""
 
-#: tretlager/kde/app.py:1050
+#: tretlager/kde/app.py:1069
 #, python-brace-format
 msgid ""
 "Moved {photos} photos and {clips} clips to your Pictures and Videos folders"
 msgstr ""
 
-#: tretlager/kde/app.py:1051
+#: tretlager/kde/app.py:1070
 #, python-brace-format
 msgid "Moved {photos} photos and {clips} clips to the trash"
 msgstr ""
 
-#: tretlager/kde/app.py:1059
+#: tretlager/kde/app.py:1078
 #, python-brace-format
 msgid "NVIDIA driver reported {errors}"
 msgstr ""
 
-#: tretlager/kde/app.py:1119
+#: tretlager/kde/app.py:1138
 #, python-brace-format
 msgid "Could not save the error report ({name})."
 msgstr ""
@@ -1421,7 +1435,7 @@ msgstr ""
 msgid "Log"
 msgstr ""
 
-#: tretlager/kde/qml/LoginPage.qml:10 tretlager/kde/qml/MainPage.qml:303
+#: tretlager/kde/qml/LoginPage.qml:10 tretlager/kde/qml/MainPage.qml:318
 msgid "Sign-in"
 msgstr ""
 
@@ -1833,60 +1847,98 @@ msgid ""
 "break."
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:275
-msgid "Photos and clips after the ride"
-msgstr ""
-
-#: tretlager/kde/qml/MainPage.qml:276
-msgid "They stay in Zwift's own folder in the Wine environment."
+#: tretlager/kde/qml/MainPage.qml:275 tretlager/kde/qml/WatchRemotePage.qml:70
+msgid "Zwift window"
 msgstr ""
 
 #: tretlager/kde/qml/MainPage.qml:277
-msgid "They are moved to %1 and %2."
+msgid ""
+"Several monitors: Zwift runs in its own Wine desktop so that mouse clicks "
+"arrive."
 msgstr ""
 
 #: tretlager/kde/qml/MainPage.qml:278
+msgid ""
+"With two or more monitors Zwift runs in its own Wine desktop, otherwise "
+"directly."
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:279
+msgid "Zwift always runs in its own Wine desktop, covering the whole monitor."
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:280
+msgid ""
+"Zwift always runs directly. With two or more monitors mouse clicks may not "
+"arrive."
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:282
+msgid "Automatic"
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:282
+msgid "Own Wine desktop"
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:282
+msgid "Directly"
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:290
+msgid "Photos and clips after the ride"
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:291
+msgid "They stay in Zwift's own folder in the Wine environment."
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:292
+msgid "They are moved to %1 and %2."
+msgstr ""
+
+#: tretlager/kde/qml/MainPage.qml:293
 msgid ""
 "Zwift has already uploaded the photos to Zwift or Strava. Photos and clips "
 "of the ride go to the trash."
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:280
+#: tretlager/kde/qml/MainPage.qml:295
 msgid "Keep with Zwift"
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:280
+#: tretlager/kde/qml/MainPage.qml:295
 msgid "Move to Pictures and Videos"
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:280
+#: tretlager/kde/qml/MainPage.qml:295
 msgid "Move to the trash"
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:296
+#: tretlager/kde/qml/MainPage.qml:311
 msgid "Open folder"
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:297
+#: tretlager/kde/qml/MainPage.qml:312
 msgid "Photos"
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:298
+#: tretlager/kde/qml/MainPage.qml:313
 msgid "Clips"
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:307
+#: tretlager/kde/qml/MainPage.qml:322
 msgid ""
 "The official sign-in does not work on Linux, so it runs through a separate "
 "sign-in window. This contradicts Zwift's terms of service. The session is "
 "only stored in this computer's keyring."
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:312
+#: tretlager/kde/qml/MainPage.qml:327
 msgid "Sign in again…"
 msgstr ""
 
-#: tretlager/kde/qml/MainPage.qml:319
+#: tretlager/kde/qml/MainPage.qml:334
 msgid "Log of the last start…"
 msgstr ""
 
@@ -3131,10 +3183,6 @@ msgstr ""
 
 #: tretlager/kde/qml/WatchRemotePage.qml:66
 msgid "not connected – start Wristpilot on the watch"
-msgstr ""
-
-#: tretlager/kde/qml/WatchRemotePage.qml:70
-msgid "Zwift window"
 msgstr ""
 
 #: tretlager/kde/qml/WatchRemotePage.qml:72

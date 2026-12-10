@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from . import bridgectl, debug, display, gnomealive, login, paths, setup, state, wine, x11window, zwiftprefs
+from . import bridgectl, debug, display, gnomealive, login, paths, setup, state, wine, winedesktop, x11window, zwiftprefs
 from .manifest import UpdateProgress, remote_version  # noqa: F401 (also for callers of launch)
 from ..i18n import _, ngettext
 
@@ -79,11 +79,25 @@ def process_running(name: str, proc: Path = Path("/proc")) -> bool:
     return False
 
 
-ZWIFT_WINDOW = """(w) => (w.resourceClass || "").toLowerCase() === "zwiftapp.exe" && w.normalWindow"""
+# Zwift's own window, or with two monitors the Wine desktop it runs in (core/winedesktop.py).
+ZWIFT_DESKTOP = f"""(w) => (w.resourceClass || "").toLowerCase() === "explorer.exe" && w.caption === {json.dumps(winedesktop.TITLE)}"""
+ZWIFT_WINDOW = f"""(w) => w.normalWindow && ((w.resourceClass || "").toLowerCase() === "zwiftapp.exe" || ({ZWIFT_DESKTOP})(w))"""
+# Tretlager's own windows over Zwift (core/gearoverlay.py): raised above the Wine desktop.
+OVERLAY_CAPTIONS = ("Tretlager Gear", "Tretlager Voice")
 # Tretlager listens here while Zwift runs; the KWin watch script reports the window's monitor.
 WINDOW_BUS_NAME = "de.linuxundich.Tretlager"
 WINDOW_OBJECT_PATH = "/de/linuxundich/Tretlager/ZwiftWindow"
 WINDOW_INTERFACE = "de.linuxundich.Tretlager.ZwiftWindow"
+
+
+# KWin: the Wine desktop borderless over its whole monitor, also over the panel (not fullscreen).
+COVER_OUTPUT = """const g = w.output.geometry;
+        w.fullScreen = false;
+        w.noBorder = true;
+        w.keepAbove = (workspace.activeWindow === w);
+        if (w.frameGeometry.x !== g.x || w.frameGeometry.y !== g.y || w.frameGeometry.width !== g.width || w.frameGeometry.height !== g.height) {
+            w.frameGeometry = {x: g.x, y: g.y, width: g.width, height: g.height};
+        }"""
 
 
 def maximize_script(output: str | None) -> str:
@@ -95,11 +109,14 @@ def maximize_script(output: str | None) -> str:
     """
     return f"""
 const isZwift = {ZWIFT_WINDOW};
+const isDesktop = {ZWIFT_DESKTOP};
 const target = workspace.screens.find((s) => s.name === {json.dumps(output)});
 for (const w of workspace.windowList()) {{
     if (!isZwift(w)) continue;
     if (target && w.output !== target) {{
         workspace.sendClientToScreen(w, target);
+    }} else if (isDesktop(w)) {{
+        {COVER_OUTPUT}
     }} else {{
         w.setMaximize(true, true);
     }}
@@ -109,18 +126,47 @@ for (const w of workspace.windowList()) {{
 
 WATCH_SCRIPT = f"""
 const isZwift = {ZWIFT_WINDOW};
+const isDesktop = {ZWIFT_DESKTOP};
+const overlays = {json.dumps(list(OVERLAY_CAPTIONS))};
 function report(w) {{
     if (w.output) {{
         callDBus("{WINDOW_BUS_NAME}", "{WINDOW_OBJECT_PATH}", "{WINDOW_INTERFACE}", "SetOutput", w.output.name);
     }}
 }}
+function cover(w) {{
+    {COVER_OUTPUT}
+}}
+// The Wine desktop lies above the panel as a keep-above window while it is active, so that other
+// programs come to the front with Alt+Tab; Tretlager's overlays stay above it (real fullscreen
+// would hide them, KWin puts an active fullscreen window above every keep-above window).
+function arrange() {{
+    const active = workspace.activeWindow;
+    let top = null;
+    for (const w of workspace.windowList()) {{
+        if (!isDesktop(w)) continue;
+        w.keepAbove = (w === active);
+        top = w;
+    }}
+    if (!top) return;
+    const order = workspace.stackingOrder;
+    const zIndex = order.indexOf(top);
+    for (const w of order) {{
+        if (overlays.includes(w.caption) && order.indexOf(w) < zIndex) workspace.raiseWindow(w);
+    }}
+}}
 function watch(w) {{
-    if (!isZwift(w)) return;
-    w.outputChanged.connect(() => report(w));
-    report(w);
+    if (isZwift(w)) {{
+        w.outputChanged.connect(() => {{ report(w); if (isDesktop(w)) cover(w); }});
+        report(w);
+    }}
+    // KWin 6.7 has no workspace-wide stacking signal; a click raises the active Wine desktop
+    // above the overlays, so follow the desktop and the overlays themselves.
+    if (isDesktop(w) || overlays.includes(w.caption)) w.stackingOrderChanged.connect(arrange);
+    arrange();
 }}
 workspace.windowList().forEach(watch);
 workspace.windowAdded.connect(watch);
+workspace.windowActivated.connect(arrange);
 """
 WATCH_SCRIPT_NAME = "tretlager-watch"
 # Zwift writes this once its interface is up. Resizes before that only reach Zwift once the world
@@ -190,9 +236,10 @@ def run_kwin_script(name: str, source: str, log: Callable[[str], None], keep: bo
         os.unlink(script)
 
 
-def maximize_window_kde(log: Callable[[str], None]) -> bool:
-    """Maximise the Zwift window under KWin (above the Plasma panel), on the monitor of the last ride."""
-    output = state.load().get("window", {}).get("output")
+def maximize_window_kde(log: Callable[[str], None], output: str | None = None) -> bool:
+    """Maximise the Zwift window under KWin (above the Plasma panel), on `output` or the monitor
+    of the last ride; the Wine desktop lies borderless over the whole monitor instead."""
+    output = output or state.load().get("window", {}).get("output")
     return run_kwin_script("tretlager-maximize", maximize_script(output), log)
 
 
@@ -206,6 +253,7 @@ class Launcher:
         self.progress = progress
         self.log = log
         self.updating = updating
+        self.desktop: winedesktop.Monitor | None = None  # Wine desktop of this launch (core/winedesktop.py)
         self.ctx = setup.Context(log=log, progress=lambda _step, pct, text: progress(text, pct) if text else None)
 
     @property
@@ -223,6 +271,7 @@ class Launcher:
         if token is None:
             raise NeedLogin()
         self.reconcile()
+        self.set_desktop(None)  # a Zwift update starts the launcher: never inside a leftover desktop
         self.update_if_needed()
         dpi = display.ensure_dpi(paths.PREFIX, self.ctx.run)
         if dpi:
@@ -342,6 +391,37 @@ class Launcher:
                 raise LaunchError(_("Could not compile the start helper."))
         return exe
 
+    def set_desktop(self, mon: winedesktop.Monitor | None) -> None:
+        """Zwift in a Wine virtual desktop of the size of `mon`, or directly (None)."""
+        self.desktop = mon
+        winedesktop.apply(lambda cmd: subprocess.run(cmd, env=self.env, capture_output=True, timeout=60), mon)
+        if mon:
+            self.log(_("Several monitors: Zwift runs in its own Wine desktop on {monitor} ({size})")
+                     .format(monitor=mon.name, size=f"{mon.width} × {mon.height}"))
+
+    def zwift_fill(self) -> Path | None:
+        """Compile ZwiftFill.exe (like RunFromProcess); None if that fails."""
+        work = paths.CACHE / "fill"
+        exe, src = work / "ZwiftFill.exe", work / "ZwiftFill.cs"
+        if not exe.exists() or not src.exists() or src.read_bytes() != winedesktop.FILL_SRC.read_bytes():
+            work.mkdir(parents=True, exist_ok=True)
+            exe.unlink(missing_ok=True)
+            shutil.copy(winedesktop.FILL_SRC, src)
+            self.ctx.run(["wine", setup.CSC, "/nologo", "/target:exe", "/platform:x64", "/out:ZwiftFill.exe",
+                          "ZwiftFill.cs"], cwd=work)
+        return exe if exe.exists() else None
+
+    def fill_desktop(self) -> None:
+        """Remove Zwift's Windows caption inside the desktop and let Zwift fill it."""
+        exe = self.zwift_fill()
+        if exe is None:
+            self.log(_("Could not compile the window helper; Zwift keeps its frame"))
+            return
+        r = subprocess.run(["wine", str(exe), "30"], cwd=exe.parent, env=self.env, capture_output=True,
+                           text=True, timeout=90)
+        if r.returncode != 0:
+            self.log(_("Zwift's window was not found in the Wine desktop"))
+
     def ensure_display_settings(self) -> None:
         """Block resolution changes on every launch, also for prefixes from older Tretlager versions."""
         reg = r"HKCU\Software\Wine\X11 Driver"
@@ -354,6 +434,7 @@ class Launcher:
             self.log(_("GNOME: \"not responding\" check switched off while Zwift runs"))
         rfp = self.run_from_process()
         self.ensure_display_settings()
+        self.set_desktop(winedesktop.target())
         self.ctx.wineserver_kill()
         setup.refresh_gst_registry(self.env)
         # A file, not a pipe: Zwift inherits the descriptor and keeps it open until it exits.
@@ -406,11 +487,19 @@ class Launcher:
         deadline = time.monotonic() + UI_TIMEOUT
         while time.monotonic() < deadline and not zwift_ui_ready(started):
             time.sleep(2)
+        desktop = self.desktop
+        if desktop:
+            self.fill_desktop()
         # First run moves the window to the remembered monitor, the next one maximises it;
         # maximising more than once does no harm.
         for _attempt in range(3):
             if kwin_available():
-                if not maximize_window_kde(self.log):
+                if not maximize_window_kde(self.log, desktop.name if desktop else None):
+                    return
+            elif desktop:
+                # GNOME: real fullscreen; there are no overlays to keep visible
+                if not x11window.maximize("explorer.exe", title=winedesktop.TITLE, fullscreen=True):
+                    self.log(_("Could not maximise the Zwift window"))
                     return
             elif not x11window.maximize("zwiftapp.exe"):
                 self.log(_("Could not maximise the Zwift window"))
@@ -427,6 +516,8 @@ class Launcher:
         unload_kwin_script(WATCH_SCRIPT_NAME)
         gnomealive.restore()
         self.ctx.wineserver_kill()
+        if self.desktop:
+            self.set_desktop(None)
         try:
             if bridgectl.is_running() and not bridgectl.autostart():
                 bridgectl.set_running(False)

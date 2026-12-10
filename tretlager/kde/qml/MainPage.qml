@@ -271,6 +271,21 @@ ColumnsPage {
             }
             FormCard.FormDelegateSeparator {}
             FormCard.FormComboBoxDelegate {
+                readonly property var modes: ["auto", "desktop", "direct"]
+                text: i18n("Zwift window")
+                description: [backend.monitorCount > 1
+                                  ? i18n("Several monitors: Zwift runs in its own Wine desktop so that mouse clicks arrive.")
+                                  : i18n("With two or more monitors Zwift runs in its own Wine desktop, otherwise directly."),
+                              i18n("Zwift always runs in its own Wine desktop, covering the whole monitor."),
+                              i18n("Zwift always runs directly. With two or more monitors mouse clicks may not arrive.")][Math.max(0, currentIndex)]
+                icon.name: "video-display"
+                model: [i18n("Automatic"), i18n("Own Wine desktop"), i18n("Directly")]
+                currentIndex: modes.indexOf(backend.windowMode)
+                enabled: !page.la.zwiftRunning
+                onActivated: index => backend.setWindowMode(modes[index])
+            }
+            FormCard.FormDelegateSeparator {}
+            FormCard.FormComboBoxDelegate {
                 readonly property var modes: ["keep", "move", "trash"]
                 text: i18n("Photos and clips after the ride")
                 description: [i18n("They stay in Zwift's own folder in the Wine environment."),

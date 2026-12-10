@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Callable
 
 from .. import __version__, build_id
-from . import bridgectl, debug, display, paths, power, setup, state, systemcheck, wine
+from . import bridgectl, debug, display, paths, power, setup, state, systemcheck, wine, winedesktop
 
 # Large logs: keep the beginning (configuration, start) and above all the end (crash).
 MAX_BYTES = 6_000_000
@@ -126,6 +126,10 @@ def system_report(screens: list[dict] | None = None) -> str:
     item("KWin XWayland scale", _safe(lambda: display._kwin_xwayland_scale(Path.home() / ".config")))
     item("Wine DPI (LogPixels)", _safe(lambda: display.current_dpi(paths.PREFIX)))
     item("Remembered Zwift monitor", _safe(lambda: state.load().get("window", {}).get("output", "–")))
+    item("Zwift window mode", _safe(winedesktop.mode))
+    item("X11 monitors (RandR)", _safe(lambda: ", ".join(f"{m.name} {m.x},{m.y} {m.size}{' primary' if m.primary else ''}"
+                                                          for m in winedesktop.monitors()) or "–"))
+    item("Wine desktop for this start", _safe(lambda: (lambda m: f"{m.name} {m.size}" if m else "none (direct)")(winedesktop.target())))
 
     section("Graphics")
     for gpu in _safe(systemcheck.list_gpus, []) or []:

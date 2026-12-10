@@ -4,6 +4,8 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-10
+
 ### Added
 - *Shifting*: virtual shifting with the buttons of a wireless Shimano Di2 (12-speed). The chain
   stays on one gear; the extra buttons, assigned to D-Fly channels in Shimano E-TUBE, shift 24

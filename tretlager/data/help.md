@@ -178,6 +178,9 @@ using it is at your own risk.**
 - [video-display] **Mouse clicks do not reach Zwift (two or more monitors)**: Leave *Zwift window*
   in the overview on *Automatic*. Then Zwift runs in its own Wine desktop that covers the whole
   monitor, and clicks arrive on every monitor. Alt+Tab switches to other programs as usual.
+- [network-bluetooth] **The watch shows no connection to Zwift**: Zwift must be running. After
+  Tretlager restarts, the watch finds it again by itself; if it does not, choose *Reconnect* in
+  the watch app's menu.
 - [network-wireless-disconnected] **Connection drops often**: Move the computer closer to the
   trainer or place a USB Bluetooth dongle on an extension cable next to the trainer.
 - [network-bluetooth] **Zwift does not find the sensors**: Check under *Sensors* that the bridge

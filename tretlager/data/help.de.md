@@ -187,6 +187,9 @@ Anmeldeseite von Zwift deshalb in einem eigenen Fenster. **Zwift erlaubt das nic
   Übersicht *Zwift-Fenster* auf *Automatisch* lassen. Dann läuft Zwift in einem eigenen Wine-Desktop,
   der den ganzen Bildschirm füllt, und Klicks kommen auf jedem Bildschirm an. Alt+Tab wechselt wie
   gewohnt zu anderen Programmen.
+- [network-bluetooth] **Die Uhr zeigt keine Verbindung zu Zwift**: Zwift muss laufen. Nach einem
+  Neustart von Tretlager findet die Uhr es von selbst wieder; klappt das nicht, im Menü der Uhr-App
+  *Neu verbinden* wählen.
 - [network-wireless-disconnected] **Verbindung bricht oft ab**: Rechner näher an den Trainer
   stellen oder einen USB-Bluetooth-Stick mit Verlängerung neben den Trainer legen.
 - [network-bluetooth] **Zwift findet die Sensoren nicht**: Unter *Sensoren* prüfen, ob die Bridge

@@ -42,7 +42,7 @@ def nvidia_xids(since: float, run=subprocess.run) -> list[int]:
     """
     try:
         res = run(["journalctl", "-k", "--no-pager", "-o", "cat", "--since", f"@{int(since)}", "-g", "NVRM: Xid"],
-                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, timeout=20)
+                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, encoding="utf-8", errors="replace", timeout=20)
     except (OSError, subprocess.TimeoutExpired):
         return []
     return [int(m.group(1)) for m in XID_RE.finditer(res.stdout or "")]

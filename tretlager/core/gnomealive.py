@@ -28,7 +28,7 @@ def available() -> bool:
 
 def _gsettings(*args: str) -> str | None:
     try:
-        r = subprocess.run(["gsettings", *args], capture_output=True, text=True, timeout=5)
+        r = subprocess.run(["gsettings", *args], capture_output=True, encoding="utf-8", errors="replace", timeout=5)
     except (OSError, subprocess.SubprocessError):
         return None
     return r.stdout.strip() if r.returncode == 0 else None

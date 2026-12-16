@@ -120,6 +120,18 @@
 - [x] Network change during the ride: announcement on 127.0.0.1, listening only on loopback (2026-10-29)
 - [ ] Repeat the network change test: cable off/on during the ride
 
+## User reports (GitHub, 2026-12-16)
+
+- [ ] #2 Start fails with UnicodeDecodeError under a Finnish locale: fixed in code (tolerant
+      decoding); confirm with a build on the reporter's machine (Ubuntu 26.04, GNOME), then
+      close the issue
+- [ ] #1 Sensor search finds nothing until Zwift has started: cause open. Error texts and
+      logging are in; next report should show `scan:` lines and the adapter state. Ask for
+      `journalctl -u bluetooth` (at 11:10 on 12-16 activating org.bluez timed out). Chip
+      USB 0b05:17cb
+- [ ] Zwift Click V2 as input for virtual shifting (blog comment; reporter offers to test,
+      Van Rysel D500)
+
 ## Operation (concept: docs/ux-concept.md)
 
 - [x] Decisions: E2 yes, local .deb (later bender), Kirigami first, latest Wine (2026-10-29)

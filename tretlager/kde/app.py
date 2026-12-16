@@ -1015,7 +1015,7 @@ class Backend(QObject):
                 self._report_gpu_errors(started_at)
                 return
             except Exception as e:  # report the type only: exceptions may contain command lines
-                applog.warning("Start failed: %s", type(e).__name__)
+                applog.warning("Start failed: %s at %s", type(e).__name__, applog.where(e))
                 self._launchEvent.emit({"busy": False, "error": _("Unexpected error ({name})").format(name=type(e).__name__), "text": ""})
                 self._after_exit_quietly(launcher)
                 return

@@ -241,7 +241,7 @@ class Installer(Step):
         download(INSTALLER_URL, self.path, ctx, self.id, _("Downloading the installer"))
         ctx.progress(self.id, 100, _("Verifying the signature"))
         r = subprocess.run(["osslsigncode", "verify", "-in", str(self.path), "-CAfile", CA_BUNDLE,
-                            "-TSA-CAfile", CA_BUNDLE], capture_output=True, text=True)
+                            "-TSA-CAfile", CA_BUNDLE], capture_output=True, encoding="utf-8", errors="replace")
         ctx.log(r.stdout[-3000:])
         signer = parse_signer(r.stdout)
         if r.returncode != 0 or "Succeeded" not in r.stdout:
@@ -465,7 +465,7 @@ class Graphics(Step):
         ctx.progress(self.id, 70, _("Running the graphics test"))
         info = {"offload": hybrid}
         env = dict(ctx.wine_env, **graphics_env(info))
-        r = subprocess.run(["wine", "GLTest.exe"], cwd=work, env=env, capture_output=True, text=True, timeout=120)
+        r = subprocess.run(["wine", "GLTest.exe"], cwd=work, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=120)
         ctx.wineserver_kill()
         result = parse_gltest(r.stdout)
         ctx.log(r.stdout.strip())

@@ -32,7 +32,7 @@ def level_db(frame: bytes) -> float:
 def sources(run=subprocess.run) -> list[dict]:
     """Microphones as [{"name", "description"}], without monitors of outputs; [] if unknown."""
     try:
-        r = run(["pactl", "-f", "json", "list", "sources"], capture_output=True, text=True, timeout=5)
+        r = run(["pactl", "-f", "json", "list", "sources"], capture_output=True, encoding="utf-8", errors="replace", timeout=5)
         items = json.loads(r.stdout) if r.returncode == 0 else []
     except (OSError, subprocess.TimeoutExpired, ValueError):
         return []

@@ -7,7 +7,9 @@ at 200 kB (one older file is kept); in debug mode at 2 MB, with the launch steps
 from __future__ import annotations
 
 import logging
+import traceback
 from logging.handlers import RotatingFileHandler
+from pathlib import Path
 
 from . import paths
 
@@ -34,3 +36,11 @@ def set_debug(on: bool) -> None:
     _log.setLevel(logging.DEBUG if on else logging.INFO)
     if _handler is not None:
         _handler.maxBytes = 2_000_000 if on else 200_000
+
+
+def where(e: BaseException) -> str:
+    """Where an exception was raised: "file:line function", the innermost frame inside Tretlager.
+    No message and no source line, both could contain the Zwift token."""
+    frames = traceback.extract_tb(e.__traceback__)
+    own = [f for f in frames if "tretlager" in Path(f.filename).parts] or frames
+    return f"{Path(own[-1].filename).name}:{own[-1].lineno} {own[-1].name}" if own else "?"

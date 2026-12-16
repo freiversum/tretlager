@@ -14,8 +14,8 @@ import signal
 import time
 
 from bleak import BleakScanner
-from bleak.exc import BleakDBusError
-from dbus_fast import NameFlag, RequestNameReply
+from bleak.exc import BleakDBusError, BleakError
+from dbus_fast import DBusError, NameFlag, RequestNameReply
 from dbus_fast.aio import MessageBus
 from dbus_fast.service import ServiceInterface, method, signal as dbus_signal
 
@@ -23,7 +23,7 @@ from .. import BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH, __version__
 from . import adapters, gatt
 from .config import BridgeConfig
 from . import device
-from .device import BridgedDevice, ShiftHooks, connect_lock
+from .device import BridgedDevice, ShiftHooks, connect_lock, describe_error
 from .mdns import Announcer
 from .shifting import BOOST_TIME, Shifter, ShiftingConfig
 from .shifttrace import ShiftTrace
@@ -32,6 +32,9 @@ from ..core import paths
 log = logging.getLogger(__name__)
 
 TICK = 1.0  # seconds between live updates
+# How much longer than asked a scan may take before it counts as hanging. BlueZ can leave
+# StartDiscovery unanswered, and bleak has no timeout of its own (issue #1).
+SCAN_MARGIN = 15.0
 
 
 class _Hooks(ShiftHooks):
@@ -237,8 +240,19 @@ class Bridge(ServiceInterface):
         """Scan for BLE devices in range that advertise a service the bridge can relay."""
         self.scanning = True
         self._mark_dirty()
+        duration = float(min(max(seconds, 3), 30))
+        log.info("scan: %.0f s on %s", duration, self.hci or "the default adapter")
         try:
-            found = await self._discover(float(min(max(seconds, 3), 30)))
+            found = await self._discover(duration)
+        except (asyncio.TimeoutError, BleakError, OSError) as e:
+            log.warning("scan failed: %s: %s; adapters: %s", type(e).__name__, e,
+                        await adapters.describe())
+            if isinstance(e, asyncio.TimeoutError):
+                raise DBusError("de.linuxundich.Tretlager.Error.ScanTimeout",
+                                "Bluetooth scan did not finish") from e
+            if describe_error(e)[0] == "Bluetooth is off or the adapter is missing":
+                raise DBusError("org.bluez.Error.NotReady", str(e)) from e
+            raise
         finally:
             self.scanning = False
             self._mark_dirty()
@@ -252,6 +266,7 @@ class Bridge(ServiceInterface):
                         "rssi": adv.rssi, "services": bridged, "role": gatt.role_for(bridged),
                         "configured": self.config.find(address) is not None})
         out.sort(key=lambda d: -d["rssi"])
+        log.info("scan: %d BLE devices in range, %d usable", len(found), len(out))
         return json.dumps(out)
 
     async def _discover(self, seconds: float) -> dict:
@@ -259,8 +274,10 @@ class Bridge(ServiceInterface):
         for attempt in range(3):
             try:
                 async with connect_lock:
-                    return await BleakScanner.discover(timeout=seconds, return_adv=True,
-                                                       bluez={"adapter": self.hci} if self.hci else {})
+                    return await asyncio.wait_for(
+                        BleakScanner.discover(timeout=seconds, return_adv=True,
+                                              bluez={"adapter": self.hci} if self.hci else {}),
+                        seconds + SCAN_MARGIN)
             except BleakDBusError as e:
                 if "InProgress" not in e.dbus_error or attempt == 2:
                     raise

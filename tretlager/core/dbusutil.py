@@ -10,7 +10,7 @@ import subprocess
 def _gdbus(bus: str, args: list[str], run=subprocess.run, timeout: int = 5) -> str | None:
     try:
         r = run(["gdbus", "call", f"--{bus}", f"--timeout={timeout}", *args],
-                capture_output=True, text=True, timeout=timeout + 5)
+                capture_output=True, encoding="utf-8", errors="replace", timeout=timeout + 5)
     except (OSError, subprocess.TimeoutExpired):
         return None
     return r.stdout.strip() if r.returncode == 0 else None

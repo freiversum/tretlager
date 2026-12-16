@@ -50,8 +50,10 @@ def _gvariant(value) -> str:
 
 def _gdbus(args: list[str], timeout: int, run) -> str:
     cmd = ["gdbus", "call", "--session", f"--timeout={timeout}", *args]
+    # gdbus translates its own messages; describe_dbus_error matches the English ones.
+    env = dict(os.environ, LC_ALL="C.UTF-8", LANGUAGE="C")
     try:
-        r = run(cmd, capture_output=True, text=True, timeout=timeout + 5)
+        r = run(cmd, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout + 5)
     except FileNotFoundError:
         raise BridgeError(_("gdbus is missing (package libglib2.0-bin or glib2)")) from None
     if r.returncode != 0:
@@ -62,6 +64,8 @@ def _gdbus(args: list[str], timeout: int, run) -> str:
 
 def describe_dbus_error(stderr: str) -> str:
     """gdbus D-Bus error as a sentence for the user; the raw message goes to the log (applog)."""
+    if "Error.ScanTimeout" in stderr:  # before the general "Timeout" below
+        return _("The Bluetooth search does not respond. Switch Bluetooth off and on again.")
     if "org.bluez.Error.NotReady" in stderr or "not powered" in stderr.lower():
         return _("Bluetooth is switched off. Switch on Bluetooth and try again.")
     if "org.bluez.Error.InProgress" in stderr:

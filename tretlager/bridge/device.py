@@ -217,7 +217,8 @@ def describe_error(e: BaseException) -> tuple[str, bool]:
         return N_("Device is asleep – pedal briefly or put on the strap"), True
     if isinstance(e, (asyncio.TimeoutError, TimeoutError)):
         return N_("Connection timed out, trying again"), False
-    if "NotReady" in raw or "not powered" in raw.lower() or ("adapter" in raw.lower() and "not found" in raw):
+    if ("NotReady" in raw or "not powered" in raw.lower() or "No powered Bluetooth" in raw
+            or "activate service 'org.bluez'" in raw) or ("adapter" in raw.lower() and "not found" in raw):
         return N_("Bluetooth is off or the adapter is missing"), False
     if "InProgress" in raw or "in progress" in raw:
         return N_("Bluetooth is busy, retrying"), False

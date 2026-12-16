@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tretlager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 16:56+0100\n"
+"POT-Creation-Date: 2026-12-16 12:46+0100\n"
 "PO-Revision-Date: 2026-10-31 17:00+0100\n"
 "Last-Translator: Christoph Langner <mail@christoph-langner.de>\n"
 "Language-Team: German\n"
@@ -39,27 +39,27 @@ msgstr "Gerät schläft – kurz treten bzw. Gurt anlegen"
 msgid "Connection timed out, trying again"
 msgstr "Zeitüberschreitung beim Verbinden, neuer Versuch folgt"
 
-#: tretlager/bridge/device.py:221
+#: tretlager/bridge/device.py:222
 msgid "Bluetooth is off or the adapter is missing"
 msgstr "Bluetooth ist aus oder der Adapter fehlt"
 
-#: tretlager/bridge/device.py:223
+#: tretlager/bridge/device.py:224
 msgid "Bluetooth is busy, retrying"
 msgstr "Bluetooth ist gerade beschäftigt, neuer Versuch folgt"
 
-#: tretlager/bridge/device.py:225
+#: tretlager/bridge/device.py:226
 msgid "Connection attempt aborted, retrying"
 msgstr "Verbindungsaufbau abgebrochen, neuer Versuch folgt"
 
-#: tretlager/bridge/device.py:227
+#: tretlager/bridge/device.py:228
 msgid "Bluetooth denies access to the device"
 msgstr "Bluetooth verweigert den Zugriff auf das Gerät"
 
-#: tretlager/bridge/device.py:230
+#: tretlager/bridge/device.py:231
 msgid "Connection failed, retrying"
 msgstr "Verbindung fehlgeschlagen, neuer Versuch folgt"
 
-#: tretlager/bridge/device.py:420
+#: tretlager/bridge/device.py:421
 msgid ""
 "Bluetooth keeps a slow setting for this sensor – unplug and plug in the "
 "Bluetooth adapter, or restart the computer"
@@ -67,58 +67,64 @@ msgstr ""
 "Bluetooth hält für diesen Sensor eine langsame Einstellung fest – Bluetooth-"
 "Stick ab- und wieder anstecken oder den Rechner neu starten"
 
-#: tretlager/bridge/device.py:472
+#: tretlager/bridge/device.py:473
 msgid ""
 "Device offers no supported service (FTMS, Cycling Power, CSC, heart rate)"
 msgstr ""
 "Gerät bietet keinen unterstützten Dienst (FTMS, Cycling Power, CSC, "
 "Herzfrequenz)"
 
-#: tretlager/bridge/device.py:497 tretlager/bridge/device.py:509
+#: tretlager/bridge/device.py:498 tretlager/bridge/device.py:510
 msgid "Connection to the device lost"
 msgstr "Verbindung zum Gerät verloren"
 
-#: tretlager/bridge/device.py:502
+#: tretlager/bridge/device.py:503
 msgid ""
 "No D-Fly channels – assign the buttons to D-Fly channels in Shimano E-TUBE"
 msgstr "Keine D-Fly-Kanäle – Taster in Shimano E-TUBE auf D-Fly-Kanäle legen"
 
-#: tretlager/bridge/device.py:580
+#: tretlager/bridge/device.py:581
 msgid "Device not connected"
 msgstr "Gerät nicht verbunden"
 
-#: tretlager/core/bridgectl.py:56
+#: tretlager/core/bridgectl.py:58
 msgid "gdbus is missing (package libglib2.0-bin or glib2)"
 msgstr "gdbus fehlt (Paket libglib2.0-bin bzw. glib2)"
 
-#: tretlager/core/bridgectl.py:66
+#: tretlager/core/bridgectl.py:68
+msgid ""
+"The Bluetooth search does not respond. Switch Bluetooth off and on again."
+msgstr ""
+"Die Bluetooth-Suche antwortet nicht. Bluetooth aus- und wieder einschalten."
+
+#: tretlager/core/bridgectl.py:70
 msgid "Bluetooth is switched off. Switch on Bluetooth and try again."
 msgstr ""
 "Bluetooth ist ausgeschaltet. Bluetooth einschalten und erneut versuchen."
 
-#: tretlager/core/bridgectl.py:68
+#: tretlager/core/bridgectl.py:72
 msgid "Bluetooth is busy. Try again in a few seconds."
 msgstr ""
 "Bluetooth ist gerade beschäftigt. In ein paar Sekunden erneut versuchen."
 
-#: tretlager/core/bridgectl.py:70
+#: tretlager/core/bridgectl.py:74
 msgid "No Bluetooth adapter found. Plug in or switch on the adapter."
 msgstr "Kein Bluetooth-Adapter gefunden. Adapter einstecken bzw. einschalten."
 
-#: tretlager/core/bridgectl.py:72
+#: tretlager/core/bridgectl.py:76
 msgid "The sensor bridge is not responding. It restarts on the next attempt."
 msgstr ""
 "Die Sensor-Bridge antwortet nicht. Sie startet beim nächsten Versuch neu."
 
-#: tretlager/core/bridgectl.py:73
+#: tretlager/core/bridgectl.py:77
 msgid "The sensor bridge reported an error. Details are in the log."
 msgstr "Die Sensor-Bridge meldet einen Fehler. Details stehen im Protokoll."
 
-#: tretlager/core/bridgectl.py:85
+#: tretlager/core/bridgectl.py:89
 msgid "Unexpected response from the bridge"
 msgstr "Unerwartete Antwort der Bridge"
 
-#: tretlager/core/bridgectl.py:215
+#: tretlager/core/bridgectl.py:219
 msgid "Keep sensors ready at login"
 msgstr "Sensoren beim Anmelden bereithalten"
 
@@ -126,158 +132,162 @@ msgstr "Sensoren beim Anmelden bereithalten"
 msgid "unknown chip"
 msgstr "unbekannter Chip"
 
-#: tretlager/core/launch.py:227
+#: tretlager/core/launch.py:233
 msgid "Could not load the KWin script"
 msgstr "KWin-Skript ließ sich nicht laden"
 
-#: tretlager/core/launch.py:264
+#: tretlager/core/launch.py:270
 msgid "Checking the sensor bridge"
 msgstr "Sensor-Bridge prüfen"
 
-#: tretlager/core/launch.py:267
+#: tretlager/core/launch.py:273
 msgid "Checking the sign-in"
 msgstr "Anmeldung prüfen"
 
-#: tretlager/core/launch.py:276
+#: tretlager/core/launch.py:282
 #, python-brace-format
 msgid "Wine DPI adjusted to the screen: {dpi}"
 msgstr "Wine-DPI an den Bildschirm angepasst: {dpi}"
 
-#: tretlager/core/launch.py:277
+#: tretlager/core/launch.py:283
 msgid "Start Zwift"
 msgstr "Zwift starten"
 
-#: tretlager/core/launch.py:280
+#: tretlager/core/launch.py:286
 msgid "Adjusting the window"
 msgstr "Fenster anpassen"
 
-#: tretlager/core/launch.py:282 tretlager/kde/app.py:1022
+#: tretlager/core/launch.py:288 tretlager/kde/app.py:1022
 msgid "Zwift is running"
 msgstr "Zwift läuft"
 
-#: tretlager/core/launch.py:289
+#: tretlager/core/launch.py:295
 msgid ""
 "Sensors come through the Zwift Companion app, the sensor bridge stays off"
 msgstr ""
 "Sensoren kommen über die Zwift Companion App, die Sensor-Bridge bleibt aus"
 
-#: tretlager/core/launch.py:292
+#: tretlager/core/launch.py:298
 msgid "Sensor bridge not installed, starting without sensors"
 msgstr "Sensor-Bridge nicht installiert, Start ohne Sensoren"
 
-#: tretlager/core/launch.py:296
+#: tretlager/core/launch.py:302
 msgid "Sensor bridge started"
 msgstr "Sensor-Bridge gestartet"
 
-#: tretlager/core/launch.py:303
+#: tretlager/core/launch.py:309
 msgid "Zwift set to search for sensors through the Companion app"
 msgstr "Zwift auf Sensorsuche über die Companion App gestellt"
 
-#: tretlager/core/launch.py:304
+#: tretlager/core/launch.py:310
 msgid "Zwift set back to its own Bluetooth search"
 msgstr "Zwift wieder auf die eigene Bluetooth-Suche gestellt"
 
-#: tretlager/core/launch.py:306
+#: tretlager/core/launch.py:312
 #, python-brace-format
 msgid "Could not adjust Zwift's sensor setting: {error}"
 msgstr "Die Sensoreinstellung von Zwift ließ sich nicht anpassen: {error}"
 
-#: tretlager/core/launch.py:318
+#: tretlager/core/launch.py:324
 msgid "New Wine with Tretlager: back to the bundled version"
 msgstr "Neues Wine mit Tretlager: wieder mit der mitgelieferten Version"
 
-#: tretlager/core/launch.py:324 tretlager/core/launch.py:325
+#: tretlager/core/launch.py:330 tretlager/core/launch.py:331
 #, python-brace-format
 msgid "Completing setup: {step}"
 msgstr "Einrichtung ergänzen: {step}"
 
-#: tretlager/core/launch.py:329
+#: tretlager/core/launch.py:335
 msgid "Check setup"
 msgstr "Einrichtung prüfen"
 
-#: tretlager/core/launch.py:331
+#: tretlager/core/launch.py:337
 msgid "The setup could not be checked."
 msgstr "Die Einrichtung ließ sich nicht abgleichen."
 
-#: tretlager/core/launch.py:338
+#: tretlager/core/launch.py:344
 #, python-brace-format
 msgid "Could not check for updates: {error}"
 msgstr "Update-Prüfung nicht möglich: {error}"
 
-#: tretlager/core/launch.py:345
+#: tretlager/core/launch.py:351
 #, python-brace-format
 msgid "Updating Zwift ({old} → {new})"
 msgstr "Zwift wird aktualisiert ({old} → {new})"
 
-#: tretlager/core/launch.py:349
+#: tretlager/core/launch.py:355
 #, python-brace-format
 msgid "Zwift update: {gb} GB to download"
 msgstr "Zwift-Update: {gb} GB zu laden"
 
-#: tretlager/core/launch.py:362
+#: tretlager/core/launch.py:368
 #, python-brace-format
 msgid "{title}: {done} of {total} GB"
 msgstr "{title}: {done} von {total} GB"
 
-#: tretlager/core/launch.py:366
+#: tretlager/core/launch.py:372
 #, python-brace-format
 msgid "{title}, for {n} minute"
 msgid_plural "{title}, for {n} minutes"
 msgstr[0] "{title}, seit {n} Minute"
 msgstr[1] "{title}, seit {n} Minuten"
 
-#: tretlager/core/launch.py:369
+#: tretlager/core/launch.py:375
 #, python-brace-format
 msgid "Zwift updated to {version}"
 msgstr "Zwift aktualisiert auf {version}"
 
-#: tretlager/core/launch.py:372
+#: tretlager/core/launch.py:378
 msgid ""
 "The Zwift update did not finish. Tretlager continues it on the next start."
 msgstr ""
 "Das Zwift-Update wurde nicht fertig. Beim nächsten Start setzt Tretlager es "
 "fort."
 
-#: tretlager/core/launch.py:389
+#: tretlager/core/launch.py:395
 msgid "Could not compile the start helper."
 msgstr "Hilfsprogramm zum Starten ließ sich nicht übersetzen."
 
-#: tretlager/core/launch.py:397
+#: tretlager/core/launch.py:403
 #, python-brace-format
 msgid ""
 "Several monitors: Zwift runs in its own Wine desktop on {monitor} ({size})"
-msgstr "Mehrere Bildschirme: Zwift läuft in einem eigenen Wine-Desktop auf {monitor} ({size})"
+msgstr ""
+"Mehrere Bildschirme: Zwift läuft in einem eigenen Wine-Desktop auf {monitor} "
+"({size})"
 
-#: tretlager/core/launch.py:416
+#: tretlager/core/launch.py:422
 msgid "Could not compile the window helper; Zwift keeps its frame"
-msgstr "Das Fenster-Hilfsprogramm ließ sich nicht übersetzen, Zwift behält seinen Rahmen"
+msgstr ""
+"Das Fenster-Hilfsprogramm ließ sich nicht übersetzen, Zwift behält seinen "
+"Rahmen"
 
-#: tretlager/core/launch.py:421
+#: tretlager/core/launch.py:427
 msgid "Zwift's window was not found in the Wine desktop"
 msgstr "Zwifts Fenster wurde im Wine-Desktop nicht gefunden"
 
-#: tretlager/core/launch.py:432
+#: tretlager/core/launch.py:438
 msgid "GNOME: \"not responding\" check switched off while Zwift runs"
 msgstr "GNOME: Prüfung auf „reagiert nicht“ ausgeschaltet, solange Zwift läuft"
 
-#: tretlager/core/launch.py:458
+#: tretlager/core/launch.py:464
 msgid "The Zwift launcher does not start."
 msgstr "Der Zwift-Launcher startet nicht."
 
-#: tretlager/core/launch.py:475
+#: tretlager/core/launch.py:481
 #, python-brace-format
 msgid "Could not start Zwift (RunFromProcess, code {code})."
 msgstr "Zwift ließ sich nicht starten (RunFromProcess, Code {code})."
 
-#: tretlager/core/launch.py:478
+#: tretlager/core/launch.py:484
 msgid "Could not start Zwift (timed out)."
 msgstr "Zwift ließ sich nicht starten (Zeitüberschreitung)."
 
-#: tretlager/core/launch.py:500 tretlager/core/launch.py:503
+#: tretlager/core/launch.py:506 tretlager/core/launch.py:509
 msgid "Could not maximise the Zwift window"
 msgstr "Das Zwift-Fenster ließ sich nicht maximieren"
 
-#: tretlager/core/launch.py:522
+#: tretlager/core/launch.py:528
 msgid "Sensor bridge stopped"
 msgstr "Sensor-Bridge gestoppt"
 
@@ -2051,23 +2061,31 @@ msgstr "Zwift-Fenster"
 msgid ""
 "Several monitors: Zwift runs in its own Wine desktop so that mouse clicks "
 "arrive."
-msgstr "Mehrere Bildschirme: Zwift läuft in einem eigenen Wine-Desktop, damit Mausklicks ankommen."
+msgstr ""
+"Mehrere Bildschirme: Zwift läuft in einem eigenen Wine-Desktop, damit "
+"Mausklicks ankommen."
 
 #: tretlager/kde/qml/MainPage.qml:278
 msgid ""
 "With two or more monitors Zwift runs in its own Wine desktop, otherwise "
 "directly."
-msgstr "Bei zwei oder mehr Bildschirmen läuft Zwift in einem eigenen Wine-Desktop, sonst direkt."
+msgstr ""
+"Bei zwei oder mehr Bildschirmen läuft Zwift in einem eigenen Wine-Desktop, "
+"sonst direkt."
 
 #: tretlager/kde/qml/MainPage.qml:279
 msgid "Zwift always runs in its own Wine desktop, covering the whole monitor."
-msgstr "Zwift läuft immer in einem eigenen Wine-Desktop, der den ganzen Bildschirm füllt."
+msgstr ""
+"Zwift läuft immer in einem eigenen Wine-Desktop, der den ganzen Bildschirm "
+"füllt."
 
 #: tretlager/kde/qml/MainPage.qml:280
 msgid ""
 "Zwift always runs directly. With two or more monitors mouse clicks may not "
 "arrive."
-msgstr "Zwift läuft immer direkt. Bei zwei oder mehr Bildschirmen kommen Mausklicks dann womöglich nicht an."
+msgstr ""
+"Zwift läuft immer direkt. Bei zwei oder mehr Bildschirmen kommen Mausklicks "
+"dann womöglich nicht an."
 
 #: tretlager/kde/qml/MainPage.qml:282
 msgid "Automatic"

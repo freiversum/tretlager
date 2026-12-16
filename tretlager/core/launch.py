@@ -45,9 +45,13 @@ class LaunchError(Exception):
     """Error with a sentence for the user."""
 
 
-def wine_tasks(env: dict) -> dict[str, int]:
-    """Running Windows processes in the prefix: name → PID."""
-    r = subprocess.run(["wine", "tasklist"], capture_output=True, text=True, env=env, timeout=30)
+def wine_tasks(env: dict, run=None) -> dict[str, int]:
+    """Running Windows processes in the prefix: name → PID.
+
+    Wine writes its localised column headers in the Windows codepage, not in UTF-8 (Finnish:
+    UnicodeDecodeError on every start, issue #2). Names and PIDs are ASCII.
+    """
+    r = (run or subprocess.run)(["wine", "tasklist"], capture_output=True, encoding="utf-8", errors="replace", env=env, timeout=30)
     out = {}
     for line in r.stdout.splitlines():
         parts = line.split()
@@ -206,7 +210,7 @@ def kwin_available() -> bool:
 
 def _kwin_call(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["gdbus", "call", "--session", "--dest", "org.kde.KWin", *args],
-                          capture_output=True, text=True, timeout=10)
+                          capture_output=True, encoding="utf-8", errors="replace", timeout=10)
 
 
 def unload_kwin_script(name: str) -> None:
@@ -418,7 +422,7 @@ class Launcher:
             self.log(_("Could not compile the window helper; Zwift keeps its frame"))
             return
         r = subprocess.run(["wine", str(exe), "30"], cwd=exe.parent, env=self.env, capture_output=True,
-                           text=True, timeout=90)
+                           encoding="utf-8", errors="replace", timeout=90)
         if r.returncode != 0:
             self.log(_("Zwift's window was not found in the Wine desktop"))
 

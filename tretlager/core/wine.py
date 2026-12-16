@@ -41,7 +41,7 @@ def with_build(bin_dir: Path, version: str) -> str:
 
 def _version(bin_dir: Path) -> str:
     try:
-        version = subprocess.run([str(bin_dir / "wine"), "--version"], capture_output=True, text=True,
+        version = subprocess.run([str(bin_dir / "wine"), "--version"], capture_output=True, encoding="utf-8", errors="replace",
                                  timeout=10).stdout.strip()
     except (OSError, subprocess.TimeoutExpired):
         return ""

@@ -120,7 +120,7 @@ def _apt_opts(tmp: Path, sourceparts: Path) -> list[str]:
 
 def _run(cmd: list[str], timeout: int = 180) -> subprocess.CompletedProcess:
     env = dict(os.environ, LC_ALL="C.UTF-8", LANG="C.UTF-8")
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env)
+    return subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout, env=env)
 
 
 def plan(packages: list[str] | None = None, force_temp_source: bool = False) -> Plan:
@@ -165,7 +165,7 @@ def plan(packages: list[str] | None = None, force_temp_source: bool = False) -> 
 def run_helper(on_event: Callable[[dict], None], cmd: list[str] | None = None) -> int:
     """Start the helper via pkexec and pass on its JSON lines. Returns the exit code."""
     cmd = cmd or ["pkexec", HELPER, "install"]
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace", bufsize=1)
     assert proc.stdout
     for line in proc.stdout:
         line = line.strip()

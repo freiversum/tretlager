@@ -4,6 +4,20 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+### Fixed
+- Zwift failed to start with "Unexpected error (UnicodeDecodeError)" on systems whose language
+  has non-ASCII letters in Wine's output (reported with Finnish, #2). All program output is now
+  read tolerantly; the workaround `--env=LC_ALL=C.UTF-8` is no longer needed.
+- Error sentences for bridge failures were missed on non-English systems, because `gdbus`
+  translates its messages (#1).
+- BlueZ not running or the adapter powered off now says so instead of "The sensor bridge
+  reported an error".
+
+### Changed
+- A hanging sensor search ends after 15 s of grace with its own message. `bridge.log` records
+  each search and, on failure, the state of the Bluetooth adapters; a failed start records the
+  line in the code. The cause of #1 (sensors found only after Zwift has started) is still open.
+
 ## [0.16.0] - 2026-12-10
 
 ### Added

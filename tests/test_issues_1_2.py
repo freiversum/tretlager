@@ -68,6 +68,7 @@ def test_hanging_scan_ends_with_an_error(monkeypatch):
         hci = ""
         scanning = False
         _discover = service.Bridge._discover
+        _scan = service.Bridge._scan
 
         def _mark_dirty(self):
             pass

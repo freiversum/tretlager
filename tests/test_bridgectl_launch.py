@@ -46,10 +46,32 @@ def test_gdbus_arguments_and_formatting():
     assert cmd[-3:] == ["de.linuxundich.Tretlager.Bridge.SetDeviceEnabled", "'AA:BB'", "false"]
 
 
-def test_scan_uses_long_timeout_and_uint():
-    seen = []
-    bridgectl.scan(10, run=gdbus_run({"Scan": ("('[]',)", 0)}, seen))
-    assert "--timeout=70" in seen[0] and seen[0][-1] == "uint32 10"
+def status_reply(scan):
+    return ("(" + repr(json.dumps({"scan": scan})) + ",)", 0)
+
+
+def test_scan_starts_and_fetches_the_result_from_the_status():
+    seen, replies = [], {"StartScan": ("('2',)", 0),
+                         # first poll still shows the previous search
+                         "GetStatus": status_reply({"id": 1, "done": True, "error": "", "found": [{"old": 1}]})}
+
+    def sleep(_s):
+        if any("GetStatus" in c[-1] for c in seen):
+            replies["GetStatus"] = status_reply({"id": 2, "done": True, "error": "", "found": [{"name": "KICKR"}]})
+
+    assert bridgectl.scan(10, run=gdbus_run(replies, seen), sleep=sleep) == [{"name": "KICKR"}]
+    assert seen[0][-1] == "uint32 10"
+
+
+@pytest.mark.parametrize("state,text", [
+    ({"id": 1, "done": True, "found": [], "error": "de.linuxundich.Tretlager.Error.ScanTimeout: x"},
+     "search does not respond"),
+    ({"id": 1, "done": False}, "not responding"),
+])
+def test_scan_failures_raise_a_sentence(state, text):
+    run = gdbus_run({"StartScan": ("('1',)", 0), "GetStatus": status_reply(state)})
+    with pytest.raises(bridgectl.BridgeError, match=text):
+        bridgectl.scan(3, run=run, sleep=lambda _s: None)
 
 
 def test_set_running_activates_over_dbus():
@@ -215,3 +237,13 @@ def test_zwift_ui_ready_reads_only_the_current_log(tmp_path):
     assert launch.zwift_ui_ready(500, tmp_path)
     log.write_text("[20:12:17] resize: 2870 x 1749\n")
     assert not launch.zwift_ui_ready(0, tmp_path)
+
+
+@pytest.mark.parametrize("state,restart", [({"version": "1", "scan": {}}, False), ({"version": "1"}, True),
+                                           ({"version": "0", "scan": {}}, True)])
+def test_restart_if_outdated_also_without_scan_in_status(monkeypatch, state, restart):
+    done = []
+    monkeypatch.setattr(bridgectl, "status", lambda run: state)
+    monkeypatch.setattr(bridgectl, "set_running", lambda on, run: done.append(on))
+    monkeypatch.setattr(bridgectl, "is_running", lambda run: False)
+    assert bridgectl.restart_if_outdated("1") is restart and done == ([False, True] if restart else [])

@@ -16,6 +16,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from .. import BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH
@@ -100,9 +101,22 @@ def status(run=subprocess.run) -> dict | None:
         return None
 
 
-def scan(seconds: int = 10, run=subprocess.run) -> list[dict]:
+def scan(seconds: int = 10, run=subprocess.run, sleep=time.sleep) -> list[dict]:
+    """Start a search and fetch the result from the status (see Bridge.StartScan)."""
+    scan_id = _call("StartScan", seconds, run=run)
+    applog.info("Sensor search %s started", scan_id)
     # A connection attempt in progress can hold the BlueZ lock for up to 40 s.
-    return json.loads(_call("Scan", seconds, timeout=seconds + 60, run=run))
+    for _attempt in range(seconds + 60):
+        sleep(1)
+        state = json.loads(_call("GetStatus", run=run)).get("scan", {})
+        if str(state.get("id")) == scan_id and state.get("done"):
+            if state["error"]:
+                applog.warning("Sensor search %s: %s", scan_id, state["error"])
+                raise BridgeError(describe_dbus_error(state["error"]))
+            applog.info("Sensor search %s: %d usable device(s)", scan_id, len(state["found"]))
+            return state["found"]
+    applog.warning("Sensor search %s: no result after %d s", scan_id, seconds + 60)
+    raise BridgeError(describe_dbus_error("Timeout"))
 
 
 def add_device(address: str, name: str, role: str, run=subprocess.run) -> None:
@@ -171,9 +185,9 @@ def set_running(on: bool, run=subprocess.run, popen=subprocess.Popen) -> None:
 def restart_if_outdated(version: str, run=subprocess.run, sleep=None) -> bool:
     """Restart the bridge if one from an older version is still running (after an update).
     True if it was restarted. Only call while Zwift is not running."""
-    import time
     st = status(run)
-    if st is None or st.get("version") == version:
+    # "scan": test builds share a version number; a bridge without it cannot run StartScan
+    if st is None or (st.get("version") == version and "scan" in st):
         return False
     set_running(False, run)
     for _attempt in range(50):  # Quit disconnects the devices cleanly; that takes a few seconds

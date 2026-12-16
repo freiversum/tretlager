@@ -14,6 +14,9 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   reported an error".
 
 ### Changed
+- The sensor search no longer waits for a late D-Bus reply: it is started and its result
+  fetched from the bridge status. On one system the bridge finished the search, but the reply
+  never reached the window (#1).
 - A hanging sensor search ends after 15 s of grace with its own message. `bridge.log` records
   each search and, on failure, the state of the Bluetooth adapters; a failed start records the
   line in the code. The cause of #1 (sensors found only after Zwift has started) is still open.

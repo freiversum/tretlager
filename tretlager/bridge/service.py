@@ -87,6 +87,8 @@ class Bridge(ServiceInterface):
         self.announcer = Announcer()
         self.devices: dict[str, BridgedDevice] = {}
         self.scanning = False
+        self.last_scan: dict = {}  # result of StartScan, part of the status
+        self._scan_task: asyncio.Task | None = None
         self._dirty = True
         self.stop_event = asyncio.Event()
         self.adapters: dict[str, str] = {}  # hciN -> address according to BlueZ
@@ -143,6 +145,8 @@ class Bridge(ServiceInterface):
             await dev.stop()
 
     async def shutdown(self) -> None:
+        if self._scan_task:
+            self._scan_task.cancel()
         for address in list(self.devices):
             await self._stop(address)
         await self.announcer.close()
@@ -223,7 +227,7 @@ class Bridge(ServiceInterface):
                 devices.append({"address": cfg.address, "name": cfg.name, "role": cfg.role,
                                 "enabled": cfg.enabled, "port": cfg.port, "state": "paused",
                                 "error": "", "services": [], "zwift_clients": 0, "values": {}})
-        return json.dumps({"running": True, "version": __version__, "scanning": self.scanning,
+        return json.dumps({"running": True, "version": __version__, "scanning": self.scanning, "scan": self.last_scan,
                            "local_only": self.config.local_only,
                            "adapter": self.config.adapter, "adapter_hci": self.hci or next(iter(self.adapters), ""),
                            "adapter_missing": self.adapter_missing, "other_devices": self.others,
@@ -236,8 +240,37 @@ class Bridge(ServiceInterface):
         return self._status_json()
 
     @method()
+    def StartScan(self, seconds: "u") -> "s":
+        """Start a search and return its number at once; the result appears under "scan" in the
+        status. The interface must not wait for a late D-Bus reply: on one system the reply of a
+        finished search never arrived (issue #1)."""
+        if self._scan_task is None or self._scan_task.done():
+            self.last_scan = {"id": self.last_scan.get("id", 0) + 1, "done": False}
+            self._scan_task = asyncio.get_running_loop().create_task(self._background_scan(seconds))
+        return str(self.last_scan["id"])
+
+    async def _background_scan(self, seconds: int) -> None:
+        result = {"found": [], "error": ""}
+        try:
+            result["found"] = await self._scan(seconds)
+        except DBusError as e:
+            result["error"] = f"{e.type}: {e.text}"
+        except Exception as e:  # the interface waits for "done", whatever happens
+            log.warning("scan failed: %s: %s", type(e).__name__, e)
+            result["error"] = f"{type(e).__name__}: {e}"
+        self.last_scan = dict(result, id=self.last_scan["id"], done=True)
+        self._mark_dirty()
+
+    @method()
     async def Scan(self, seconds: "u") -> "s":
-        """Scan for BLE devices in range that advertise a service the bridge can relay."""
+        """Search and reply when done. The interface uses StartScan; this stays for diagnosis with
+        gdbus (issue #1)."""
+        found = await self._scan(seconds)
+        log.info("scan: sending the reply to Scan")
+        return json.dumps(found)
+
+    async def _scan(self, seconds: int) -> list[dict]:
+        """BLE devices in range that advertise a service the bridge can relay."""
         self.scanning = True
         self._mark_dirty()
         duration = float(min(max(seconds, 3), 30))
@@ -267,7 +300,7 @@ class Bridge(ServiceInterface):
                         "configured": self.config.find(address) is not None})
         out.sort(key=lambda d: -d["rssi"])
         log.info("scan: %d BLE devices in range, %d usable", len(found), len(out))
-        return json.dumps(out)
+        return out
 
     async def _discover(self, seconds: float) -> dict:
         # Same lock as for connecting: BlueZ does not scan and connect in parallel.

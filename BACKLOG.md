@@ -129,8 +129,13 @@
       logging are in; next report should show `scan:` lines and the adapter state. Ask for
       `journalctl -u bluetooth` (at 11:10 on 12-16 activating org.bluez timed out). Chip
       USB 0b05:17cb
-- [ ] Zwift Click V2 as input for virtual shifting (blog comment; reporter offers to test,
-      Van Rysel D500)
+- [ ] Zwift Click (V2) as input for virtual shifting (blog comment; reporter offers to test,
+      Van Rysel D500; Tommi from Finland asked for it again on 2026-12-17). Not looked into yet.
+      Different from Zwift's own shifting (blocked, docs/zwift-native-shifting.md): here the bridge
+      connects to the Click like to the Di2 and reads its buttons, the shifting stays ours. Risk:
+      Click and Play talk encrypted (only the Ride is open); check first whether the V2's button
+      messages can be read at all (service/handshake, prior art: SHIFTR, Makinolo's write-ups).
+      Told Tommi on 2026-12-17: no date, no promise; he can test once there is a build.
 
 ## Operation (concept: docs/ux-concept.md)
 

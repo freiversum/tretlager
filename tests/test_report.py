@@ -60,3 +60,12 @@ def test_debug_mode_logs_wine_exceptions(monkeypatch):
     monkeypatch.delenv("TRETLAGER_WINE_DEBUG", raising=False)
     monkeypatch.setenv(debug.ENV, "1")
     assert launch.wine_log_env({})["WINEDEBUG"] == debug.WINE_CHANNELS
+
+
+def test_report_lists_sensors_and_adapter(monkeypatch):
+    status = {"devices": [{"role": "trainer", "name": "KICKR 6BB8", "state": "connected",
+                           "services": ["00001826-0000-1000-8000-00805f9b34fb"]}]}
+    monkeypatch.setattr(report.bridgectl, "status", lambda *a, **k: status)
+    text = report.system_report()
+    assert "== Bluetooth adapter" in text
+    assert "trainer: KICKR 6BB8 – connected; services: Fitness Machine (FTMS)" in text

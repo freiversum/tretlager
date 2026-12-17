@@ -136,6 +136,14 @@
       Click and Play talk encrypted (only the Ride is open); check first whether the V2's button
       messages can be read at all (service/handshake, prior art: SHIFTR, Makinolo's write-ups).
       Told Tommi on 2026-12-17: no date, no promise; he can test once there is a build.
+- [x] 0.16.1 released (2026-12-17, v0.16.1); #1 and #2 closed; project page (DE + EN) and README brought up to date
+- [ ] Waiting for Tommi (mail sent 2026-12-17): output of `tools/hardware-info.py`, trainer, strap and adapter model,
+      whether a whole ride worked, OK to list his setup as "reported by a user". Then fill the trainer and strap rows in
+      README, `docs/HARDWARE.md` and the project page (`projects-page/build.py`, DE + EN, `deploy.py … --update --only=tretlager`)
+- [ ] Next release: error report lists the Bluetooth adapter and the sensors (committed, not released); mention it in the notes
+- [ ] Try `tools/hardware-info.py` with a real Flatpak install (paths `~/.var/app/de.linuxundich.Tretlager/…` are guessed from a report, not seen)
+- [ ] Delete the pre-releases v0.16.1-test.1 and -test.2 on GitHub once Tommi is on 0.16.1
+- [ ] `docs/HARDWARE.md`: Zwift and Wine versions are old (Zwift 1.124.0 in the table, 1.127.0 seen on a user's system)
 
 ## Operation (concept: docs/ux-concept.md)
 

@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Callable
 
 from .. import __version__, build_id
-from . import bridgectl, debug, display, paths, power, setup, state, systemcheck, wine, winedesktop
+from . import bridgectl, btcompat, debug, display, paths, power, setup, state, systemcheck, wine, winedesktop
 
 # Large logs: keep the beginning (configuration, start) and above all the end (crash).
 MAX_BYTES = 6_000_000
@@ -93,6 +93,12 @@ def _flatpak_info() -> str:
         return ""
 
 
+def gatt_names(uuids: list[str]) -> list[str]:
+    """Readable names of Bluetooth service UUIDs; unknown ones stay as they are."""
+    from ..bridge import gatt
+    return [gatt.SERVICE_NAMES.get(str(u).lower(), str(u)) for u in uuids]
+
+
 def system_report(screens: list[dict] | None = None) -> str:
     """report.txt: everything that helps to understand a problem, in readable form."""
     lines: list[str] = []
@@ -145,9 +151,25 @@ def system_report(screens: list[dict] | None = None) -> str:
     item("Wine kept", _safe(wine.kept_version) or "–")
     item("Zwift version", _safe(setup.game_version) or "–")
 
+    section("Bluetooth adapter")
+    chip = _safe(btcompat.adapter_chip, None)
+    if chip is None or isinstance(chip, str):
+        item("Adapter", "none found" if chip is None else chip)
+    else:
+        item("Chip", f"{chip.name} (USB {chip.usb_id})" if chip.usb_id else chip.name)
+        item("Reported by the device", _safe(btcompat.usb_product) or "–")
+
+    section("Sensors")
+    status = _safe(bridgectl.status, None)
+    devices = status.get("devices", []) if isinstance(status, dict) else []
+    for dev in devices:
+        services = ", ".join(gatt_names(dev.get("services") or [])) or "–"
+        item(dev.get("role", "?"), f"{dev.get('name') or '?'} – {dev.get('state', '?')}; services: {services}")
+    if not devices:
+        lines.append("none configured (earlier sensors: see the \"connected\" lines in tretlager/bridge.log)")
+
     section("Sensor bridge")
     item("Sensors via", "Zwift Companion app" if _safe(bridgectl.companion, False) else "sensor bridge")
-    status = _safe(bridgectl.status, None)
     lines.append(json.dumps(status, indent=2, ensure_ascii=False) if status else "not running")
 
     section("System check")

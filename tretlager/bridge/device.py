@@ -467,7 +467,10 @@ class BridgedDevice:
         self._client = client  # disconnect in _teardown even on failure
         await client.connect()
         self._link_up = False
-        log.info("%s: connected, services after %.0f s", self.cfg.address, time.monotonic() - started)
+        # Name, role and services go into the log: an error report then tells which trainer and strap it was.
+        log.info("%s: connected, services after %.0f s (%s, %s; %s)", self.cfg.address, time.monotonic() - started,
+                 self.cfg.name or "?", self.cfg.role,
+                 ", ".join(gatt.SERVICE_NAMES.get(str(x.uuid).lower(), str(x.uuid)) for x in client.services) or "none")
         services = self._collect_services(client)
         if not services:
             raise RuntimeError(N_("Device offers no supported service (FTMS, Cycling Power, CSC, heart rate)"))

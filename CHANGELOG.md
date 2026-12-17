@@ -4,6 +4,12 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+### Changed
+- The error report lists the Bluetooth adapter (chip and the name the device reports) and the
+  configured sensors with name, role and services. `bridge.log` records name, role and services
+  of every connected sensor, so a report tells which trainer and strap were used even after the
+  sensors were removed.
+
 ## [0.16.1] - 2026-12-17
 
 ### Fixed

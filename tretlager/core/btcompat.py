@@ -74,6 +74,21 @@ def adapter_chip(adapter: str = "hci0", root: Path = BLUETOOTH) -> Chip | None:
     return Chip(usb_id, CHIP_NAMES.get(usb_id, f"USB {usb_id}" if usb_id else _("unknown chip")))
 
 
+def usb_product(adapter: str = "hci0", root: Path = BLUETOOTH) -> str:
+    """Manufacturer and product text of a USB adapter as the device reports it (for error reports)."""
+    dev = root / adapter / "device"
+    for d in (dev, dev / ".."):
+        parts = []
+        for key in ("manufacturer", "product"):
+            try:
+                parts.append((d / key).read_text().strip())
+            except OSError:
+                pass
+        if parts:
+            return " ".join(parts)
+    return ""
+
+
 def list_adapters(root: Path = BLUETOOTH, run=subprocess.run) -> list[dict]:
     """All Bluetooth adapters: hciN, address (from BlueZ) and chip; for selection in the interface."""
     out = []

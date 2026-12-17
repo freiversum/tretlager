@@ -291,6 +291,8 @@ confirmed that it works there too. Details, versions and known quirks are in
 | Wahoo KICKR V4 smart trainer | Bluetooth LE (FTMS, Cycling Power) | power, cadence, ERG mode and climbs work |
 | Wahoo TICKR heart rate strap | Bluetooth LE (Heart Rate) | works |
 | Garmin HRM-Pro Plus heart rate strap | Bluetooth LE (Heart Rate) | works with the Intel AX201 and the TP-Link UB500; ends its connection by itself every 7–15 minutes and reconnects after a few minutes |
+| Van Rysel (Decathlon) D500 V2 smart trainer | Bluetooth LE | reported by a user: power and cadence in Zwift, short test rides only |
+| Garmin Vivoactive 5 watch (heart rate broadcast) | Bluetooth LE (Heart Rate) | reported by a user: works |
 
 Other trainers and straps that use the standard Bluetooth services (FTMS, Cycling Power, Cycling
 Speed and Cadence, Heart Rate) should work but are untested. ANT+ is not supported.

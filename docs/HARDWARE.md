@@ -61,10 +61,18 @@ the test build of 0.16.1). It shows that the Flatpak also runs on Ubuntu with a 
 | Bluetooth | USB adapter (USB ID 0b05:17cb) |
 | System | Ubuntu 26.04.1 LTS, kernel 7.0, GNOME on Wayland, Finnish language settings |
 | Zwift | 1.127.0 |
+| Computer (details) | Intel Core i5 750, 8 GB RAM, Flatpak; runs Zwift "at a borderline acceptable speed", faster than the user's earlier Docker/Podman setup |
+| Trainer | Van Rysel (Decathlon) D500 V2 |
+| Heart rate | Garmin Vivoactive 5 watch broadcasting heart rate (no strap) |
 
 Setup, sign-in and Zwift work. Trainer and heart rate strap are found through the bridge and
-Zwift detects both. Two bugs showed up on this system and are fixed in 0.16.1: Zwift did not
+Zwift detects both; power, cadence and heart rate show in the game. Only short test rides so far, no full session (no way to shift). Two bugs showed up on this system and are fixed in 0.16.1: Zwift did not
 start with Finnish language settings, and the sensor search lost its answer.
+
+Zwift Click: connected through the Zwift Companion app, Zwift sees the Click and all buttons work
+except shift up/down; Zwift then says the trainer does not support virtual shifting. This is
+expected: Zwift's own shifting needs a trainer that speaks Zwift's protocol (see
+[zwift-native-shifting.md](zwift-native-shifting.md)); the bridge's trainer only offers FTMS.
 
 ## Sensors
 

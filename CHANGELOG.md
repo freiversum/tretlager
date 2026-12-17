@@ -5,6 +5,7 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 ## [Unreleased]
 
 ### Changed
+- `tools/hardware-info.py`: no stray comma in the computer line when the vendor and product name are empty (desktop boards).
 - The error report lists the Bluetooth adapter (chip and the name the device reports) and the
   configured sensors with name, role and services. `bridge.log` records name, role and services
   of every connected sensor, so a report tells which trainer and strap were used even after the

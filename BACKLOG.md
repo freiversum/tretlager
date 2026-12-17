@@ -137,11 +137,13 @@
       messages can be read at all (service/handshake, prior art: SHIFTR, Makinolo's write-ups).
       Told Tommi on 2026-12-17: no date, no promise; he can test once there is a build.
 - [x] 0.16.1 released (2026-12-17, v0.16.1); #1 and #2 closed; project page (DE + EN) and README brought up to date
-- [ ] Waiting for Tommi (mail sent 2026-12-17): output of `tools/hardware-info.py`, trainer, strap and adapter model,
+- [x] Tommi answered 2026-12-17 (hardware report, setup may be listed; README, HARDWARE.md and project page filled in). Was: waiting for Tommi (mail sent 2026-12-17): output of `tools/hardware-info.py`, trainer, strap and adapter model,
       whether a whole ride worked, OK to list his setup as "reported by a user". Then fill the trainer and strap rows in
       README, `docs/HARDWARE.md` and the project page (`projects-page/build.py`, DE + EN, `deploy.py … --update --only=tretlager`)
 - [ ] Next release: error report lists the Bluetooth adapter and the sensors (committed, not released); mention it in the notes
 - [ ] Try `tools/hardware-info.py` with a real Flatpak install (paths `~/.var/app/de.linuxundich.Tretlager/…` are guessed from a report, not seen)
+- [ ] `tools/hardware-info.py` prints "Zwift: unknown" on a real Flatpak install (Tommi, 2026-12-17): find where the Flatpak keeps the game version (`setup.game_version`) and read it from there
+- [ ] Zwift Click via the Companion app plus bridge: Zwift says "trainer does not support virtual shifting" (Tommi, D500 V2). Expected, Zwift's own shifting needs a trainer speaking Zwift's protocol; make clear in the app/README that virtual shifting is Tretlager's own (Di2 today, Click planned)
 - [ ] Delete the pre-releases v0.16.1-test.1 and -test.2 on GitHub once Tommi is on 0.16.1
 - [ ] `docs/HARDWARE.md`: Zwift and Wine versions are old (Zwift 1.124.0 in the table, 1.127.0 seen on a user's system)
 

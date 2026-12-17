@@ -60,7 +60,7 @@ def computer() -> str:
     if version and version not in product and not re.search(r"not applicable|default|none|^\W*$", version, re.I):
         text += f" ({version})"
     if board and board not in text:
-        text += f", board {board}"
+        text += f", board {board}" if text else f"board {board}"
     return text or "unknown"
 
 
@@ -155,7 +155,8 @@ def sensors() -> list[str]:
 
 
 def zwift_version() -> str:
-    state = find("data/tretlager/state.json", ".local/share/tretlager/state.json")
+    state = find("state/tretlager/state.json", ".local/state/tretlager/state.json",
+                 "data/tretlager/state.json", ".local/share/tretlager/state.json")
     if state:
         try:
             return json.loads(state.read_text()).get("game", {}).get("local") or "unknown"

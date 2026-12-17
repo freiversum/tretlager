@@ -49,6 +49,23 @@ Installation, setup of Wine and Zwift, the sign-in and starting Zwift on the GTX
 interface font. With the NVIDIA card switched off (integrated mode), Tretlager falls back to the
 Intel graphics and redoes its graphics check when the card comes back.
 
+### Desktop PC with Ubuntu 26.04 (reported by a user)
+
+Not my hardware: a user's report (error report and mails, December 2026, Tretlager 0.16.0 and
+the test build of 0.16.1). It shows that the Flatpak also runs on Ubuntu with a desktop PC.
+
+| | |
+|---|---|
+| Computer | Desktop PC, one 1680 × 1050 monitor on HDMI |
+| Graphics | NVIDIA GeForce GTX 960, driver 580.196.07, OpenGL 4.6 |
+| Bluetooth | USB adapter (USB ID 0b05:17cb) |
+| System | Ubuntu 26.04.1 LTS, kernel 7.0, GNOME on Wayland, Finnish language settings |
+| Zwift | 1.127.0 |
+
+Setup, sign-in and Zwift work. Trainer and heart rate strap are found through the bridge and
+Zwift detects both. Two bugs showed up on this system and are fixed in 0.16.1: Zwift did not
+start with Finnish language settings, and the sensor search lost its answer.
+
 ## Sensors
 
 | Sensor | Bluetooth services | Result |

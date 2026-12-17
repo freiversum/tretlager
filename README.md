@@ -197,7 +197,7 @@ directly from the application launcher.
 > [!NOTE]
 > Tretlager targets current distributions with Flatpak. TUXEDO OS with Plasma is the main
 > target, GNOME works. Ubuntu 26.04 (GNOME) was tested with the Debian package, which is
-> discontinued; the Flatpak is untested there. Fedora and openSUSE are planned but untested; reports are welcome.
+> discontinued, and a user runs the Flatpak there. Fedora and openSUSE are planned but untested; reports are welcome.
 
 Your system needs Flatpak with the Flathub remote, BlueZ with a Bluetooth LE adapter, a running
 `avahi-daemon` and a Secret Service keyring (KWallet or GNOME Keyring). Tretlager brings
@@ -275,15 +275,16 @@ served as the reference for the DIRCON protocol.
 
 ## Tested hardware
 
-Tretlager is tested on two laptops with one smart trainer and two heart rate straps. Details, versions and
-known quirks are in [docs/HARDWARE.md](docs/HARDWARE.md).
+Tretlager is tested on two laptops with one smart trainer and two heart rate straps, and a user's desktop PC
+confirmed that it works there too. Details, versions and known quirks are in
+[docs/HARDWARE.md](docs/HARDWARE.md).
 
-| | Main system | Second system |
-|---|---|---|
-| Computer | TUXEDO InfinityBook Pro Gen7, Intel Core i7-12700H, 32 GB RAM | Dell XPS 15 9560, Intel Core i7-7700HQ, 16 GB RAM |
-| Graphics | Intel Iris Xe + NVIDIA GeForce RTX 3050 Ti Laptop (driver 580.178.04) | Intel HD Graphics 630 + NVIDIA GeForce GTX 1050 Mobile (driver 580.196.07) |
-| System | TUXEDO OS (Debian forky base), KDE Plasma 6.7 on Wayland | Arch Linux, GNOME 51 on Wayland |
-| Bluetooth | Intel AX201, TP-Link UB500 USB adapter | Qualcomm Atheros QCA61x4 |
+| | Main system | Second system | Reported by a user |
+|---|---|---|---|
+| Computer | TUXEDO InfinityBook Pro Gen7, Intel Core i7-12700H, 32 GB RAM | Dell XPS 15 9560, Intel Core i7-7700HQ, 16 GB RAM | Desktop PC |
+| Graphics | Intel Iris Xe + NVIDIA GeForce RTX 3050 Ti Laptop (driver 580.178.04) | Intel HD Graphics 630 + NVIDIA GeForce GTX 1050 Mobile (driver 580.196.07) | NVIDIA GeForce GTX 960 (driver 580.196.07) |
+| System | TUXEDO OS (Debian forky base), KDE Plasma 6.7 on Wayland | Arch Linux, GNOME 51 on Wayland | Ubuntu 26.04.1 LTS, GNOME on Wayland, Flatpak |
+| Bluetooth | Intel AX201, TP-Link UB500 USB adapter | Qualcomm Atheros QCA61x4 | USB adapter (0b05:17cb) |
 
 | Sensor | Connection | Status |
 |---|---|---|

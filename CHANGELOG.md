@@ -4,6 +4,8 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-17
+
 ### Fixed
 - Zwift failed to start with "Unexpected error (UnicodeDecodeError)" on systems whose language
   has non-ASCII letters in Wine's output (reported with Finnish, #2). All program output is now
@@ -19,7 +21,7 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   never reached the window (#1).
 - A hanging sensor search ends after 15 s of grace with its own message. `bridge.log` records
   each search and, on failure, the state of the Bluetooth adapters; a failed start records the
-  line in the code. The cause of #1 (sensors found only after Zwift has started) is still open.
+  line in the code. The cause of the lost reply is still unknown, but the sensor search now works on the system that reported #1.
 
 ## [0.16.0] - 2026-12-10
 

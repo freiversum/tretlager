@@ -25,6 +25,14 @@
   <url type="vcs-browser">https://github.com/freiversum/tretlager</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.16.1" date="2026-12-17">
+      <description>
+        <p>Zwift starts again on systems whose language has non-ASCII letters in Wine's output
+        (reported with Finnish). The sensor search no longer waits for a late D-Bus reply, so sensors
+        are found on systems where the reply got lost. Clearer messages when Bluetooth is off or
+        not running, also on non-English systems.</p>
+      </description>
+    </release>
     <release version="0.16.0" date="2026-12-10">
       <description>
         <p>Virtual shifting with the buttons of a wireless Shimano Di2, with a gear display over Zwift

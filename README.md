@@ -170,6 +170,10 @@ directly from the application launcher.
   and when Bluetooth headphones on the bridge's adapter crowd out the sensors.
 - While Zwift starts and runs, the screen stays on, also during a break without mouse or keyboard.
 - During a Zwift update the overview shows the download progress.
+- With two or more monitors Zwift runs in its own Wine desktop, so mouse clicks reach it on every
+  monitor (*Zwift window* in the overview).
+- Zwift's video clips (F9) work, with sound. After the ride Tretlager can move photos and clips to
+  your Pictures and Videos folders or into the trash.
 - *Save error report…* writes a ZIP with the logs; tokens, passwords and email addresses are removed.
 - Help pages and troubleshooting tips are built in. The interface speaks English and German.
 
@@ -192,8 +196,8 @@ directly from the application launcher.
 
 > [!NOTE]
 > Tretlager targets current distributions with Flatpak. TUXEDO OS with Plasma is the main
-> target, GNOME works. Ubuntu 26.04 (GNOME) was tested with the Debian package, the Flatpak is
-> untested there. Fedora and openSUSE are planned but untested; reports are welcome.
+> target, GNOME works. Ubuntu 26.04 (GNOME) was tested with the Debian package, which is
+> discontinued; the Flatpak is untested there. Fedora and openSUSE are planned but untested; reports are welcome.
 
 Your system needs Flatpak with the Flathub remote, BlueZ with a Bluetooth LE adapter, a running
 `avahi-daemon` and a Secret Service keyring (KWallet or GNOME Keyring). Tretlager brings

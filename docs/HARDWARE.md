@@ -4,7 +4,7 @@ Tretlager is developed and tested on the hardware below, all of it my own. If yo
 something else, an [issue](https://github.com/freiversum/tretlager/issues) with your results is
 very welcome, whether it works or not.
 
-Status: October 31, 2026, Tretlager 0.9.0 and the current `master`.
+Status: December 17, 2026, Tretlager 0.16.1.
 
 ## Computers
 
@@ -79,7 +79,7 @@ bridge on a computer next to the trainer ("Offer on the network").
 
 | Component | Version |
 |---|---|
-| Tretlager | 0.9.0 and `master` (Flatpak `de.linuxundich.Tretlager`) |
+| Tretlager | 0.16.1 (Flatpak `de.linuxundich.Tretlager`) |
 | Flatpak | 1.18.4 |
 | Runtime | `org.kde.Platform//6.11` (Qt 6.11.3, Kirigami, Kirigami Addons) |
 | Python UI | PySide6 6.11.3 from `io.qt.PySide.BaseApp//6.11` (with QtWebEngine for the sign-in window) |

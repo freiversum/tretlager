@@ -71,6 +71,24 @@ experiment above shows it does not take one over Direct Connect. The own grade r
 gear overlay stay. Worth another look only if Wine gets working Bluetooth GATT or Zwift starts
 listing controllers from Direct Connect.
 
+## Follow-up: trainer service only (experimental, untested)
+
+The result above is about the controller (Ride/Click) over DIRCON. A rider whose Click already
+reaches Zwift another way (the Companion phone app) hits a different problem: Zwift sees a
+generic trainer and says it cannot shift. The `native` option in `ShiftingConfig` (Shifting page,
+"Zwift's own shifting") addresses only that part:
+
+- `bridge/zwiftsvc.py` describes Zwift's trainer service (`00000001-19ca-4651-86e5-fa29dcdd09d1`,
+  ASYNC / SYNC_RX / SYNC_TX), the RideOn handshake, the command decoder and the riding data.
+- The bridge offers it over DIRCON next to FTMS. Zwift sends gear ratio, rider and bike weight
+  and the simulation values; `Shifter` turns the ratio into a gradient (same physics as the Di2
+  mode) and writes it to the trainer. ERG targets are passed on. Power and cadence go back.
+- The protocol was written from the protocol facts (SHIFTR notes, vshift, virtual-cog), not copied.
+
+Not verified against real Zwift: whether Zwift accepts the service, whether the Companion then
+forwards shift presses, and the grade scale (decoded as zigzag / 100; SHIFTR does not halve).
+The bridge logs and traces the decoded grade so it can be compared with Zwift's HUD.
+
 Sources (local copies were made with `werkbank web`, not kept in the repo):
 - https://github.com/andrewbmoss/SHIFTR (README, VirtualShifting.md)
 - https://github.com/WouterWisse/swift-gears
@@ -78,3 +96,19 @@ Sources (local copies were made with `werkbank web`, not kept in the repo):
 - https://www.makinolo.com/blog/2024/07/26/zwift-ride-protocol/
 - https://www.makinolo.com/blog/2023/10/08/connecting-to-zwift-play-controllers/
 - https://www.makinolo.com/blog/2024/10/20/zwift-trainer-protocol/ (named by SwiftGears, not read)
+
+### Provenance and licence (2026-12-18)
+
+The trainer-service code (`tretlager/bridge/zwiftsvc.py` and the parts of `device.py`,
+`service.py`, `shifting.py`) was contributed as a patch by a user (Tommi, CRM mail 248),
+written with an AI assistant from public protocol descriptions (Makinolo's write-ups, the
+MIT-licensed vshift and virtual-cog projects). SHIFTR (GPL-3.0, no "only"/"or later" statement
+in its sources) was read to learn the protocol. Compared with SHIFTR: no code is shared (Python
+against C++), only the two fixed handshake answers (`RIDE_ON_REPLY`, `RIDE_ON_ASYNC`) are byte
+for byte the same, because Zwift expects exactly these bytes. Checked on 2026-12-18 for the
+constants and the module header, not line by line for `device.py` and `service.py`.
+
+Licence: Tretlager stays GPL-3.0-or-later. GPLv3 and GPL-3.0-or-later combine into a GPLv3
+work, so nothing needs to be harmonised. Should the code ever turn out to be derived from SHIFTR
+after all, mark only `zwiftsvc.py` as `GPL-3.0-only` (SPDX header); nothing else changes.
+The contributor is asked to confirm the contribution under GPL-3.0-or-later.

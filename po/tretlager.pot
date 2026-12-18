@@ -2599,6 +2599,18 @@ msgid ""
 "sooner. For trainers that ease into a new gradient slowly, such as the KICKR."
 msgstr ""
 
+#: tretlager/kde/qml/ShiftingPage.qml:328
+msgid "Zwift's own shifting (experimental)"
+msgstr ""
+
+#: tretlager/kde/qml/ShiftingPage.qml:329
+msgid ""
+"Offers Zwift the trainer as one that supports virtual shifting, so that a "
+"Zwift Click or Play connected through the Companion app can shift. Zwift "
+"picks the gear, Tretlager adapts the resistance; the buttons of a Di2 rest. "
+"Restart Zwift after changing this."
+msgstr ""
+
 #: tretlager/kde/qml/ShiftingPage.qml:336
 msgid "Display"
 msgstr ""

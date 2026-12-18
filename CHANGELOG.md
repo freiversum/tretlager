@@ -4,6 +4,13 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+### Added
+- Experimental "Zwift's own shifting" mode (Shifting page, off by default). The bridge offers
+  Zwift's own trainer service over DIRCON, so Zwift no longer treats the trainer as a generic one
+  and can offer virtual shifting. Zwift picks the gear; Tretlager turns the gear ratio into a
+  trainer gradient (FTMS) and sends power and cadence back. Untested against real Zwift: see
+  `docs/zwift-native-shifting.md`. Contributed by a user; provenance and licence note there.
+
 ### Changed
 - `tools/hardware-info.py`: no stray comma in the computer line when the vendor and product name are empty (desktop boards).
 - The error report lists the Bluetooth adapter (chip and the name the device reports) and the

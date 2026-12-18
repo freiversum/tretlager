@@ -322,6 +322,14 @@ ColumnsPage {
                 enabled: sp.bridge
                 onToggled: backend.setShiftingOption("boost", checked)
             }
+            FormCard.FormDelegateSeparator {}
+            FormCard.FormSwitchDelegate {
+                text: i18n("Zwift's own shifting (experimental)")
+                description: i18n("Offers Zwift the trainer as one that supports virtual shifting, so that a Zwift Click or Play connected through the Companion app can shift. Zwift picks the gear, Tretlager adapts the resistance; the buttons of a Di2 rest. Restart Zwift after changing this.")
+                checked: sp.cfg.native === true
+                enabled: sp.bridge
+                onToggled: backend.setShiftingOption("native", checked)
+            }
             Timer {
                 id: debounce
                 interval: 600

@@ -11,6 +11,7 @@ import asyncio
 import json
 import logging
 import signal
+import struct
 import time
 
 from bleak import BleakScanner
@@ -20,7 +21,7 @@ from dbus_fast.aio import MessageBus
 from dbus_fast.service import ServiceInterface, method, signal as dbus_signal
 
 from .. import BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH, __version__
-from . import adapters, gatt
+from . import adapters, gatt, zwiftsvc
 from .config import BridgeConfig
 from . import device
 from .device import BridgedDevice, ShiftHooks, connect_lock, describe_error
@@ -68,6 +69,13 @@ class _Hooks(ShiftHooks):
         if dev.cfg.role == "trainer":
             self.bridge.trace.sample(values)
 
+    def zwift_service(self, dev: BridgedDevice) -> bool:
+        return self.bridge.shifter.cfg.native
+
+    def zwift_write(self, dev: BridgedDevice, data: bytes) -> None:
+        if dev.cfg.role == "trainer":
+            self.bridge.zwift_write(data)
+
     def presses(self, dev: BridgedDevice, presses: list) -> None:
         for channel, kind in presses:
             log.info("shifter: channel %d %s press", channel, kind)
@@ -101,6 +109,7 @@ class Bridge(ServiceInterface):
         self.trace = ShiftTrace(paths.STATE / "shift-trace.log")
         self._send_wanted = asyncio.Event()
         self._sender: asyncio.Task | None = None
+        self._background: set[asyncio.Task] = set()  # fire-and-forget tasks, kept until they finish
 
     async def resolve_adapter(self) -> bool:
         """Resolve the selected adapter; True if the adapter in use has changed."""
@@ -188,6 +197,53 @@ class Bridge(ServiceInterface):
                     asyncio.get_running_loop().call_later(BOOST_TIME + 0.02, self.send_grade)
         self.gear_changed()
 
+    def _spawn(self, coro, name: str) -> None:
+        task = asyncio.get_running_loop().create_task(coro, name=name)
+        self._background.add(task)
+        task.add_done_callback(self._background.discard)
+
+    def _trainer(self) -> BridgedDevice | None:
+        return next((d for d in self.devices.values()
+                     if d.cfg.role == "trainer" and d.has_char(gatt.FTMS_CONTROL_POINT)), None)
+
+    def zwift_write(self, data: bytes) -> None:
+        """Native shifting: Zwift wrote a command to its own trainer service (gear ratio, the
+        road, weights or ERG power). The trainer itself only ever hears FTMS."""
+        cmd = zwiftsvc.parse_command(data)
+        if cmd is None:
+            if data[:1] not in (b"\x00", b"\x41"):  # information requests: nothing to do
+                log.info("Zwift service: message not understood: %s", data.hex(" "))
+            return
+        shifter = self.shifter
+        if cmd.weight:
+            shifter.native_mass = cmd.weight
+        changed = cmd.ratio is not None and shifter.set_native_ratio(cmd.ratio)
+        if cmd.erg_watts is not None:
+            shifter.erg = True
+            self.trace.event(f"Zwift service: ERG {cmd.erg_watts} W")
+            self._spawn(self._send_erg(cmd.erg_watts), "erg")
+        elif cmd.simulation:
+            shifter.set_simulation(cmd.wind, cmd.grade, cmd.crr, cmd.cw)
+        if cmd.simulation or changed:
+            if changed:
+                log.info("Zwift service: gear %d of %d (ratio %.2f)", shifter.gear, shifter.gears,
+                         shifter.native_ratio or 0)
+            self.trace.event(f"Zwift service: grade {cmd.grade if cmd.grade is not None else '-'} %, "
+                             f"ratio {shifter.native_ratio or '-'} -> gear {shifter.gear}")
+            if shifter.active:
+                self.send_grade()
+                if shifter.boosting:  # back to the right grade once the impulse is over
+                    asyncio.get_running_loop().call_later(BOOST_TIME + 0.02, self.send_grade)
+            self.gear_changed()
+        log.debug("Zwift service: %s", cmd)
+
+    async def _send_erg(self, watts: int) -> None:
+        trainer = self._trainer()
+        if trainer is None:
+            return
+        await trainer.take_control()
+        await trainer.write_own(gatt.FTMS_CONTROL_POINT, struct.pack("<Bh", 0x05, watts))
+
     def gear_changed(self) -> None:
         """Tell the interface right away (gear display over Zwift), not only on the next tick."""
         self._mark_dirty()
@@ -204,10 +260,11 @@ class Bridge(ServiceInterface):
             self._send_wanted.clear()
             if self.shifter.sim is None or self.shifter.erg:
                 return
-            trainer = next((d for d in self.devices.values()
-                            if d.cfg.role == "trainer" and d.has_char(gatt.FTMS_CONTROL_POINT)), None)
+            trainer = self._trainer()
             if trainer is None:
                 return
+            if self.shifter.cfg.native:
+                await trainer.take_control()  # Zwift does not do it over the control point
             data = self.shifter.encode()
             self.shifter.sent_at = time.monotonic()
             self.trace.event(f"sent grade {self.shifter.sent_grade:.2f} %"
@@ -386,9 +443,14 @@ class Bridge(ServiceInterface):
             patch = {}
         if isinstance(patch, dict):
             cfg = ShiftingConfig.from_dict({**self.shifter.cfg.to_dict(), **patch})
+            native_changed = cfg.native != self.shifter.cfg.native
             self.config.shifting = cfg.to_dict()
             self.config.save()
             self.shifter.configure(cfg)
+            if native_changed:
+                # Zwift's own service is announced with the trainer: connect the devices again
+                log.info("native shifting %s: announcing the trainer again", "on" if cfg.native else "off")
+                self._spawn(self.restart_devices(), "native restart")
             if self.shifter.sim is not None and not self.shifter.erg:
                 self.send_grade()  # on, off or another real gear: the trainer gets the new grade now
             self.gear_changed()

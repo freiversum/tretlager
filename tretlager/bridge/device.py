@@ -12,7 +12,7 @@ from bleak.exc import BleakDBusError, BleakDeviceNotFoundError, BleakError
 from dbus_fast import BusType, Message, MessageType, Variant
 from dbus_fast.aio import MessageBus
 
-from . import di2, dircon, gatt
+from . import di2, dircon, gatt, zwiftsvc
 from .config import DeviceConfig
 from .mdns import Announcer
 from ..i18n import N_
@@ -254,6 +254,13 @@ class ShiftHooks:
     def trainer_data(self, device: "BridgedDevice", values: dict) -> None:
         pass
 
+    def zwift_service(self, device: "BridgedDevice") -> bool:
+        """Offer Zwift's own trainer service next to the standard ones (native shifting)?"""
+        return False
+
+    def zwift_write(self, device: "BridgedDevice", data: bytes) -> None:
+        """Zwift wrote a command to its own trainer service."""
+
 
 class BridgedDevice:
     """Connects a BLE device and mirrors its standard services over DIRCON.
@@ -295,6 +302,10 @@ class BridgedDevice:
         self._grace: asyncio.Task | None = None  # grace period after a drop
         self._announced: list[str] = []  # services announced to Zwift
         self._link_up = False  # the current attempt got past Device1.Connect
+        self._zwift_offered = False  # Zwift's own trainer service is among the offered services
+        self._controlled = False  # the bridge has taken FTMS control of the trainer itself
+        self._control_lock = asyncio.Lock()  # whoever comes second waits until control is taken
+        self._tasks: set[asyncio.Task] = set()
 
     # --- GattBackend for the DIRCON server ---
 
@@ -307,6 +318,10 @@ class BridgedDevice:
 
     async def write(self, char_uuid: str, data: bytes) -> bytes | None:
         """Write from Zwift; virtual shifting may change what reaches the trainer."""
+        if char_uuid == zwiftsvc.SYNC_RX:
+            return self._zwift_write(data)
+        if char_uuid == gatt.FTMS_CONTROL_POINT and data[:1] in (b"\x01", b"\x08"):
+            self._controlled = False  # Zwift resets or stops the trainer: take control again later
         sent = self.hooks.rewrite(self, char_uuid, data)
         if sent != data:
             log.debug("%s: %s rewritten to %s", self.cfg.address, data.hex(" "), sent.hex(" "))
@@ -321,6 +336,43 @@ class BridgedDevice:
         except (BleakError, OSError, RuntimeError) as e:
             log.warning("%s: own write %s failed: %s", self.cfg.address, data.hex(" "), e)
             return False
+
+    # --- Zwift's own trainer service (native shifting) ---
+
+    def _zwift_write(self, data: bytes) -> bytes:
+        """A write to the service Zwift uses for a "Zwift Ready" trainer. Nothing goes to the
+        trainer here: the handshake is answered, commands go to virtual shifting (hooks)."""
+        if zwiftsvc.is_ride_on(data):
+            log.info("%s: Zwift greets the trainer service (%s)", self.cfg.address, data.hex(" "))
+            asyncio.get_running_loop().call_later(0.02, self._zwift_ride_on_reply)
+            self._spawn(self.take_control())
+        else:
+            log.debug("%s: Zwift service write %s", self.cfg.address, data.hex(" "))
+            self.hooks.zwift_write(self, data)
+        return b""  # the write response carries no data, as on a real trainer
+
+    def _zwift_ride_on_reply(self) -> None:
+        self._server.notify(zwiftsvc.SYNC_TX, zwiftsvc.RIDE_ON_REPLY)
+        self._server.notify(zwiftsvc.ASYNC, zwiftsvc.RIDE_ON_ASYNC)
+
+    def _spawn(self, coro) -> None:
+        task = asyncio.get_running_loop().create_task(coro)
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
+
+    async def take_control(self) -> None:
+        """FTMS: request control and start. Zwift does this over the control point only while it
+        drives the trainer that way; with its own service it never does, and the trainer would
+        ignore every gradient."""
+        async with self._control_lock:
+            if self._controlled or not self.has_char(gatt.FTMS_CONTROL_POINT):
+                return
+            for op in (0x00, 0x07):  # request control, start
+                if not await self.write_own(gatt.FTMS_CONTROL_POINT, bytes([op])):
+                    log.warning("%s: trainer did not answer FTMS command 0x%02x", self.cfg.address, op)
+                    return
+            self._controlled = True
+            log.info("%s: bridge has control of the trainer (Zwift uses its own service)", self.cfg.address)
 
     async def _write(self, char_uuid: str, data: bytes, forward: bool) -> bytes | None:
         client = self._require_client()
@@ -349,7 +401,7 @@ class BridgedDevice:
     async def set_notify(self, char_uuid: str, enabled: bool) -> None:
         # BLE notifications stay on once they are running; the DIRCON sessions filter on their
         # own. That way a client that unsubscribes does not disturb any other.
-        if not enabled or char_uuid in self._notifying:
+        if not enabled or char_uuid in self._notifying or char_uuid in zwiftsvc.CHARACTERISTICS:
             return
         client = self._require_client()
         await client.start_notify(char_uuid, lambda _c, data, u=char_uuid: self._notified(u, data))
@@ -472,6 +524,7 @@ class BridgedDevice:
                  self.cfg.name or "?", self.cfg.role,
                  ", ".join(gatt.SERVICE_NAMES.get(str(x.uuid).lower(), str(x.uuid)) for x in client.services) or "none")
         services = self._collect_services(client)
+        self._zwift_offered = any(s.uuid == zwiftsvc.SERVICE for s in services)
         if not services:
             raise RuntimeError(N_("Device offers no supported service (FTMS, Cycling Power, CSC, heart rate)"))
         if self.shifter:
@@ -546,6 +599,7 @@ class BridgedDevice:
     async def _teardown(self) -> None:
         """Tear down the BLE side only; announcement and DIRCON server stay (grace period)."""
         self._notifying.clear()
+        self._controlled = False
         if self._client:
             try:
                 await self._client.disconnect()
@@ -570,6 +624,13 @@ class BridgedDevice:
                     props |= _PROPS.get(p, 0)
                 chars.append(dircon.Characteristic(c.uuid, props))
             out.append(dircon.Service(s.uuid, chars))
+        if not self.shifter and self.cfg.role == "trainer" and self.hooks.zwift_service(self):
+            ftms = next((s for s in out if s.uuid == gatt.FTMS), None)
+            if ftms and any(c.uuid == gatt.FTMS_CONTROL_POINT for c in ftms.characteristics):
+                out.insert(0, zwiftsvc.dircon_service())  # first, as on a "Zwift Ready" trainer
+            else:
+                log.warning("%s: Zwift's own shifting needs a trainer with FTMS and its control point",
+                            self.cfg.address)
         return out
 
     def _char_props(self, char_uuid: str) -> set[str]:
@@ -604,6 +665,9 @@ class BridgedDevice:
             self.hooks.trainer_data(self, decoded)
             if char_uuid == gatt.INDOOR_BIKE_DATA and "speed_kmh" in decoded:
                 self.hooks.speed(self, decoded["speed_kmh"])
+            if self._zwift_offered and char_uuid == gatt.INDOOR_BIKE_DATA:
+                self._server.notify(zwiftsvc.ASYNC, zwiftsvc.riding_data(self.values.get("power", 0),
+                                                                          self.values.get("cadence", 0)))
 
     def _set_state(self, state: str, error: str = "") -> None:
         self.state = state

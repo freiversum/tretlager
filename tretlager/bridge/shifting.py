@@ -6,6 +6,10 @@ hard as the virtual gear would need, and sends it again on every shift. Zwift kn
 it: speed and power in the game remain what the trainer measures. ERG mode (op code 0x05, target
 power in workouts) passes through unchanged; shifting rests then.
 
+Native mode (`ShiftingConfig.native`): Zwift shifts itself. The bridge offers Zwift's own trainer
+service (bridge/zwiftsvc.py), Zwift sends the gear ratio and the weights, and the same physics
+turns them into the gradient. The buttons of a Di2 are ignored then: the gear comes from Zwift.
+
 Physics ("ratio" model, like BikeControl's "Recommended" mode): with the virtual ratio r and the
 real ratio r0, k = r / r0. At the same cadence the rider in the virtual gear would ride v·k and
 need the force k·F(g, v·k) at the real wheel; the bridge looks for the grade g' with
@@ -88,6 +92,7 @@ class ShiftingConfig:
     cog: int = 17
     mass: int = 85  # rider and bike, kg
     boost: bool = False  # shift impulse (BOOST_FACTOR)
+    native: bool = False  # Zwift shifts (its own trainer service); implies shifting is on
     # D-Fly channel (1-4) -> "down" (easier), "up" (harder) or "none"
     buttons: dict = field(default_factory=lambda: {"1": "down", "2": "up", "3": "none", "4": "none"})
 
@@ -97,7 +102,7 @@ class ShiftingConfig:
         for key, value in (raw or {}).items():
             if key == "buttons" and isinstance(value, dict):
                 cfg.buttons = {**cfg.buttons, **{str(k): v for k, v in value.items() if v in ACTIONS}}
-            elif key in ("enabled", "boost") and isinstance(value, bool):
+            elif key in ("enabled", "boost", "native") and isinstance(value, bool):
                 setattr(cfg, key, value)
             elif key == "preset" and value in PRESETS:
                 cfg.preset = value
@@ -108,7 +113,7 @@ class ShiftingConfig:
 
     def to_dict(self) -> dict:
         return {"enabled": self.enabled, "preset": self.preset, "chainring": self.chainring, "cog": self.cog,
-                "mass": self.mass, "boost": self.boost, "buttons": dict(self.buttons)}
+                "mass": self.mass, "boost": self.boost, "native": self.native, "buttons": dict(self.buttons)}
 
     @property
     def real_ratio(self) -> float:
@@ -121,8 +126,10 @@ class Shifter:
     def __init__(self, cfg: ShiftingConfig, clock=time.monotonic) -> None:
         self.cfg = cfg
         self.clock = clock
-        self.ratios = table(cfg.preset)
+        self.ratios = self._table()
         self.gear = self.neutral_gear()
+        self.native_ratio: float | None = None  # gear ratio Zwift has chosen (native mode)
+        self.native_mass: float | None = None  # rider and bike as Zwift knows them (kg)
         self.erg = False
         self.sim: tuple[float, float, float, float] | None = None  # wind m/s, grade %, Crr, Cw from Zwift
         self.speed_kmh = 0.0
@@ -132,12 +139,19 @@ class Shifter:
         self.boost_grade = 0.0
         self.boost_until = 0.0
 
+    def _table(self) -> list[float]:
+        """Zwift's own gears in native mode (it chooses the gear, the preset does not apply)."""
+        return list(STANDARD) if self.cfg.native else table(self.cfg.preset)
+
     def configure(self, cfg: ShiftingConfig) -> None:
-        old = (self.cfg.preset, self.cfg.chainring, self.cfg.cog)
+        old = (self.cfg.preset, self.cfg.chainring, self.cfg.cog, self.cfg.native)
         self.cfg = cfg
-        self.ratios = table(cfg.preset)
-        if (cfg.preset, cfg.chainring, cfg.cog) != old:
+        self.ratios = self._table()
+        if (cfg.preset, cfg.chainring, cfg.cog, cfg.native) != old:
             self.gear = self.neutral_gear()
+            self.native_ratio = None
+            if not cfg.native:
+                self.native_mass = None
 
     @property
     def gears(self) -> int:
@@ -149,26 +163,65 @@ class Shifter:
         return min(range(len(self.ratios)), key=lambda i: abs(self.ratios[i] - real)) + 1
 
     @property
+    def on(self) -> bool:
+        """Virtual gears are applied: the buttons are on, or Zwift shifts itself."""
+        return self.cfg.enabled or self.cfg.native
+
+    @property
+    def mass(self) -> float:
+        """Rider and bike (kg): what Zwift sent, else the setting."""
+        return self.native_mass or self.cfg.mass
+
+    @property
     def k(self) -> float:
+        if self.cfg.native:  # no ratio from Zwift: no virtual gear, the road as Zwift sends it
+            return self.native_ratio / self.cfg.real_ratio if self.native_ratio else 1.0
         return self.ratios[self.gear - 1] / self.cfg.real_ratio
 
     @property
     def active(self) -> bool:
         """Shifting changes the resistance right now (on, Zwift in simulation mode)."""
-        return self.cfg.enabled and not self.erg and self.sim is not None
+        return self.on and not self.erg and self.sim is not None
 
     def shift(self, delta: int) -> bool:
-        """Shift by `delta` gears; True if the gear changed."""
+        """Shift by `delta` gears; True if the gear changed. Not in native mode: Zwift shifts."""
+        if self.cfg.native:
+            return False
         gear = min(max(self.gear + delta, 1), self.gears)
         changed = gear != self.gear
         self.gear = gear
-        if changed and self.cfg.boost and self.active and self.target_grade is not None:
+        if changed:
+            self._impulse()
+        return changed
+
+    def _impulse(self) -> None:
+        """After a shift: start the shift impulse (if on) for the step to the new grade."""
+        if self.cfg.boost and self.active and self.target_grade is not None:
             target = self.trainer_grade()
             step = target - self.target_grade if target is not None else 0.0
             if abs(step) >= BOOST_MIN_STEP:
                 self.boost_grade = min(max(target + BOOST_FACTOR * step, MIN_GRADE), MAX_GRADE)
                 self.boost_until = self.clock() + BOOST_TIME
-        return changed
+
+    def set_native_ratio(self, ratio: float | None) -> bool:
+        """Native mode: the gear ratio Zwift has chosen (0 or None = none); True if it changed."""
+        ratio = ratio or None
+        if not self.cfg.native or ratio == self.native_ratio:
+            return False
+        self.native_ratio = ratio
+        self.gear = (min(range(len(self.ratios)), key=lambda i: abs(self.ratios[i] - ratio)) + 1
+                     if ratio else self.neutral_gear())
+        self._impulse()
+        return True
+
+    def set_simulation(self, wind: float | None = None, grade: float | None = None,
+                       crr: float | None = None, cw: float | None = None) -> None:
+        """Native mode: the road from Zwift's own service. A message may carry only some values
+        (the keep-alive carries only the grade); the others stay as they were."""
+        old = self.sim or (0.0, 0.0, 0.004, 0.51)
+        self.sim = tuple(new if new is not None else was
+                         for new, was in zip((wind, grade, crr, cw), old))  # type: ignore[assignment]
+        self.erg = False
 
     @property
     def boosting(self) -> bool:
@@ -187,9 +240,9 @@ class Shifter:
         if self.sim is None:
             return None
         wind, grade, crr, cw = self.sim
-        if not self.cfg.enabled:
+        if not self.on:
             return grade
-        return virtual_grade(grade, self.speed_kmh, self.k, self.cfg.mass, crr, cw, wind)
+        return virtual_grade(grade, self.speed_kmh, self.k, self.mass, crr, cw, wind)
 
     def rewrite(self, data: bytes) -> bytes:
         """Control point write from Zwift -> what goes to the trainer."""
@@ -201,7 +254,7 @@ class Shifter:
             _op, wind, grade, crr, cw = SIM.unpack_from(data)
             self.erg = False
             self.sim = (wind / 1000, grade / 100, crr / 10000, cw / 100)
-            if self.cfg.enabled:
+            if self.on:
                 return self.encode()
         return data
 
@@ -210,7 +263,7 @@ class Shifter:
         wind, _grade, crr, cw = self.sim  # type: ignore[misc]
         target = self.trainer_grade() or 0.0
         self.target_grade = target
-        grade = self.boost_grade if self.cfg.enabled and self.boosting else target
+        grade = self.boost_grade if self.on and self.boosting else target
         self.sent_grade = grade
         return SIM.pack(OP_SET_SIMULATION, round(wind * 1000), round(grade * 100), round(crr * 10000),
                         round(cw * 100))
@@ -224,8 +277,9 @@ class Shifter:
 
     def status(self) -> dict:
         grade = self.trainer_grade()
-        return {"enabled": self.cfg.enabled, "gear": self.gear, "gears": self.gears,
-                "ratio": self.ratios[self.gear - 1], "ratios": list(self.ratios), "neutral": self.neutral_gear(),
+        ratio = self.native_ratio or self.ratios[self.gear - 1]
+        return {"enabled": self.cfg.enabled, "native": self.cfg.native, "gear": self.gear, "gears": self.gears,
+                "ratio": ratio, "ratios": list(self.ratios), "neutral": self.neutral_gear(),
                 "erg": self.erg, "zwift": self.sim is not None,
                 "zwift_grade": None if self.sim is None else round(self.sim[1], 2),
                 "trainer_grade": None if grade is None else round(grade, 2),

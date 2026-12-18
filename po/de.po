@@ -2911,6 +2911,22 @@ msgstr ""
 "schneller erreicht. Für Trainer, die eine neue Steigung langsam anfahren, "
 "etwa den KICKR."
 
+#: tretlager/kde/qml/ShiftingPage.qml:328
+msgid "Zwift's own shifting (experimental)"
+msgstr "Zwifts eigenes Schalten (experimentell)"
+
+#: tretlager/kde/qml/ShiftingPage.qml:329
+msgid ""
+"Offers Zwift the trainer as one that supports virtual shifting, so that a "
+"Zwift Click or Play connected through the Companion app can shift. Zwift "
+"picks the gear, Tretlager adapts the resistance; the buttons of a Di2 rest. "
+"Restart Zwift after changing this."
+msgstr ""
+"Bietet Zwift den Trainer als einen an, der virtuelles Schalten unterstützt, "
+"damit ein über die Companion App verbundener Zwift Click oder Play schalten "
+"kann. Zwift wählt den Gang, Tretlager passt den Widerstand an; die Taster "
+"einer Di2 ruhen. Zwift nach der Änderung neu starten."
+
 #: tretlager/kde/qml/ShiftingPage.qml:336
 msgid "Display"
 msgstr "Anzeige"

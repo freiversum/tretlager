@@ -21,7 +21,10 @@ import uuid as uuidlib
 from dataclasses import dataclass, field
 from typing import Protocol
 
+from . import wiretrace
+
 log = logging.getLogger(__name__)
+wire = wiretrace.log
 
 HEADER = struct.Struct(">BBBBH")
 VERSION = 1
@@ -170,6 +173,7 @@ class Session:
         reply = Packet(m, pkt.sequence)
 
         if m == MSG_DISCOVER_SERVICES:
+            wire.info("discover services -> %s", " ".join(wiretrace.short(s.uuid) for s in self.backend.services()))
             reply.payload = b"".join(uuid_bytes(s.uuid) for s in self.backend.services())
             return reply
 
@@ -185,6 +189,7 @@ class Session:
         if m == MSG_DISCOVER_CHARACTERISTICS:
             for s in self.backend.services():
                 if s.uuid == target:
+                    wire.info("discover characteristics of %s", wiretrace.short(target))
                     reply.payload = uuid_bytes(s.uuid) + b"".join(
                         uuid_bytes(c.uuid) + bytes([c.properties]) for c in s.characteristics)
                     return reply
@@ -193,10 +198,12 @@ class Session:
 
         char = self._find_char(target)
         if char is None:
+            wire.info("request %d for %s: no such characteristic", m, wiretrace.short(target))
             reply.response = RESP_CHARACTERISTIC_NOT_FOUND
             return reply
 
         if m == MSG_READ_CHARACTERISTIC:
+            wire.info("read %s", wiretrace.short(target))
             if not char.properties & PROP_READ:
                 reply.response = RESP_OPERATION_NOT_SUPPORTED
                 return reply
@@ -208,6 +215,7 @@ class Session:
             return reply
 
         if m == MSG_WRITE_CHARACTERISTIC:
+            wire.info("write %s %s", wiretrace.short(target), data.hex(" "))
             if not char.properties & PROP_WRITE:
                 reply.response = RESP_OPERATION_NOT_SUPPORTED
                 return reply
@@ -227,6 +235,7 @@ class Session:
                 reply.response = RESP_OPERATION_NOT_SUPPORTED
                 return reply
             enable = bool(data[0]) if data else True
+            wire.info("notifications %s %s", "on" if enable else "off", wiretrace.short(target))
             if enable:
                 self.subscribed.add(target)
             else:

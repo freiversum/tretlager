@@ -134,6 +134,71 @@ def fields(buf: bytes) -> list[tuple[int, int, int | bytes]]:
     return out
 
 
+def _walk(buf: bytes, depth: int = 0) -> str | None:
+    """Every field of a protobuf message as text (all wire types, nested messages guessed);
+    None if the bytes do not parse completely."""
+    parts: list[str] = []
+    i, n = 0, len(buf)
+
+    def read() -> int:
+        nonlocal i
+        shift = result = 0
+        while i < n:
+            byte = buf[i]
+            i += 1
+            result |= (byte & 0x7F) << shift
+            if not byte & 0x80:
+                return result
+            shift += 7
+            if shift > 63:
+                break
+        raise ValueError("bad varint")
+
+    try:
+        while i < n:
+            key = read()
+            number, wire = key >> 3, key & 7
+            if number == 0:
+                return None
+            if wire == 0:
+                value = read()
+                parts.append(f"{number}={value}" + (f"(z{unzigzag(value)})" if value > 63 else ""))
+            elif wire == 2:
+                size = read()
+                if i + size > n:
+                    return None
+                chunk = bytes(buf[i:i + size])
+                i += size
+                inner = _walk(chunk, depth + 1) if chunk and depth < 4 else None
+                parts.append(f"{number}={{{inner}}}" if inner else f"{number}=h:{chunk.hex()}")
+            elif wire == 1:
+                if i + 8 > n:
+                    return None
+                parts.append(f"{number}=d:{bytes(buf[i:i + 8]).hex()}")
+                i += 8
+            elif wire == 5:
+                if i + 4 > n:
+                    return None
+                parts.append(f"{number}=f:{bytes(buf[i:i + 4]).hex()}")
+                i += 4
+            else:
+                return None
+    except ValueError:
+        return None
+    return " ".join(parts)
+
+
+def describe(data: bytes) -> str:
+    """A message to or from the Zwift service as one line for the log: hex, opcode, all fields."""
+    if not data:
+        return "(empty)"
+    if is_ride_on(data):
+        return f"RideOn +{data[len(RIDE_ON):].hex()}"
+    body = _walk(data[1:]) if len(data) > 1 else ""
+    shown = f"op 0x{data[0]:02x} [{body}]" if body is not None else f"op 0x{data[0]:02x} (not protobuf)"
+    return f"{data.hex(' ')}  =>  {shown}"
+
+
 # --- messages from Zwift ---
 
 @dataclass

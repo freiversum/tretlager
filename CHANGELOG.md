@@ -11,6 +11,16 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
   trainer gradient (FTMS) and sends power and cadence back. Untested against real Zwift: see
   `docs/zwift-native-shifting.md`. Contributed by a user; provenance and licence note there.
 
+- `zwift-service.log` next to `bridge.log` (and in the error report): everything Zwift asks of the
+  bridge over DIRCON (service discovery, reads, writes, subscriptions) with the time, and for
+  Zwift's own trainer service every message with all protobuf fields, also the ones the bridge does
+  not know and the information requests it does not answer. For finding out what a
+  Click + Cog setup needs beyond today's shifting mode.
+- `python3 -m tretlager.bridge.clickprobe`: a measuring tool for test builds. Looks for a Zwift
+  Click, Play or Ride by its manufacturer data, lists its Bluetooth services, greets it with the
+  plain `RideOn` and writes down every message while the buttons are pressed (`click-probe.txt`).
+  Never pairs, only the last two address bytes are shown.
+
 ### Changed
 - `tools/hardware-info.py`: no stray comma in the computer line when the vendor and product name are empty (desktop boards).
 - The error report lists the Bluetooth adapter (chip and the name the device reports) and the

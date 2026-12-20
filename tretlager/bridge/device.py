@@ -12,7 +12,7 @@ from bleak.exc import BleakDBusError, BleakDeviceNotFoundError, BleakError
 from dbus_fast import BusType, Message, MessageType, Variant
 from dbus_fast.aio import MessageBus
 
-from . import di2, dircon, gatt, zwiftsvc
+from . import di2, dircon, gatt, wiretrace, zwiftsvc
 from .config import DeviceConfig
 from .mdns import Announcer
 from ..i18n import N_
@@ -342,6 +342,7 @@ class BridgedDevice:
     def _zwift_write(self, data: bytes) -> bytes:
         """A write to the service Zwift uses for a "Zwift Ready" trainer. Nothing goes to the
         trainer here: the handshake is answered, commands go to virtual shifting (hooks)."""
+        wiretrace.log.info("zwift service write: %s", zwiftsvc.describe(data))
         if zwiftsvc.is_ride_on(data):
             log.info("%s: Zwift greets the trainer service (%s)", self.cfg.address, data.hex(" "))
             asyncio.get_running_loop().call_later(0.02, self._zwift_ride_on_reply)
@@ -352,6 +353,7 @@ class BridgedDevice:
         return b""  # the write response carries no data, as on a real trainer
 
     def _zwift_ride_on_reply(self) -> None:
+        wiretrace.log.info("zwift service answer: %s", zwiftsvc.describe(zwiftsvc.RIDE_ON_REPLY))
         self._server.notify(zwiftsvc.SYNC_TX, zwiftsvc.RIDE_ON_REPLY)
         self._server.notify(zwiftsvc.ASYNC, zwiftsvc.RIDE_ON_ASYNC)
 

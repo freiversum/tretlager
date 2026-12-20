@@ -21,7 +21,7 @@ from dbus_fast.aio import MessageBus
 from dbus_fast.service import ServiceInterface, method, signal as dbus_signal
 
 from .. import BRIDGE_BUS_NAME, BRIDGE_OBJECT_PATH, __version__
-from . import adapters, gatt, zwiftsvc
+from . import adapters, gatt, wiretrace, zwiftsvc
 from .config import BridgeConfig
 from . import device
 from .device import BridgedDevice, ShiftHooks, connect_lock, describe_error
@@ -107,6 +107,7 @@ class Bridge(ServiceInterface):
         self.shifter = Shifter(ShiftingConfig.from_dict(self.config.shifting))
         self.hooks = _Hooks(self)
         self.trace = ShiftTrace(paths.STATE / "shift-trace.log")
+        wiretrace.setup(paths.STATE / "zwift-service.log")
         self._send_wanted = asyncio.Event()
         self._sender: asyncio.Task | None = None
         self._background: set[asyncio.Task] = set()  # fire-and-forget tasks, kept until they finish

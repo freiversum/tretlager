@@ -111,4 +111,18 @@ constants and the module header, not line by line for `device.py` and `service.p
 Licence: Tretlager stays GPL-3.0-or-later. GPLv3 and GPL-3.0-or-later combine into a GPLv3
 work, so nothing needs to be harmonised. Should the code ever turn out to be derived from SHIFTR
 after all, mark only `zwiftsvc.py` as `GPL-3.0-only` (SPDX header); nothing else changes.
-The contributor is asked to confirm the contribution under GPL-3.0-or-later.
+The contributor confirmed by mail on 2026-12-20: the patch is contributed under
+GPL-3.0-or-later, and no code was copied from SHIFTR, only the protocol was read. He
+also confirmed that shifting with a Zwift Click through the Companion phone app works (a full
+10-minute ride, shifting and the other Click buttons). Credit as "a user" at his request.
+
+### Test build with logging (2026-12-20)
+
+Tommi's ride with Click and Cog through the Companion app worked (see above). To find out what
+is missing for a complete Click + Cog setup, `zwift-service.log` records everything Zwift sends to
+the bridge, and `tretlager.bridge.clickprobe` shows what a Click offers over Bluetooth and what its
+buttons send. Open questions it should answer: which information requests (`0x00`, `0x41`) Zwift
+sends to the trainer service and whether it waits for answers; whether Zwift writes anything
+when the Cog or a gear change is detected; whether the Click answers `RideOn` unencrypted
+(Ride) or starts the key exchange (Click, Play) and which notifications the buttons produce.
+Not tested against hardware: the tool was written from the protocol descriptions only.

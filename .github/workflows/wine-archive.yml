@@ -1,0 +1,66 @@
+# Builds the patched Wine for Tretlager and publishes it as a release archive.
+# FlatPark downloads this archive at install time (extra-data); see docs/flatpark.md.
+#   Run by hand (Actions > Wine archive > Run workflow), or push a tag "wine-<wine version>-p<patch level>".
+name: Wine archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a release (otherwise only build and keep the archive as a workflow artifact)
+        type: boolean
+        default: false
+  push:
+    tags: ['wine-*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder zstd
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive flathub \
+            org.kde.Platform//6.11 org.kde.Sdk//6.11 org.freedesktop.Sdk.Extension.mingw-w64//25.08
+
+      - name: Build Wine
+        working-directory: build-aux/flatpak
+        run: |
+          flatpak-builder --user --disable-rofiles-fuse --force-clean build-dir wine-archive.yml
+
+      - name: Pack archive
+        id: pack
+        working-directory: build-aux/flatpak
+        run: |
+          wine_version=$(sed -n 's#.*wine-\([0-9.]*\)\.tar\.xz#\1#p' wine.yml | head -1)
+          level=$(sed -n 's#.*"patches \([0-9]*\)".*#\1#p' wine.yml | head -1)
+          name="tretlager-wine-${wine_version}-p${level}-x86_64.tar.zst"
+          # keep the top-level directory "wine" (extracts to /app/wine)
+          tar -C build-dir/files -cf - wine | zstd -19 -T0 -o "$name"
+          sha256sum "$name" | tee "$name.sha256"
+          ls -l "$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "tag=wine-${wine_version}-p${level}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pack.outputs.name }}
+          path: build-aux/flatpak/tretlager-wine-*
+          retention-days: 14
+
+      - name: Publish release
+        if: github.event_name == 'push' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.pack.outputs.tag }}" build-aux/flatpak/tretlager-wine-* \
+            --title "Wine ${{ steps.pack.outputs.tag }} for Tretlager" \
+            --notes "Wine built from source with the Tretlager patches (patches/wine/), WoW64, against org.kde.Platform 6.11. Extracts to wine/ (installed under /app/wine in the Flatpak). Built by .github/workflows/wine-archive.yml."

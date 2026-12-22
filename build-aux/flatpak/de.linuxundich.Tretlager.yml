@@ -57,52 +57,8 @@ modules:
         url: https://github.com/mtrojnar/osslsigncode/archive/refs/tags/2.14.tar.gz
         sha256: 0f033fd6069387d2e489fbd2187e62f624764eb8c2758ee94e3e793e5150b5c5
 
-  # Wine from source as WoW64 (64-bit Unix part, 32-bit Windows code via mingw), like the
-  # WoW64 Flatpak on Flathub. Prebuilt Kron4ek WoW64 builds crashed at startup in every Flatpak
-  # runtime (virtual_init, code 139); the KDE runtime has no 32-bit extensions.
-  - name: wine
-    config-opts:
-      - --prefix=/app/wine
-      - --enable-archs=i386,x86_64
-      - --disable-winemenubuilder
-      - --disable-tests
-    make-install-args:
-      - LDCONFIG=/bin/true
-      - UPDATE_DESKTOP_DATABASE=/bin/true
-      - INSTALL_PROGRAM_FLAGS=-s
-    # Patch level: raise it whenever the Wine patches change, so Tretlager adapts existing
-    # environments (wineboot -u registers new DLLs; Flatpak files all have mtime 0, so Wine
-    # itself never notices an update). See tretlager/core/wine.py.
-    post-install:
-      - echo "patches 18" > /app/wine/share/tretlager-wine-build
-    cleanup:
-      - /wine/include
-      - /wine/share/man
-    sources:
-      - type: archive
-        url: https://dl.winehq.org/wine/source/11.x/wine-11.20.tar.xz
-        sha256: eac8ca448f9c0087f963026b4dc276d1e2b7fbb64056edc093e59bbb7e56fe28
-      # Media Foundation sink writer for Zwift's video clips (F9), see patches/wine/README.md
-      - type: patch
-        paths:
-          - patches/wine/0001-mfreadwrite-Set-encoder-types-correctly.patch
-          - patches/wine/0002-mfreadwrite-Process-samples-through-converter-and-en.patch
-          - patches/wine/0003-winegstreamer-Use-a-time-segment-for-muxer-input-str.patch
-          - patches/wine/0004-winegstreamer-Request-samples-from-the-media-sink-st.patch
-          - patches/wine/0005-mfreadwrite-Implement-sink-writer-Finalize.patch
-          - patches/wine/0006-mfreadwrite-Leave-room-in-transform-output-buffers-f.patch
-          - patches/wine/0007-msvproc-Scale-when-input-and-output-content-sizes-differ.patch
-          - patches/wine/0008-winegstreamer-Pack-I420-YV12-planes-like-Windows-for.patch
-          - patches/wine/0009-mfplat-Close-the-file-handle-in-IMFByteStream-Close.patch
-          - patches/wine/0010-mfreadwrite-Shut-down-a-media-sink-the-writer-create.patch
-          - patches/wine/0011-winegstreamer-Pack-4-2-0-frames-from-the-parser-like.patch
-          - patches/wine/0012-winegstreamer-Add-an-AAC-encoder-transform.patch
-          - patches/wine/0013-msauddecmft-Register-the-AAC-encoder-as-CLSID_AACMFT.patch
-          - patches/wine/0014-winegstreamer-Pass-AAC-codec-data-rate-and-channels-.patch
-          - patches/wine/0015-winegstreamer-Queue-each-muxer-input-stream.patch
-          - patches/wine/0016-winegstreamer-Start-each-muxed-stream-at-its-first-s.patch
-          - patches/wine/0017-winegstreamer-Encode-H.264-without-B-frames.patch
-          - patches/wine/0018-msvproc-colorcnv-Trace-the-copy-fallback-for-unalign.patch
+  # Wine from source as WoW64, see wine.yml (also built as a release archive for FlatPark)
+  - wine.yml
 
   # Modules that change more often than Wine come after it: flatpak-builder rebuilds every
   # module after a changed one, and Wine takes the longest by far.

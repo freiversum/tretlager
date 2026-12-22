@@ -1,0 +1,13 @@
+# Builds only Wine (module wine.yml) against the KDE runtime that Tretlager runs on, so the
+# result can be packed as a release archive (.github/workflows/wine-archive.yml). Wine must be
+# built against the same runtime it runs in: prebuilt builds from other systems crashed.
+id: de.linuxundich.Tretlager.WineArchive
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.mingw-w64
+build-options:
+  append-path: /usr/lib/sdk/mingw-w64/bin
+modules:
+  - wine.yml

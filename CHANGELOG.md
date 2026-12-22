@@ -5,6 +5,7 @@ All notable changes to Tretlager. Format based on [Keep a Changelog](https://kee
 ## [Unreleased]
 
 ### Added
+- Wine release archive for FlatPark: the Wine module moved to `build-aux/flatpak/wine.yml`, a GitHub workflow builds it against the KDE runtime and publishes a `tar.zst` release (`docs/flatpark.md`).
 - Experimental "Zwift's own shifting" mode (Shifting page, off by default). The bridge offers
   Zwift's own trainer service over DIRCON, so Zwift no longer treats the trainer as a generic one
   and can offer virtual shifting. Zwift picks the gear; Tretlager turns the gear ratio into a
